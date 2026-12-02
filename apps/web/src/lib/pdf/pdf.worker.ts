@@ -1,14 +1,15 @@
 /**
  * Web Worker for Off-Thread In-Browser PDF Processing
- * Keeps the main UI thread at 60 FPS during large document operations.
+ * Keeps the main UI thread at 60 FPS during large document operations and uses
+ * Transferable ArrayBuffers to avoid duplicating large files in memory.
  */
 
 import {
-  mergePdfDocuments,
-  splitPdfDocument,
-  rotatePdfDocument,
-  reorderPdfDocument,
-  removePdfDocument,
+  mergePdfDocumentsRaw,
+  splitPdfDocumentRaw,
+  rotatePdfDocumentRaw,
+  reorderPdfDocumentRaw,
+  removePdfDocumentRaw,
 } from "./engine";
 import {
   MergeOptions,
@@ -16,6 +17,7 @@ import {
   RotateOptions,
   ReorderOptions,
   RemoveOptions,
+  WorkerTransferableResult,
 } from "./types";
 
 self.onmessage = async (event: MessageEvent) => {
@@ -26,43 +28,34 @@ self.onmessage = async (event: MessageEvent) => {
   };
 
   try {
-    let result;
+    let result: WorkerTransferableResult;
     switch (type) {
       case "MERGE":
-        result = await mergePdfDocuments(payload as MergeOptions, onProgress);
+        result = await mergePdfDocumentsRaw(payload as MergeOptions, onProgress);
         break;
       case "SPLIT":
-        result = await splitPdfDocument(payload as SplitOptions, onProgress);
+        result = await splitPdfDocumentRaw(payload as SplitOptions, onProgress);
         break;
       case "ROTATE":
-        result = await rotatePdfDocument(payload as RotateOptions, onProgress);
+        result = await rotatePdfDocumentRaw(payload as RotateOptions, onProgress);
         break;
       case "REORDER":
-        result = await reorderPdfDocument(payload as ReorderOptions, onProgress);
+        result = await reorderPdfDocumentRaw(payload as ReorderOptions, onProgress);
         break;
       case "REMOVE":
-        result = await removePdfDocument(payload as RemoveOptions, onProgress);
+        result = await removePdfDocumentRaw(payload as RemoveOptions, onProgress);
         break;
       default:
         throw new Error(`Unknown worker operation: ${type}`);
     }
 
-    // Convert blob to ArrayBuffer for transferable postMessage
-    const arrayBuffer = await result.blob.arrayBuffer();
     (self as unknown as { postMessage: (msg: unknown, transfer?: Transferable[]) => void }).postMessage(
       {
         id,
         type: "SUCCESS",
-        payload: {
-          id: result.id,
-          buffer: arrayBuffer,
-          filename: result.filename,
-          fileSizeBytes: result.fileSizeBytes,
-          mimeType: result.mimeType,
-          pageCount: result.pageCount,
-        },
+        payload: result,
       },
-      [arrayBuffer]
+      [result.buffer]
     );
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : String(err);

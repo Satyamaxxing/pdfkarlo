@@ -79,32 +79,42 @@ class RenderQueue {
 const renderQueue = new RenderQueue();
 
 // Document proxy cache so multiple pages don't re-parse the raw PDF buffer
-const activeDocumentProxies = new Map<string, { proxy: any; refCount: number }>();
+const activeDocumentProxies = new Map<string, { proxy?: any; loadingPromise: Promise<any>; refCount: number }>();
 
 export class PdfThumbnailService {
   /**
    * Loads a PDF Document Proxy from an ArrayBuffer and caches it under a docId.
+   * Deduplicates concurrent loads so large 100 MB buffers are only copied/parsed once.
    */
   public static async loadDocument(docId: string, buffer: ArrayBuffer): Promise<any> {
-    if (activeDocumentProxies.has(docId)) {
-      const entry = activeDocumentProxies.get(docId)!;
-      entry.refCount++;
-      return entry.proxy;
+    const existing = activeDocumentProxies.get(docId);
+    if (existing) {
+      existing.refCount++;
+      return existing.loadingPromise;
     }
 
-    const pdfjs = await getPdfJs();
-    // Copy buffer to prevent detached ArrayBuffer issues across workers
-    const dataCopy = new Uint8Array(buffer.slice(0));
-
-    const loadingTask = pdfjs.getDocument({
-      data: dataCopy,
-      useSystemFonts: true,
-      stopAtErrors: false,
+    const loadingPromise = (async () => {
+      const pdfjs = await getPdfJs();
+      // Copy buffer once so PDF.js worker transfer never detaches the caller's reference
+      const dataCopy = new Uint8Array(buffer.slice(0));
+      const loadingTask = pdfjs.getDocument({
+        data: dataCopy,
+        useSystemFonts: true,
+        stopAtErrors: false,
+      });
+      const proxy = await loadingTask.promise;
+      const entry = activeDocumentProxies.get(docId);
+      if (entry) {
+        entry.proxy = proxy;
+      }
+      return proxy;
+    })().catch((err) => {
+      activeDocumentProxies.delete(docId);
+      throw err;
     });
 
-    const proxy = await loadingTask.promise;
-    activeDocumentProxies.set(docId, { proxy, refCount: 1 });
-    return proxy;
+    activeDocumentProxies.set(docId, { loadingPromise, refCount: 1 });
+    return loadingPromise;
   }
 
   /**
@@ -116,12 +126,26 @@ export class PdfThumbnailService {
 
     entry.refCount--;
     if (entry.refCount <= 0) {
-      try {
-        await entry.proxy.destroy();
-      } catch {
-        // ignore
+      await this.disposeDocument(docId);
+    }
+  }
+
+  /**
+   * Immediately destroys the PDF.js worker document proxy and clears cached thumbnails
+   * to reclaim RAM before heavy pdf-lib processing or on workspace reset.
+   */
+  public static async disposeDocument(docId: string): Promise<void> {
+    this.clearDocumentCache(docId);
+    const entry = activeDocumentProxies.get(docId);
+    if (!entry) return;
+    activeDocumentProxies.delete(docId);
+    try {
+      const proxy = entry.proxy ?? (await entry.loadingPromise.catch(() => null));
+      if (proxy && typeof proxy.destroy === "function") {
+        await proxy.destroy();
       }
-      activeDocumentProxies.delete(docId);
+    } catch {
+      // ignore cleanup failures
     }
   }
 

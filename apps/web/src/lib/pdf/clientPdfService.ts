@@ -21,9 +21,11 @@ import {
   EncryptedPdfError,
   CorruptedPdfError,
   FileSizeLimitError,
+  MergeTotalSizeLimitError,
   PageCountLimitError,
   InvalidOperationError,
   MAX_FILE_SIZE_BYTES,
+  MAX_MERGE_TOTAL_BYTES,
   MergeOptions,
   SplitOptions,
   RotateOptions,
@@ -37,9 +39,18 @@ export interface DocumentInspection {
   filename: string;
 }
 
+function collectTransferables(
+  payload: MergeOptions | SplitOptions | RotateOptions | ReorderOptions | RemoveOptions
+): Transferable[] {
+  if ("files" in payload) {
+    return payload.files.map((f) => f.buffer);
+  }
+  return [payload.file.buffer];
+}
+
 /**
- * Executes a PDF operation in a Web Worker when supported,
- * with seamless fallback to main thread processing.
+ * Executes a PDF operation in a Web Worker when supported using transferable ArrayBuffers
+ * (zero-copy input & output), with safe File-reloading fallback to main thread processing.
  */
 function runWithWorkerOrFallback(
   type: "MERGE" | "SPLIT" | "ROTATE" | "REORDER" | "REMOVE",
@@ -80,9 +91,8 @@ function runWithWorkerOrFallback(
         if (msgType === "PROGRESS") {
           onProgress?.(percent, status);
         } else if (msgType === "SUCCESS") {
-          console.log(`[PDF Engine] ${type} successfully completed via Web Worker`);
           worker?.terminate();
-          const blob = new Blob([new Uint8Array(resPayload.buffer)], { type: resPayload.mimeType });
+          const blob = new Blob([resPayload.buffer], { type: resPayload.mimeType });
           resolve({
             id: resPayload.id,
             blob,
@@ -97,6 +107,8 @@ function runWithWorkerOrFallback(
             reject(new EncryptedPdfError(error.message));
           } else if (error?.code === "CORRUPTED_PDF") {
             reject(new CorruptedPdfError(undefined, error.message));
+          } else if (error?.code === "MERGE_TOTAL_SIZE_LIMIT_EXCEEDED") {
+            reject(new Error(error.message));
           } else {
             reject(new Error(error?.message || "PDF operation failed."));
           }
@@ -108,7 +120,8 @@ function runWithWorkerOrFallback(
         doFallback();
       };
 
-      worker.postMessage({ id: messageId, type, payload });
+      const transferables = collectTransferables(payload);
+      worker.postMessage({ id: messageId, type, payload }, transferables);
     } catch (err) {
       console.warn("Failed to instantiate Web Worker, executing in main thread:", err);
       doFallback();
@@ -119,14 +132,14 @@ function runWithWorkerOrFallback(
 export class ClientPdfService {
   /**
    * Inspects a PDF file immediately upon selection.
-   * Accurately extracts page count and detects encryption / corruption.
+   * Accepts an optional already-read ArrayBuffer to avoid duplicating large files in memory.
    */
-  public static async inspectFile(file: File): Promise<DocumentInspection> {
+  public static async inspectFile(file: File, existingBuffer?: ArrayBuffer): Promise<DocumentInspection> {
     if (file.size > MAX_FILE_SIZE_BYTES) {
       throw new FileSizeLimitError(file.name, file.size, MAX_FILE_SIZE_BYTES);
     }
 
-    const buffer = await file.arrayBuffer();
+    const buffer = existingBuffer ?? (await file.arrayBuffer());
     const pdfDoc = await loadPdfSafely(buffer, file.name);
 
     return {
@@ -148,25 +161,33 @@ export class ClientPdfService {
       throw new InvalidOperationError("Please select at least 2 PDF files to merge.");
     }
 
-    onProgress?.(5, "Reading input documents...");
-    const fileEntries: Array<{ name: string; buffer: ArrayBuffer }> = [];
-
-    for (let i = 0; i < files.length; i++) {
-      const f = files[i];
-      if (f.size > MAX_FILE_SIZE_BYTES) {
-        throw new FileSizeLimitError(f.name, f.size);
-      }
-      const buffer = await f.arrayBuffer();
-      validatePdfBuffer(f.name, buffer);
-      fileEntries.push({ name: f.name, buffer });
+    const combinedSize = files.reduce((sum, f) => sum + f.size, 0);
+    if (combinedSize > MAX_MERGE_TOTAL_BYTES) {
+      throw new MergeTotalSizeLimitError(combinedSize, MAX_MERGE_TOTAL_BYTES);
     }
 
+    onProgress?.(5, "Reading input documents...");
+    const loadMergeEntries = async () => {
+      const entries: Array<{ name: string; buffer: ArrayBuffer }> = [];
+      for (let i = 0; i < files.length; i++) {
+        const f = files[i];
+        if (f.size > MAX_FILE_SIZE_BYTES) {
+          throw new FileSizeLimitError(f.name, f.size);
+        }
+        const buffer = await f.arrayBuffer();
+        validatePdfBuffer(f.name, buffer);
+        entries.push({ name: f.name, buffer });
+      }
+      return entries;
+    };
+
+    const fileEntries = await loadMergeEntries();
     const options: MergeOptions = { files: fileEntries, outputFilename };
 
     return runWithWorkerOrFallback(
       "MERGE",
       options,
-      () => mergePdfDocuments(options, onProgress),
+      async () => mergePdfDocuments({ files: await loadMergeEntries(), outputFilename }, onProgress),
       onProgress
     );
   }
@@ -188,21 +209,24 @@ export class ClientPdfService {
       throw new FileSizeLimitError(file.name, file.size);
     }
 
-    const buffer = await file.arrayBuffer();
-    validatePdfBuffer(file.name, buffer);
-
-    const splitOpts: SplitOptions = {
-      file: { name: file.name, buffer },
-      mode,
-      ranges: options.ranges,
-      selectedPages: options.selectedPages,
-      outputFilename: options.outputFilename,
+    const buildSplitOpts = async (): Promise<SplitOptions> => {
+      const buffer = await file.arrayBuffer();
+      validatePdfBuffer(file.name, buffer);
+      return {
+        file: { name: file.name, buffer },
+        mode,
+        ranges: options.ranges,
+        selectedPages: options.selectedPages,
+        outputFilename: options.outputFilename,
+      };
     };
+
+    const splitOpts = await buildSplitOpts();
 
     return runWithWorkerOrFallback(
       "SPLIT",
       splitOpts,
-      () => splitPdfDocument(splitOpts, onProgress),
+      async () => splitPdfDocument(await buildSplitOpts(), onProgress),
       onProgress
     );
   }
@@ -220,19 +244,22 @@ export class ClientPdfService {
       throw new FileSizeLimitError(file.name, file.size);
     }
 
-    const buffer = await file.arrayBuffer();
-    validatePdfBuffer(file.name, buffer);
-
-    const rotateOpts: RotateOptions = {
-      file: { name: file.name, buffer },
-      pageRotations,
-      outputFilename,
+    const buildRotateOpts = async (): Promise<RotateOptions> => {
+      const buffer = await file.arrayBuffer();
+      validatePdfBuffer(file.name, buffer);
+      return {
+        file: { name: file.name, buffer },
+        pageRotations,
+        outputFilename,
+      };
     };
+
+    const rotateOpts = await buildRotateOpts();
 
     return runWithWorkerOrFallback(
       "ROTATE",
       rotateOpts,
-      () => rotatePdfDocument(rotateOpts, onProgress),
+      async () => rotatePdfDocument(await buildRotateOpts(), onProgress),
       onProgress
     );
   }
@@ -250,19 +277,22 @@ export class ClientPdfService {
       throw new FileSizeLimitError(file.name, file.size);
     }
 
-    const buffer = await file.arrayBuffer();
-    validatePdfBuffer(file.name, buffer);
-
-    const reorderOpts: ReorderOptions = {
-      file: { name: file.name, buffer },
-      newPageOrder,
-      outputFilename,
+    const buildReorderOpts = async (): Promise<ReorderOptions> => {
+      const buffer = await file.arrayBuffer();
+      validatePdfBuffer(file.name, buffer);
+      return {
+        file: { name: file.name, buffer },
+        newPageOrder,
+        outputFilename,
+      };
     };
+
+    const reorderOpts = await buildReorderOpts();
 
     return runWithWorkerOrFallback(
       "REORDER",
       reorderOpts,
-      () => reorderPdfDocument(reorderOpts, onProgress),
+      async () => reorderPdfDocument(await buildReorderOpts(), onProgress),
       onProgress
     );
   }
@@ -280,19 +310,22 @@ export class ClientPdfService {
       throw new FileSizeLimitError(file.name, file.size);
     }
 
-    const buffer = await file.arrayBuffer();
-    validatePdfBuffer(file.name, buffer);
-
-    const removeOpts: RemoveOptions = {
-      file: { name: file.name, buffer },
-      pagesToRemove,
-      outputFilename,
+    const buildRemoveOpts = async (): Promise<RemoveOptions> => {
+      const buffer = await file.arrayBuffer();
+      validatePdfBuffer(file.name, buffer);
+      return {
+        file: { name: file.name, buffer },
+        pagesToRemove,
+        outputFilename,
+      };
     };
+
+    const removeOpts = await buildRemoveOpts();
 
     return runWithWorkerOrFallback(
       "REMOVE",
       removeOpts,
-      () => removePdfDocument(removeOpts, onProgress),
+      async () => removePdfDocument(await buildRemoveOpts(), onProgress),
       onProgress
     );
   }
@@ -319,6 +352,7 @@ export {
   EncryptedPdfError,
   CorruptedPdfError,
   FileSizeLimitError,
+  MergeTotalSizeLimitError,
   PageCountLimitError,
   InvalidOperationError,
 };

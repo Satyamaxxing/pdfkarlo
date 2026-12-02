@@ -453,7 +453,7 @@ export default function SecurityPage() {
               What is the maximum file size I can process?
             </h3>
             <p className="mt-2 text-xs text-slate-600 leading-relaxed pl-6">
-              Because execution runs on your device, processing limits are governed by your device&apos;s available RAM. PDFKarlo comfortably handles documents up to 50 MB to 100 MB with dozens of high-resolution pages.
+              Because execution runs on your device, processing limits are governed by your device&apos;s available RAM. PDFKarlo enforces up to 100 MB per individual file (and 200 MB combined when merging PDFs), using worker memory transfers and explicit buffer cleanup to handle large multi-page documents reliably.
             </p>
           </div>
 

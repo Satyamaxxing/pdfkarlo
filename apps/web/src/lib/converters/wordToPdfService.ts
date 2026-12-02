@@ -372,6 +372,9 @@ function computeSectionSlices(section: HTMLElement, sectionIndex: number): PageS
   return slices;
 }
 
+const TRANSPARENT_1PX_DATA_URL =
+  "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
 function buildCaptureFrameForSlice(
   sections: HTMLElement[],
   slice: PageSliceSpec,
@@ -431,7 +434,33 @@ function buildCaptureFrameForSlice(
   viewport.style.overflow = "hidden";
 
   const origArticle = (origSection.querySelector(":scope > article") as HTMLElement | null) || origSection;
+  const origArtRect = origArticle.getBoundingClientRect();
+  const origImgs = Array.from(origArticle.querySelectorAll("img"));
+  const imgVisibility = origImgs.map((img) => {
+    const r = img.getBoundingClientRect();
+    const top = r.top - origArtRect.top;
+    const bottom = r.bottom - origArtRect.top;
+    return {
+      visible: bottom >= slice.sliceStart - 4 && top <= slice.sliceEnd + 4,
+      width: r.width,
+      height: r.height,
+    };
+  });
+
   const clonedArt = origArticle.cloneNode(true) as HTMLElement;
+  // Stub off-screen images with a 1px placeholder (preserving box dimensions) so SVG capture
+  // never serializes dozens of off-screen multi-megabyte data URLs per page.
+  const clonedImgs = Array.from(clonedArt.querySelectorAll("img"));
+  for (let idx = 0; idx < clonedImgs.length; idx++) {
+    const info = imgVisibility[idx];
+    if (info && !info.visible) {
+      const cImg = clonedImgs[idx];
+      if (info.width > 0) cImg.style.width = `${info.width}px`;
+      if (info.height > 0) cImg.style.height = `${info.height}px`;
+      cImg.src = TRANSPARENT_1PX_DATA_URL;
+    }
+  }
+
   clonedArt.className = origArticle.className;
   clonedArt.style.marginTop = `${-slice.sliceStart}px`;
   viewport.appendChild(clonedArt);
@@ -578,7 +607,7 @@ async function renderDocxIntoHiddenSandbox(buffer: ArrayBuffer): Promise<{
   sandbox.appendChild(bodyHost);
   document.body.appendChild(sandbox);
 
-  await renderAsync(buffer.slice(0), bodyHost, styleHost, {
+  await renderAsync(buffer, bodyHost, styleHost, {
     className: "docx",
     inWrapper: false,
     ignoreWidth: false,
@@ -726,7 +755,7 @@ export class WordToPdfService {
     } = options;
 
     onProgress?.(5, "Validating .docx file locally...");
-    const buffer = await file.arrayBuffer();
+    let buffer: ArrayBuffer | null = await file.arrayBuffer();
     const meta = await validateAndInspectDocx(file.name, buffer);
 
     if (typeof document === "undefined") {
@@ -735,6 +764,7 @@ export class WordToPdfService {
 
     onProgress?.(15, "Rendering Word formatting, tables, and images...");
     const { sandbox, sections, stylesHtml } = await renderDocxIntoHiddenSandbox(buffer);
+    buffer = null; // Release raw zip ArrayBuffer once DOM layout is rendered
 
     try {
       const slices: PageSliceSpec[] = [];
@@ -759,6 +789,8 @@ export class WordToPdfService {
         : null;
 
       let totalSearchableRuns = 0;
+      // Adaptive scale keeps memory bounded on dense multi-page documents
+      const effectiveScale = slices.length > 30 ? Math.min(qualityScale, 1.5) : qualityScale;
 
       for (let i = 0; i < slices.length; i++) {
         const sl = slices[i];
@@ -770,28 +802,30 @@ export class WordToPdfService {
 
         try {
           const textRuns = includeSearchableText ? collectVisibleTextRuns(frame, viewportEl) : [];
-          const pngDataUrl = await domToPng(frame, {
-            scale: qualityScale,
+          // JPEG embeds raw DCT stream directly into pdf-lib without expensive JS RGBA inflate/deflate
+          const jpgDataUrl = await domToJpeg(frame, {
+            scale: effectiveScale,
+            quality: 0.93,
             backgroundColor: "#ffffff",
             font: false,
           });
 
-          const base64 = pngDataUrl.split(",")[1];
+          const base64 = jpgDataUrl.split(",")[1];
           if (!base64) {
             throw new Error(`Failed to encode page ${i + 1} image.`);
           }
           const binStr = atob(base64);
-          const pngBytes = new Uint8Array(binStr.length);
+          const jpgBytes = new Uint8Array(binStr.length);
           for (let b = 0; b < binStr.length; b++) {
-            pngBytes[b] = binStr.charCodeAt(b);
+            jpgBytes[b] = binStr.charCodeAt(b);
           }
 
-          const embeddedPng = await pdfDoc.embedPng(pngBytes);
+          const embeddedJpg = await pdfDoc.embedJpg(jpgBytes);
           const pageWPt = sl.pageW * PX_TO_PT;
           const pageHPt = sl.pageH * PX_TO_PT;
           const pdfPage = pdfDoc.addPage([pageWPt, pageHPt]);
 
-          pdfPage.drawImage(embeddedPng, {
+          pdfPage.drawImage(embeddedJpg, {
             x: 0,
             y: 0,
             width: pageWPt,

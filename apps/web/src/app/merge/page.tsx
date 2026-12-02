@@ -29,8 +29,9 @@ import {
   ArrowRight,
   Sparkles,
 } from "lucide-react";
-import { ClientPdfService } from "@/lib/pdf/clientPdfService";
-import { ProcessedOutput } from "@/lib/pdf/types";
+import { ClientPdfService, FileSizeLimitError } from "@/lib/pdf/clientPdfService";
+import { PdfThumbnailService } from "@/lib/pdf/thumbnailService";
+import { MAX_FILE_SIZE_BYTES, MAX_MERGE_TOTAL_BYTES, ProcessedOutput } from "@/lib/pdf/types";
 import { ToolSeoSection } from "@/components/ToolSeoSection";
 import { MERGE_SEO_DATA } from "@/lib/seoData";
 import { useWorkspaceUI } from "@/components/WorkspaceUIContext";
@@ -98,8 +99,11 @@ export default function MergePdfPage() {
     // Inspect each new file in background
     for (const item of newItems) {
       try {
+        if (item.file.size > MAX_FILE_SIZE_BYTES) {
+          throw new FileSizeLimitError(item.file.name, item.file.size, MAX_FILE_SIZE_BYTES);
+        }
         const buffer = await item.file.arrayBuffer();
-        const inspection = await ClientPdfService.inspectFile(item.file);
+        const inspection = await ClientPdfService.inspectFile(item.file, buffer);
         setDocs((prev) =>
           prev.map((d) =>
             d.id === item.id
@@ -130,6 +134,10 @@ export default function MergePdfPage() {
   };
 
   const handleRemoveDoc = (index: number) => {
+    const target = docs[index];
+    if (target) {
+      void PdfThumbnailService.disposeDocument(target.id);
+    }
     const updated = docs.filter((_, idx) => idx !== index);
     setDocs(updated);
     if (updated.length === 0) {
@@ -146,6 +154,9 @@ export default function MergePdfPage() {
   };
 
   const handleReset = () => {
+    for (const d of docs) {
+      void PdfThumbnailService.disposeDocument(d.id);
+    }
     setDocs([]);
     setZoomTarget(null);
     setProcessedOutput(null);
@@ -168,6 +179,8 @@ export default function MergePdfPage() {
   const totalCombinedBytes = useMemo(() => {
     return docs.reduce((sum, d) => sum + d.file.size, 0);
   }, [docs]);
+
+  const exceedsAggregateMergeLimit = totalCombinedBytes > MAX_MERGE_TOTAL_BYTES;
 
   // Flat list of all pages across all documents for Unified Sequence View
   const unifiedPageSequence = useMemo(() => {
@@ -201,7 +214,14 @@ export default function MergePdfPage() {
   }, [docs]);
 
   const handleMergeSubmit = async () => {
-    if (docs.length < 2 || hasEncryptedOrErrorDoc) return;
+    if (docs.length < 2 || hasEncryptedOrErrorDoc || exceedsAggregateMergeLimit) return;
+
+    const orderedFiles = docs.map((d) => d.file);
+    // Free cached preview buffers and PDF.js proxies before allocating merge buffers
+    for (const d of docs) {
+      void PdfThumbnailService.disposeDocument(d.id);
+    }
+    setDocs((prev) => prev.map((d) => ({ ...d, buffer: null })));
 
     setState("PROCESSING");
     setProgress(10);
@@ -209,7 +229,6 @@ export default function MergePdfPage() {
     setErrorMessage("");
 
     try {
-      const orderedFiles = docs.map((d) => d.file);
       const result = await ClientPdfService.merge(
         orderedFiles,
         "merged_document.pdf",
@@ -270,7 +289,7 @@ export default function MergePdfPage() {
             multiple={true}
             maxFiles={10}
             buttonText="Select PDF files"
-            sublabel="or drop PDFs here"
+            sublabel="or drop PDFs here (up to 100 MB each • 200 MB combined)"
           />
         </div>
       )}
@@ -309,10 +328,15 @@ export default function MergePdfPage() {
 
           {/* Document Order Management Bar */}
           <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
-                Document Merge Order ({docs.length})
-              </span>
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                  Document Merge Order ({docs.length})
+                </span>
+                <span className="text-[11px] font-medium text-slate-400">
+                  &bull; Max 100 MB / file, 200 MB combined
+                </span>
+              </div>
               <button
                 type="button"
                 onClick={() => addMoreInputRef.current?.click()}
@@ -388,7 +412,16 @@ export default function MergePdfPage() {
               <div className="p-3 rounded-xl bg-rose-50 text-rose-800 text-xs border border-rose-200 flex items-center gap-2">
                 <Lock className="w-4 h-4 text-rose-600 flex-shrink-0" />
                 <span>
-                  One or more documents are password-protected or unsupported. Please remove encrypted files before merging.
+                  One or more documents are password-protected, oversized (&gt;100 MB), or unsupported. Please remove flagged files before merging.
+                </span>
+              </div>
+            )}
+
+            {exceedsAggregateMergeLimit && (
+              <div className="p-3 rounded-xl bg-rose-50 text-rose-800 text-xs border border-rose-200 flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 text-rose-600 flex-shrink-0" />
+                <span>
+                  Combined merge size ({formatBytes(totalCombinedBytes)}) exceeds the safe {Math.round(MAX_MERGE_TOTAL_BYTES / (1024 * 1024))} MB browser aggregate limit. Remove a document or merge in smaller batches.
                 </span>
               </div>
             )}
@@ -449,7 +482,7 @@ export default function MergePdfPage() {
             </button>
             <button
               type="button"
-              disabled={docs.length < 2 || hasEncryptedOrErrorDoc}
+              disabled={docs.length < 2 || hasEncryptedOrErrorDoc || exceedsAggregateMergeLimit}
               onClick={handleMergeSubmit}
               className="px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-orange-600 hover:bg-orange-700 disabled:opacity-40 disabled:cursor-not-allowed shadow-md shadow-orange-600/20 transition-all flex items-center gap-2 cursor-pointer"
             >

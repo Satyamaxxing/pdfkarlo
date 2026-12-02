@@ -66,7 +66,7 @@ const jsonLd = {
         "Live local page previews before exporting",
         "Optional invisible searchable text layer",
         "Zero server uploads - 100% in-browser processing",
-        "Supports files up to 50 MB",
+        "Supports files up to 100 MB",
       ],
     },
     {

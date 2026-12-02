@@ -13,6 +13,8 @@ import { useWorkspaceUI } from "@/components/WorkspaceUIContext";
 import { ClientPdfService } from "@/lib/pdf/clientPdfService";
 import { WordToPdfService } from "@/lib/converters/wordToPdfService";
 import {
+  FileSizeLimitError,
+  MAX_FILE_SIZE_BYTES,
   ProcessedOutput,
   WordToPdfInspection,
   WordToPdfStats,
@@ -126,6 +128,9 @@ export default function WordToPdfPage() {
     setInspectStatus("Validating Word (.docx) archive...");
 
     try {
+      if (target.size > MAX_FILE_SIZE_BYTES) {
+        throw new FileSizeLimitError(target.name, target.size, MAX_FILE_SIZE_BYTES);
+      }
       const info = await WordToPdfService.inspect(target, (pct, msg) => {
         setInspectProgress(pct);
         setInspectStatus(msg);
@@ -249,7 +254,7 @@ export default function WordToPdfPage() {
             multiple={false}
             maxFiles={1}
             buttonText="Select Word (.docx) file"
-            sublabel="or drop .docx file here (up to 50 MB)"
+            sublabel="or drop .docx file here (up to 100 MB)"
             dragSublabel="Drop your Word (.docx) file here"
           />
         </div>

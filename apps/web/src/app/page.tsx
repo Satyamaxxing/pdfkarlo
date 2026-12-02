@@ -59,7 +59,7 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-5 text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed font-normal max-w-xl">
-              <strong className="text-slate-900 font-semibold">PDF ka kaam online karo, free mein — with PDFKarlo.</strong> Fast, private, and 100% browser-local. Merge, split, rotate, reorder, remove pages, and convert PDF &amp; Word files directly on your device with isolated client-side engines &mdash; no server uploads, no accounts, and up to 50 MB per file.
+              <strong className="text-slate-900 font-semibold">PDF ka kaam online karo, free mein — with PDFKarlo.</strong> Fast, private, and 100% browser-local. Merge, split, rotate, reorder, remove pages, and convert PDF &amp; Word files directly on your device with isolated client-side engines &mdash; no server uploads, no accounts, and up to 100 MB per file.
             </p>
 
             {/* Core Trust & Architecture Points */}
@@ -124,11 +124,11 @@ export default function HomePage() {
 
           {/* 4 Feature Points in High-Impact Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 pt-6 border-t border-slate-100">
-            {/* 1. Max 50 MB / file */}
+            {/* 1. Max 100 MB / file */}
             <div className="p-5 rounded-2xl bg-slate-50/80 border border-slate-200/70 hover:border-orange-300 hover:bg-orange-50/30 transition-all group">
               <div className="flex items-center gap-2 text-emerald-700 font-bold text-sm mb-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                <span>Max 50 MB / file</span>
+                <span>Max 100 MB / file</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
                 Handles heavy multipage documents, scanned reports, and high-res PDFs directly in browser RAM without server timeouts.
@@ -242,7 +242,7 @@ export default function HomePage() {
             Frequently Asked Questions
           </h2>
           <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
-            Everything you need to know about PDFKarlo, our free in-browser PDF utilities, document privacy, and 50 MB per-file limits.
+            Everything you need to know about PDFKarlo, our free in-browser PDF utilities, document privacy, and 100 MB per-file limits.
           </p>
         </div>
 

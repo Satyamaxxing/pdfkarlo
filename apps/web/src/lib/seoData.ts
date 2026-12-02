@@ -63,7 +63,7 @@ export const MERGE_SEO_DATA: ToolSeoData = {
       step: 1,
       title: "Select or Drop PDF Files",
       description:
-        "Choose two or more PDF documents from your computer or mobile device. PDFKarlo supports files up to 50 MB each.",
+        "Choose two or more PDF documents from your computer or mobile device. PDFKarlo supports files up to 100 MB each (200 MB combined).",
     },
     {
       step: 2,
@@ -113,7 +113,7 @@ export const MERGE_SEO_DATA: ToolSeoData = {
     },
   ],
   specifications: {
-    maxFileSize: "50 MB per file",
+    maxFileSize: "100 MB per file (200 MB combined)",
     engine: "pdf-lib & isolated Web Workers",
     privacy: "100% In-Browser (0 bytes uploaded)",
     outputFormat: "Standard Vector PDF (.pdf)",
@@ -138,7 +138,7 @@ export const MERGE_SEO_DATA: ToolSeoData = {
     {
       question: "What is the maximum supported PDF file size?",
       answer:
-        "PDFKarlo supports files up to 50 MB per file. This limit is designed to ensure smooth, responsive memory allocation within your browser without causing tab crashes.",
+        "PDFKarlo supports individual PDF files up to 100 MB each (up to 200 MB combined when merging). These limits are designed to ensure smooth, responsive memory allocation within your browser without causing tab crashes.",
     },
     {
       question: "Can I merge password-protected PDFs?",
@@ -170,7 +170,7 @@ export const SPLIT_SEO_DATA: ToolSeoData = {
       step: 1,
       title: "Upload Your PDF Document",
       description:
-        "Choose any PDF document up to 50 MB from your device. PDFKarlo renders real-time page thumbnails in your browser.",
+        "Choose any PDF document up to 100 MB from your device. PDFKarlo renders real-time page thumbnails in your browser.",
     },
     {
       step: 2,
@@ -220,7 +220,7 @@ export const SPLIT_SEO_DATA: ToolSeoData = {
     },
   ],
   specifications: {
-    maxFileSize: "50 MB per file",
+    maxFileSize: "100 MB per file",
     engine: "pdf-lib, JSZip & Web Workers",
     privacy: "100% In-Browser (0 bytes uploaded)",
     outputFormat: "Individual PDFs (.pdf) or ZIP Archive (.zip)",
@@ -272,7 +272,7 @@ export const ROTATE_SEO_DATA: ToolSeoData = {
       step: 1,
       title: "Choose PDF Document",
       description:
-        "Select your PDF file (up to 50 MB). Real-time thumbnails will render locally for every page in your document.",
+        "Select your PDF file (up to 100 MB). Real-time thumbnails will render locally for every page in your document.",
     },
     {
       step: 2,
@@ -322,7 +322,7 @@ export const ROTATE_SEO_DATA: ToolSeoData = {
     },
   ],
   specifications: {
-    maxFileSize: "50 MB per file",
+    maxFileSize: "100 MB per file",
     engine: "pdf-lib & Web Workers",
     privacy: "100% In-Browser (0 bytes uploaded)",
     outputFormat: "Standard Vector PDF (.pdf)",
@@ -347,7 +347,7 @@ export const ROTATE_SEO_DATA: ToolSeoData = {
     {
       question: "What is the file size limit for rotating PDFs?",
       answer:
-        "You can rotate PDF files up to 50 MB per file directly in your browser without any upload lag.",
+        "You can rotate PDF files up to 100 MB per file directly in your browser without any upload lag.",
     },
     {
       question: "PDF rotate kaise kare (How to rotate in Hindi)?",
@@ -374,7 +374,7 @@ export const REORDER_SEO_DATA: ToolSeoData = {
       step: 1,
       title: "Add PDF Document",
       description:
-        "Select your PDF file (up to 50 MB). Real-time thumbnails will render locally so you can see every page clearly.",
+        "Select your PDF file (up to 100 MB). Real-time thumbnails will render locally so you can see every page clearly.",
     },
     {
       step: 2,
@@ -424,7 +424,7 @@ export const REORDER_SEO_DATA: ToolSeoData = {
     },
   ],
   specifications: {
-    maxFileSize: "50 MB per file",
+    maxFileSize: "100 MB per file",
     engine: "pdf-lib & Web Workers",
     privacy: "100% In-Browser (0 bytes uploaded)",
     outputFormat: "Standard Vector PDF (.pdf)",
@@ -449,7 +449,7 @@ export const REORDER_SEO_DATA: ToolSeoData = {
     {
       question: "What is the maximum file size for reordering?",
       answer:
-        "PDFKarlo supports PDF files up to 50 MB per file directly within client memory.",
+        "PDFKarlo supports PDF files up to 100 MB per file directly within client memory.",
     },
     {
       question: "PDF page order kaise change kare (How to reorder in Hindi)?",
@@ -476,7 +476,7 @@ export const REMOVE_SEO_DATA: ToolSeoData = {
       step: 1,
       title: "Upload PDF File",
       description:
-        "Select your PDF document (up to 50 MB). Live visual thumbnails will be generated for every page in your file.",
+        "Select your PDF document (up to 100 MB). Live visual thumbnails will be generated for every page in your file.",
     },
     {
       step: 2,
@@ -526,7 +526,7 @@ export const REMOVE_SEO_DATA: ToolSeoData = {
     },
   ],
   specifications: {
-    maxFileSize: "50 MB per file",
+    maxFileSize: "100 MB per file",
     engine: "pdf-lib & Web Workers",
     privacy: "100% In-Browser (0 bytes uploaded)",
     outputFormat: "Standard Vector PDF (.pdf)",
@@ -578,7 +578,7 @@ export const PDF_TO_WORD_SEO_DATA: ToolSeoData = {
       step: 1,
       title: "Select Your PDF Document",
       description:
-        "Choose a PDF file (up to 50 MB) from your device. PDFKarlo checks file signatures, page counts, and whether an embedded text layer is present.",
+        "Choose a PDF file (up to 100 MB) from your device. PDFKarlo checks file signatures, page counts, and whether an embedded text layer is present.",
     },
     {
       step: 2,
@@ -628,7 +628,7 @@ export const PDF_TO_WORD_SEO_DATA: ToolSeoData = {
     },
   ],
   specifications: {
-    maxFileSize: "50 MB per file (up to 500 pages)",
+    maxFileSize: "100 MB per file (up to 500 pages)",
     engine: "pdfjs-dist, pdf-lib & docx (Client-Side)",
     privacy: "100% In-Browser (0 bytes uploaded)",
     outputFormat: "Microsoft Word (.docx)",
@@ -686,7 +686,7 @@ export const WORD_TO_PDF_SEO_DATA: ToolSeoData = {
       step: 1,
       title: "Select a .DOCX Word Document",
       description:
-        "Choose or drop a .docx file (up to 50 MB) from your computer or phone. PDFKarlo validates the OOXML archive and checks for encryption or legacy .doc files.",
+        "Choose or drop a .docx file (up to 100 MB) from your computer or phone. PDFKarlo validates the OOXML archive and checks for encryption or legacy .doc files.",
     },
     {
       step: 2,
@@ -736,7 +736,7 @@ export const WORD_TO_PDF_SEO_DATA: ToolSeoData = {
     },
   ],
   specifications: {
-    maxFileSize: "50 MB per .docx file (up to 500 pages)",
+    maxFileSize: "100 MB per .docx file (up to 500 pages)",
     engine: "docx-preview, modern-screenshot & pdf-lib",
     privacy: "100% In-Browser (0 bytes uploaded)",
     outputFormat: "Standard Portable Document Format (.pdf)",
@@ -752,7 +752,7 @@ export const WORD_TO_PDF_SEO_DATA: ToolSeoData = {
     {
       question: "Which Word file formats are supported?",
       answer:
-        "PDFKarlo supports modern Microsoft Word .docx files up to 50 MB. Legacy binary .doc files, .rtf, .odt, and password-encrypted Word files are cleanly detected and rejected with instructions on how to re-save as unencrypted .docx.",
+        "PDFKarlo supports modern Microsoft Word .docx files up to 100 MB. Legacy binary .doc files, .rtf, .odt, and password-encrypted Word files are cleanly detected and rejected with instructions on how to re-save as unencrypted .docx.",
     },
     {
       question: "Does Word to PDF preserve tables, colors, and embedded images?",
@@ -802,7 +802,7 @@ export const HOMEPAGE_FAQS: FaqItem[] = [
   {
     question: "What is the maximum PDF file size supported?",
     answer:
-      "PDFKarlo supports PDF files up to 50 MB per file. This limit is intentionally configured to guarantee fast, responsive memory allocation directly inside your browser without causing browser tabs to crash.",
+      "PDFKarlo supports individual files up to 100 MB per file (and up to 200 MB combined when merging PDFs), up to 500 pages. This limit is intentionally configured to guarantee fast, responsive memory allocation directly inside your browser without causing browser tabs to crash.",
   },
   {
     question: "Do I need to create an account or install any software?",

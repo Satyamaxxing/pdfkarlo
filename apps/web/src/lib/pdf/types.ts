@@ -2,7 +2,8 @@
  * Types and Error Definitions for In-Browser PDF Processing Engine
  */
 
-export const MAX_FILE_SIZE_BYTES = 50 * 1024 * 1024; // 50 MB safeguard per file
+export const MAX_FILE_SIZE_BYTES = 100 * 1024 * 1024; // 100 MB safeguard per individual file
+export const MAX_MERGE_TOTAL_BYTES = 200 * 1024 * 1024; // 200 MB combined input safeguard for Merge
 export const MAX_TOTAL_PAGES = 500; // Safeguard against memory exhaustion on mobile/desktop browsers
 
 export class PdfEngineError extends Error {
@@ -43,10 +44,22 @@ export class FileSizeLimitError extends PdfEngineError {
     const sizeMb = (sizeBytes / (1024 * 1024)).toFixed(1);
     const limitMb = (limitBytes / (1024 * 1024)).toFixed(0);
     super(
-      `"${filename}" (${sizeMb} MB) exceeds the maximum safe browser memory limit of ${limitMb} MB. Please use a smaller file to avoid browser crashes.`,
+      `"${filename}" (${sizeMb} MB) exceeds the maximum safe browser memory limit of ${limitMb} MB per file. Please use a smaller file to avoid browser crashes.`,
       "FILE_SIZE_LIMIT_EXCEEDED"
     );
     this.name = "FileSizeLimitError";
+  }
+}
+
+export class MergeTotalSizeLimitError extends PdfEngineError {
+  constructor(totalBytes: number, limitBytes: number = MAX_MERGE_TOTAL_BYTES) {
+    const totalMb = (totalBytes / (1024 * 1024)).toFixed(1);
+    const limitMb = (limitBytes / (1024 * 1024)).toFixed(0);
+    super(
+      `Combined merge size (${totalMb} MB) exceeds the maximum safe browser memory limit of ${limitMb} MB total. Please remove some files or merge in smaller batches.`,
+      "MERGE_TOTAL_SIZE_LIMIT_EXCEEDED"
+    );
+    this.name = "MergeTotalSizeLimitError";
   }
 }
 
@@ -70,6 +83,15 @@ export class InvalidOperationError extends PdfEngineError {
 export interface ProcessedOutput {
   id: string;
   blob: Blob;
+  filename: string;
+  fileSizeBytes: number;
+  mimeType: string;
+  pageCount?: number;
+}
+
+export interface WorkerTransferableResult {
+  id: string;
+  buffer: ArrayBuffer;
   filename: string;
   fileSizeBytes: number;
   mimeType: string;

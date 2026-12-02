@@ -28,7 +28,7 @@ Perfect 1:1 formatting parity across PDF and Word is not claimed because PDF (fi
 5. **Encrypted / Corrupted Files:** Password-protected PDFs and files failing `%PDF-` header validation are cleanly rejected.
 
 ### Word to PDF (`DOCX → PDF`)
-1. **Supported Input Formats:** Only unencrypted `.docx` (OOXML) files up to 50 MB are supported. Legacy binary `.doc` (Word 97–2003), `.rtf`, `.odt`, and password-encrypted `.docx` files are rejected with clear guidance.
+1. **Supported Input Formats:** Only unencrypted `.docx` (OOXML) files up to 100 MB (max 500 pages) are supported. Legacy binary `.doc` (Word 97–2003), `.rtf`, `.odt`, and password-encrypted `.docx` files are rejected with clear guidance. Note that large, image-dense `.docx` conversions render HTML snapshots per page in the browser, so files near 75–100 MB take longer (around 20–30 seconds on desktop) and require sufficient device RAM.
 2. **Font Substitution:** Proprietary desktop Microsoft Word fonts not installed on the user's device fall back to system equivalents, which may slightly shift line breaks or page counts.
 3. **Legacy Vector Graphics & Advanced Word Features:** Windows Metafiles (`.emf`/`.wmf`) cannot render natively in browsers; dynamic TOC page numbers, VBA macros, SmartArt, and tracked-change balloons may render with differences.
 4. **Output Composition:** Output PDF pages are rendered from high-resolution browser layout snapshots with an optional invisible searchable text layer (`TextRenderingMode.Invisible`) for standard Latin/WinAnsi text; non-WinAnsi scripts remain visually crisp in the page image but are skipped in the invisible text layer.

@@ -67,7 +67,7 @@ const jsonLd = {
         "Burst all pages into standalone PDF files in a ZIP",
         "Visual page selection and high-resolution preview",
         "Zero server uploads - 100% in-browser processing",
-        "Supports files up to 50 MB",
+        "Supports files up to 100 MB",
       ],
     },
     {

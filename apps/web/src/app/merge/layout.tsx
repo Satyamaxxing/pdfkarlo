@@ -66,7 +66,7 @@ const jsonLd = {
         "Visual page-level drag-and-drop reordering",
         "Document sequencing by upload or custom order",
         "Zero server uploads - 100% client-side memory execution",
-        "Supports files up to 50 MB each",
+        "Supports files up to 100 MB each (200 MB combined)",
       ],
     },
     {

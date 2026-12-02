@@ -26,8 +26,9 @@ import {
   ListOrdered,
   Lock,
 } from "lucide-react";
-import { ClientPdfService } from "@/lib/pdf/clientPdfService";
-import { ProcessedOutput } from "@/lib/pdf/types";
+import { ClientPdfService, FileSizeLimitError } from "@/lib/pdf/clientPdfService";
+import { PdfThumbnailService } from "@/lib/pdf/thumbnailService";
+import { MAX_FILE_SIZE_BYTES, ProcessedOutput } from "@/lib/pdf/types";
 import { ToolSeoSection } from "@/components/ToolSeoSection";
 import { REORDER_SEO_DATA } from "@/lib/seoData";
 import { useWorkspaceUI } from "@/components/WorkspaceUIContext";
@@ -68,6 +69,8 @@ export default function ReorderPdfPage() {
   const [processedOutput, setProcessedOutput] = useState<ProcessedOutput | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
 
+  const docKey = file ? `${file.name}_${file.size}_${file.lastModified}` : "";
+
   const handleFileSelected = async (selected: File[]) => {
     if (!selected || selected.length === 0) return;
     const target = selected[0];
@@ -77,10 +80,13 @@ export default function ReorderPdfPage() {
     setErrorMessage("");
 
     try {
+      if (target.size > MAX_FILE_SIZE_BYTES) {
+        throw new FileSizeLimitError(target.name, target.size, MAX_FILE_SIZE_BYTES);
+      }
       const buffer = await target.arrayBuffer();
       setFileBuffer(buffer);
 
-      const inspection = await ClientPdfService.inspectFile(target);
+      const inspection = await ClientPdfService.inspectFile(target, buffer);
       setIsDetectingPages(false);
       setPageCount(inspection.pageCount);
 
@@ -94,6 +100,7 @@ export default function ReorderPdfPage() {
   };
 
   const handleReset = () => {
+    if (docKey) void PdfThumbnailService.disposeDocument(docKey);
     setFile(null);
     setFileBuffer(null);
     setPageCount(null);
@@ -187,6 +194,8 @@ export default function ReorderPdfPage() {
       return;
     }
 
+    if (docKey) void PdfThumbnailService.disposeDocument(docKey);
+    setFileBuffer(null);
     setState("PROCESSING");
     setProgress(10);
     setStatusText("Reordering pages locally in browser...");
@@ -251,7 +260,7 @@ export default function ReorderPdfPage() {
             multiple={false}
             maxFiles={1}
             buttonText="Select PDF file"
-            sublabel="or drop PDF here"
+            sublabel="or drop PDF here (up to 100 MB)"
           />
         </div>
       )}
@@ -327,7 +336,7 @@ export default function ReorderPdfPage() {
               return (
                 <PdfThumbnailCard
                   key={`${origPageNum}-${newIndex}`}
-                  docId={file.name}
+                  docId={docKey}
                   buffer={fileBuffer}
                   pageNumber={origPageNum}
                   displayIndex={newIndex + 1}
@@ -511,7 +520,7 @@ export default function ReorderPdfPage() {
         <PagePreviewModal
           isOpen={zoomPage !== null}
           onClose={() => setZoomPage(null)}
-          docId={file.name}
+          docId={docKey}
           buffer={fileBuffer}
           pageNumber={zoomPage || 1}
           totalPages={pageCount || pageOrder.length || 1}

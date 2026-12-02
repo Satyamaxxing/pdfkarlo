@@ -66,7 +66,7 @@ const jsonLd = {
         "One-click Reverse Order and Reset to Original",
         "Instant live page thumbnail previews",
         "Zero server uploads - 100% browser-local processing",
-        "Supports files up to 50 MB",
+        "Supports files up to 100 MB",
       ],
     },
     {

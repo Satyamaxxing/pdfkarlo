@@ -26,8 +26,9 @@ import {
   Lock,
   FileText,
 } from "lucide-react";
-import { ClientPdfService } from "@/lib/pdf/clientPdfService";
-import { ProcessedOutput, SplitMode } from "@/lib/pdf/types";
+import { ClientPdfService, FileSizeLimitError } from "@/lib/pdf/clientPdfService";
+import { PdfThumbnailService } from "@/lib/pdf/thumbnailService";
+import { MAX_FILE_SIZE_BYTES, ProcessedOutput, SplitMode } from "@/lib/pdf/types";
 import { ToolSeoSection } from "@/components/ToolSeoSection";
 import { SPLIT_SEO_DATA } from "@/lib/seoData";
 import { useWorkspaceUI } from "@/components/WorkspaceUIContext";
@@ -79,10 +80,13 @@ export default function SplitPdfPage() {
     setErrorMessage("");
 
     try {
+      if (target.size > MAX_FILE_SIZE_BYTES) {
+        throw new FileSizeLimitError(target.name, target.size, MAX_FILE_SIZE_BYTES);
+      }
       const buffer = await target.arrayBuffer();
       setFileBuffer(buffer);
 
-      const inspection = await ClientPdfService.inspectFile(target);
+      const inspection = await ClientPdfService.inspectFile(target, buffer);
       setIsDetectingPages(false);
       setPageCount(inspection.pageCount);
 
@@ -101,7 +105,10 @@ export default function SplitPdfPage() {
     }
   };
 
+  const docKey = file ? `${file.name}_${file.size}_${file.lastModified}` : "";
+
   const handleReset = () => {
+    if (docKey) void PdfThumbnailService.disposeDocument(docKey);
     setFile(null);
     setFileBuffer(null);
     setPageCount(null);
@@ -194,6 +201,8 @@ export default function SplitPdfPage() {
   const handleSubmit = async () => {
     if (!file || validationError) return;
 
+    if (docKey) void PdfThumbnailService.disposeDocument(docKey);
+    setFileBuffer(null);
     setState("PROCESSING");
     setProgress(10);
     setStatusText("Preparing split operation locally in browser...");
@@ -263,7 +272,7 @@ export default function SplitPdfPage() {
             multiple={false}
             maxFiles={1}
             buttonText="Select PDF file"
-            sublabel="or drop PDF here"
+            sublabel="or drop PDF here (up to 100 MB)"
           />
         </div>
       )}
@@ -465,7 +474,7 @@ export default function SplitPdfPage() {
               return (
                 <PdfThumbnailCard
                   key={pageNum}
-                  docId={file.name}
+                  docId={docKey}
                   buffer={fileBuffer}
                   pageNumber={pageNum}
                   isSelected={isExtractSelected}
@@ -639,7 +648,7 @@ export default function SplitPdfPage() {
         <PagePreviewModal
           isOpen={zoomPage !== null}
           onClose={() => setZoomPage(null)}
-          docId={file.name}
+          docId={docKey}
           buffer={fileBuffer}
           pageNumber={zoomPage || 1}
           totalPages={pageCount || 1}

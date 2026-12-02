@@ -85,7 +85,7 @@ export const Footer: React.FC = () => {
             </p>
             <div className="flex items-center gap-2 text-emerald-700 font-bold">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>100% Free &bull; Max 50 MB / file &bull; 0 Bytes Uploaded</span>
+              <span>100% Free &bull; Max 100 MB / file &bull; 0 Bytes Uploaded</span>
             </div>
           </div>
 
@@ -169,7 +169,7 @@ export const Footer: React.FC = () => {
             </h5>
             <ul className="space-y-2 text-slate-600">
               <li className="text-slate-500">Free Tier &bull; No Upgrades</li>
-              <li className="text-slate-500">Max 50 MB / file</li>
+              <li className="text-slate-500">Max 100 MB / file</li>
               <li className="text-slate-500">No Account Required</li>
               <li className="text-slate-500">Open-Source Engine</li>
             </ul>

@@ -65,7 +65,7 @@ const jsonLd = {
         "Zero-page deletion protection safeguard",
         "Instant live page previews with zoom modal",
         "Zero server uploads - 100% private in-browser processing",
-        "Supports files up to 50 MB",
+        "Supports files up to 100 MB",
       ],
     },
     {

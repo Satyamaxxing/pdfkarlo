@@ -65,7 +65,7 @@ const jsonLd = {
         "Bidirectional rotation (CW +90°, CCW -90°, 180° flip)",
         "Instant visual preview with high-resolution page modal",
         "Zero server uploads - 100% client-side execution",
-        "Supports files up to 50 MB",
+        "Supports files up to 100 MB",
       ],
     },
     {

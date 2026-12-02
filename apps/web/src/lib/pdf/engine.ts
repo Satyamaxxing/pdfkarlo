@@ -8,13 +8,16 @@ import { PDFDocument, degrees } from "pdf-lib";
 import JSZip from "jszip";
 import {
   MAX_FILE_SIZE_BYTES,
+  MAX_MERGE_TOTAL_BYTES,
   MAX_TOTAL_PAGES,
   EncryptedPdfError,
   CorruptedPdfError,
   FileSizeLimitError,
+  MergeTotalSizeLimitError,
   PageCountLimitError,
   InvalidOperationError,
   ProcessedOutput,
+  WorkerTransferableResult,
   ProgressCallback,
   MergeOptions,
   SplitOptions,
@@ -23,6 +26,43 @@ import {
   RemoveOptions,
   SplitRangeSpec,
 } from "./types";
+
+function uint8ToOwnedArrayBuffer(bytes: Uint8Array): ArrayBuffer {
+  if (bytes.byteOffset === 0 && bytes.byteLength === bytes.buffer.byteLength && bytes.buffer instanceof ArrayBuffer) {
+    return bytes.buffer;
+  }
+  const copy = new Uint8Array(bytes.byteLength);
+  copy.set(bytes);
+  return copy.buffer;
+}
+
+function buildResultFromBuffer(
+  id: string,
+  buffer: ArrayBuffer,
+  filename: string,
+  mimeType: string,
+  pageCount?: number
+): WorkerTransferableResult {
+  return {
+    id,
+    buffer,
+    filename,
+    fileSizeBytes: buffer.byteLength,
+    mimeType,
+    pageCount,
+  };
+}
+
+export function transferableToProcessedOutput(res: WorkerTransferableResult): ProcessedOutput {
+  return {
+    id: res.id,
+    blob: new Blob([res.buffer], { type: res.mimeType }),
+    filename: res.filename,
+    fileSizeBytes: res.fileSizeBytes,
+    mimeType: res.mimeType,
+    pageCount: res.pageCount,
+  };
+}
 
 /**
  * Validates basic buffer safety (size and PDF magic bytes).
@@ -36,7 +76,7 @@ export function validatePdfBuffer(name: string, buffer: ArrayBuffer): void {
     throw new CorruptedPdfError(name, "File size is too small to be a valid PDF document.");
   }
 
-  const headerBytes = new Uint8Array(buffer.slice(0, 5));
+  const headerBytes = new Uint8Array(buffer, 0, 5);
   const headerStr = String.fromCharCode(...headerBytes);
   if (!headerStr.startsWith("%PDF-")) {
     throw new CorruptedPdfError(name, "File does not start with valid PDF header signature (%PDF-).");
@@ -44,17 +84,16 @@ export function validatePdfBuffer(name: string, buffer: ArrayBuffer): void {
 }
 
 /**
- * Checks for encryption markers in the raw buffer.
+ * Checks for encryption markers in the raw buffer without allocating an extra ArrayBuffer copy.
  */
 function hasEncryptionMarker(buffer: ArrayBuffer): boolean {
   try {
-    // Quick trailer inspection: scan the trailing 4096 bytes or full buffer for /Encrypt
     const scanLength = Math.min(buffer.byteLength, 16384);
-    const tailBytes = new Uint8Array(buffer.slice(buffer.byteLength - scanLength));
-    let tailStr = "";
-    for (let i = 0; i < tailBytes.length; i++) {
-      tailStr += String.fromCharCode(tailBytes[i]);
-    }
+    const tailBytes = new Uint8Array(buffer, buffer.byteLength - scanLength, scanLength);
+    const tailStr =
+      typeof TextDecoder !== "undefined"
+        ? new TextDecoder("latin1").decode(tailBytes)
+        : String.fromCharCode(...tailBytes);
     return /\/Encrypt\s+\d+\s+\d+\s+R/i.test(tailStr);
   } catch {
     return false;
@@ -164,14 +203,19 @@ export function parsePageRanges(rangesStr: string, totalPages: number): SplitRan
  * 1. MERGE PDF
  * Combines multiple PDF buffers into a single PDF document in the specified order.
  */
-export async function mergePdfDocuments(
+export async function mergePdfDocumentsRaw(
   options: MergeOptions,
   onProgress?: ProgressCallback
-): Promise<ProcessedOutput> {
+): Promise<WorkerTransferableResult> {
   const { files, outputFilename = "merged_document.pdf" } = options;
 
   if (!files || files.length < 2) {
     throw new InvalidOperationError("At least two PDF files are required to perform a merge.");
+  }
+
+  const combinedInputBytes = files.reduce((sum, f) => sum + f.buffer.byteLength, 0);
+  if (combinedInputBytes > MAX_MERGE_TOTAL_BYTES) {
+    throw new MergeTotalSizeLimitError(combinedInputBytes, MAX_MERGE_TOTAL_BYTES);
   }
 
   onProgress?.(10, "Initializing merge workspace...");
@@ -198,33 +242,40 @@ export async function mergePdfDocuments(
     for (const page of copiedPages) {
       mergedDoc.addPage(page);
     }
+
+    // Release reference to consumed input buffer so GC can reclaim memory incrementally
+    file.buffer = new ArrayBuffer(0);
   }
 
   onProgress?.(90, "Compiling and finalizing merged PDF...");
   const mergedBytes = await mergedDoc.save();
   onProgress?.(100, "Merge complete!");
 
-  // Use a copy of the Uint8Array buffer to prevent detachment issues
-  const blob = new Blob([new Uint8Array(mergedBytes)], { type: "application/pdf" });
+  const finalName = outputFilename.endsWith(".pdf") ? outputFilename : `${outputFilename}.pdf`;
+  return buildResultFromBuffer(
+    `merge-${Date.now()}`,
+    uint8ToOwnedArrayBuffer(mergedBytes),
+    finalName,
+    "application/pdf",
+    totalPagesAccumulated
+  );
+}
 
-  return {
-    id: `merge-${Date.now()}`,
-    blob,
-    filename: outputFilename.endsWith(".pdf") ? outputFilename : `${outputFilename}.pdf`,
-    fileSizeBytes: blob.size,
-    mimeType: "application/pdf",
-    pageCount: totalPagesAccumulated,
-  };
+export async function mergePdfDocuments(
+  options: MergeOptions,
+  onProgress?: ProgressCallback
+): Promise<ProcessedOutput> {
+  return transferableToProcessedOutput(await mergePdfDocumentsRaw(options, onProgress));
 }
 
 /**
  * 2. SPLIT PDF
  * Supports Split by Ranges, Extract Selected Pages, or Burst every page to a ZIP archive.
  */
-export async function splitPdfDocument(
+export async function splitPdfDocumentRaw(
   options: SplitOptions,
   onProgress?: ProgressCallback
-): Promise<ProcessedOutput> {
+): Promise<WorkerTransferableResult> {
   const { file, mode, ranges, selectedPages, outputFilename } = options;
 
   onProgress?.(10, `Reading "${file.name}"...`);
@@ -238,12 +289,11 @@ export async function splitPdfDocument(
     onProgress?.(30, "Parsing and validating ranges...");
     const specs = parsePageRanges(ranges, totalPages);
 
-    // Extract pages matching specs
     const targetDoc = await PDFDocument.create();
     const pageIndicesToCopy: number[] = [];
     for (const spec of specs) {
       for (let p = spec.start; p <= spec.end; p++) {
-        pageIndicesToCopy.push(p - 1); // 0-based
+        pageIndicesToCopy.push(p - 1);
       }
     }
 
@@ -252,21 +302,20 @@ export async function splitPdfDocument(
     for (const page of copiedPages) {
       targetDoc.addPage(page);
     }
+    file.buffer = new ArrayBuffer(0);
 
     onProgress?.(90, "Finalizing split PDF...");
     const outBytes = await targetDoc.save();
     onProgress?.(100, "Split complete!");
 
     const finalName = outputFilename || `${file.name.replace(/\.pdf$/i, "")}_split.pdf`;
-    const blob = new Blob([new Uint8Array(outBytes)], { type: "application/pdf" });
-    return {
-      id: `split-${Date.now()}`,
-      blob,
-      filename: finalName.endsWith(".pdf") ? finalName : `${finalName}.pdf`,
-      fileSizeBytes: blob.size,
-      mimeType: "application/pdf",
-      pageCount: pageIndicesToCopy.length,
-    };
+    return buildResultFromBuffer(
+      `split-${Date.now()}`,
+      uint8ToOwnedArrayBuffer(outBytes),
+      finalName.endsWith(".pdf") ? finalName : `${finalName}.pdf`,
+      "application/pdf",
+      pageIndicesToCopy.length
+    );
   }
 
   if (mode === "extract") {
@@ -289,21 +338,20 @@ export async function splitPdfDocument(
     for (const page of copiedPages) {
       targetDoc.addPage(page);
     }
+    file.buffer = new ArrayBuffer(0);
 
     onProgress?.(90, "Finalizing extracted PDF...");
     const outBytes = await targetDoc.save();
     onProgress?.(100, "Extraction complete!");
 
     const finalName = outputFilename || `${file.name.replace(/\.pdf$/i, "")}_extracted.pdf`;
-    const blob = new Blob([new Uint8Array(outBytes)], { type: "application/pdf" });
-    return {
-      id: `extract-${Date.now()}`,
-      blob,
-      filename: finalName.endsWith(".pdf") ? finalName : `${finalName}.pdf`,
-      fileSizeBytes: blob.size,
-      mimeType: "application/pdf",
-      pageCount: zeroBasedIndices.length,
-    };
+    return buildResultFromBuffer(
+      `extract-${Date.now()}`,
+      uint8ToOwnedArrayBuffer(outBytes),
+      finalName.endsWith(".pdf") ? finalName : `${finalName}.pdf`,
+      "application/pdf",
+      zeroBasedIndices.length
+    );
   }
 
   if (mode === "burst") {
@@ -323,12 +371,13 @@ export async function splitPdfDocument(
       const singleBytes = await singleDoc.save();
       const pageIndexStr = String(i + 1).padStart(padLength, "0");
       const pageFileName = `${baseName}_page_${pageIndexStr}.pdf`;
-      zip.file(pageFileName, new Uint8Array(singleBytes));
+      zip.file(pageFileName, singleBytes);
     }
+    file.buffer = new ArrayBuffer(0);
 
     onProgress?.(85, "Compressing pages into ZIP archive...");
-    const zipBlob = await zip.generateAsync(
-      { type: "blob", compression: "DEFLATE", compressionOptions: { level: 6 } },
+    const zipBuffer = await zip.generateAsync(
+      { type: "arraybuffer", compression: "DEFLATE", compressionOptions: { level: 6 } },
       (metadata) => {
         const zipPercent = 85 + Math.floor(metadata.percent * 0.14);
         onProgress?.(zipPercent, `Compressing ZIP archive (${metadata.percent.toFixed(0)}%)...`);
@@ -338,17 +387,23 @@ export async function splitPdfDocument(
     onProgress?.(100, "Burst extraction complete!");
     const finalZipName = outputFilename || `${baseName}_all_pages.zip`;
 
-    return {
-      id: `burst-${Date.now()}`,
-      blob: zipBlob,
-      filename: finalZipName.endsWith(".zip") ? finalZipName : `${finalZipName}.zip`,
-      fileSizeBytes: zipBlob.size,
-      mimeType: "application/zip",
-      pageCount: totalPages,
-    };
+    return buildResultFromBuffer(
+      `burst-${Date.now()}`,
+      zipBuffer,
+      finalZipName.endsWith(".zip") ? finalZipName : `${finalZipName}.zip`,
+      "application/zip",
+      totalPages
+    );
   }
 
   throw new InvalidOperationError(`Unsupported split mode: "${mode}".`);
+}
+
+export async function splitPdfDocument(
+  options: SplitOptions,
+  onProgress?: ProgressCallback
+): Promise<ProcessedOutput> {
+  return transferableToProcessedOutput(await splitPdfDocumentRaw(options, onProgress));
 }
 
 /**
@@ -356,27 +411,26 @@ export async function splitPdfDocument(
  * Rotates specified pages by 90, 180, or 270 degrees clockwise.
  * Correctly adds to existing page rotation without vector loss.
  */
-export async function rotatePdfDocument(
+export async function rotatePdfDocumentRaw(
   options: RotateOptions,
   onProgress?: ProgressCallback
-): Promise<ProcessedOutput> {
+): Promise<WorkerTransferableResult> {
   const { file, pageRotations, outputFilename } = options;
 
   onProgress?.(15, `Reading "${file.name}"...`);
   const pdfDoc = await loadPdfSafely(file.buffer, file.name);
+  file.buffer = new ArrayBuffer(0);
   const totalPages = pdfDoc.getPageCount();
 
   onProgress?.(40, "Applying page rotation metadata...");
   const pages = pdfDoc.getPages();
 
-  let modifiedCount = 0;
   for (const [pageNumStr, deltaAngle] of Object.entries(pageRotations)) {
     const pageNum = parseInt(pageNumStr, 10);
     if (isNaN(pageNum) || pageNum < 1 || pageNum > totalPages) {
       continue;
     }
 
-    // Normalise delta angle to 0, 90, 180, 270
     const normalizedDelta = ((deltaAngle % 360) + 360) % 360;
     if (normalizedDelta === 0) continue;
 
@@ -385,7 +439,6 @@ export async function rotatePdfDocument(
     const finalAngle = (existingAngle + normalizedDelta) % 360;
 
     page.setRotation(degrees(finalAngle));
-    modifiedCount++;
   }
 
   onProgress?.(80, "Saving rotated document...");
@@ -393,33 +446,36 @@ export async function rotatePdfDocument(
   onProgress?.(100, "Rotation complete!");
 
   const finalName = outputFilename || `${file.name.replace(/\.pdf$/i, "")}_rotated.pdf`;
-  const blob = new Blob([new Uint8Array(outBytes)], { type: "application/pdf" });
+  return buildResultFromBuffer(
+    `rotate-${Date.now()}`,
+    uint8ToOwnedArrayBuffer(outBytes),
+    finalName.endsWith(".pdf") ? finalName : `${finalName}.pdf`,
+    "application/pdf",
+    totalPages
+  );
+}
 
-  return {
-    id: `rotate-${Date.now()}`,
-    blob,
-    filename: finalName.endsWith(".pdf") ? finalName : `${finalName}.pdf`,
-    fileSizeBytes: blob.size,
-    mimeType: "application/pdf",
-    pageCount: totalPages,
-  };
+export async function rotatePdfDocument(
+  options: RotateOptions,
+  onProgress?: ProgressCallback
+): Promise<ProcessedOutput> {
+  return transferableToProcessedOutput(await rotatePdfDocumentRaw(options, onProgress));
 }
 
 /**
  * 4. REORDER PDF
  * Permutes pages according to the exact submitted 1-based order.
  */
-export async function reorderPdfDocument(
+export async function reorderPdfDocumentRaw(
   options: ReorderOptions,
   onProgress?: ProgressCallback
-): Promise<ProcessedOutput> {
+): Promise<WorkerTransferableResult> {
   const { file, newPageOrder, outputFilename } = options;
 
   onProgress?.(15, `Reading "${file.name}"...`);
   const srcDoc = await loadPdfSafely(file.buffer, file.name);
   const totalPages = srcDoc.getPageCount();
 
-  // Validate permutation completeness
   if (!newPageOrder || newPageOrder.length !== totalPages) {
     throw new InvalidOperationError(
       `Permutation length (${newPageOrder?.length || 0}) does not match document page count (${totalPages}).`
@@ -445,22 +501,27 @@ export async function reorderPdfDocument(
   for (const page of copiedPages) {
     targetDoc.addPage(page);
   }
+  file.buffer = new ArrayBuffer(0);
 
   onProgress?.(85, "Saving reordered document...");
   const outBytes = await targetDoc.save();
   onProgress?.(100, "Reorder complete!");
 
   const finalName = outputFilename || `${file.name.replace(/\.pdf$/i, "")}_reordered.pdf`;
-  const blob = new Blob([new Uint8Array(outBytes)], { type: "application/pdf" });
+  return buildResultFromBuffer(
+    `reorder-${Date.now()}`,
+    uint8ToOwnedArrayBuffer(outBytes),
+    finalName.endsWith(".pdf") ? finalName : `${finalName}.pdf`,
+    "application/pdf",
+    totalPages
+  );
+}
 
-  return {
-    id: `reorder-${Date.now()}`,
-    blob,
-    filename: finalName.endsWith(".pdf") ? finalName : `${finalName}.pdf`,
-    fileSizeBytes: blob.size,
-    mimeType: "application/pdf",
-    pageCount: totalPages,
-  };
+export async function reorderPdfDocument(
+  options: ReorderOptions,
+  onProgress?: ProgressCallback
+): Promise<ProcessedOutput> {
+  return transferableToProcessedOutput(await reorderPdfDocumentRaw(options, onProgress));
 }
 
 /**
@@ -468,10 +529,10 @@ export async function reorderPdfDocument(
  * Deletes specified pages from the PDF document.
  * Prevents removal of all pages.
  */
-export async function removePdfDocument(
+export async function removePdfDocumentRaw(
   options: RemoveOptions,
   onProgress?: ProgressCallback
-): Promise<ProcessedOutput> {
+): Promise<WorkerTransferableResult> {
   const { file, pagesToRemove, outputFilename } = options;
 
   onProgress?.(15, `Reading "${file.name}"...`);
@@ -492,7 +553,7 @@ export async function removePdfDocument(
   const retainedIndices: number[] = [];
   for (let i = 1; i <= totalPages; i++) {
     if (!removeSet.has(i)) {
-      retainedIndices.push(i - 1); // 0-based
+      retainedIndices.push(i - 1);
     }
   }
 
@@ -508,20 +569,25 @@ export async function removePdfDocument(
   for (const page of copiedPages) {
     targetDoc.addPage(page);
   }
+  file.buffer = new ArrayBuffer(0);
 
   onProgress?.(85, "Compiling final document...");
   const outBytes = await targetDoc.save();
   onProgress?.(100, "Removal complete!");
 
   const finalName = outputFilename || `${file.name.replace(/\.pdf$/i, "")}_filtered.pdf`;
-  const blob = new Blob([new Uint8Array(outBytes)], { type: "application/pdf" });
+  return buildResultFromBuffer(
+    `remove-${Date.now()}`,
+    uint8ToOwnedArrayBuffer(outBytes),
+    finalName.endsWith(".pdf") ? finalName : `${finalName}.pdf`,
+    "application/pdf",
+    retainedIndices.length
+  );
+}
 
-  return {
-    id: `remove-${Date.now()}`,
-    blob,
-    filename: finalName.endsWith(".pdf") ? finalName : `${finalName}.pdf`,
-    fileSizeBytes: blob.size,
-    mimeType: "application/pdf",
-    pageCount: retainedIndices.length,
-  };
+export async function removePdfDocument(
+  options: RemoveOptions,
+  onProgress?: ProgressCallback
+): Promise<ProcessedOutput> {
+  return transferableToProcessedOutput(await removePdfDocumentRaw(options, onProgress));
 }

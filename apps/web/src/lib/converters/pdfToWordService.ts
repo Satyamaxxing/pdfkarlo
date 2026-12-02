@@ -103,7 +103,8 @@ interface ExtractedImage {
   heightPt: number;
   pixelWidth: number;
   pixelHeight: number;
-  pngBytes: Uint8Array;
+  imageType: "png" | "jpg";
+  bytes: Uint8Array;
 }
 
 interface ColorSample {
@@ -257,7 +258,11 @@ async function resolvePdfObj(
   });
 }
 
-async function imageDataToPngBytes(imgData: unknown): Promise<{ pngBytes: Uint8Array; pixelWidth: number; pixelHeight: number } | null> {
+const MAX_EXTRACTED_IMAGE_DIM = 2000;
+
+async function imageDataToEncodedBytes(
+  imgData: unknown
+): Promise<{ bytes: Uint8Array; imageType: "png" | "jpg"; pixelWidth: number; pixelHeight: number } | null> {
   if (!imgData || typeof imgData !== "object") return null;
   const obj = imgData as {
     width?: number;
@@ -271,17 +276,25 @@ async function imageDataToPngBytes(imgData: unknown): Promise<{ pngBytes: Uint8A
   if (width < 5 || height < 5) return null;
   if (typeof document === "undefined") return null;
 
+  // Bound oversized scan images so a single PDF image canvas doesn't allocate 100+ MB
+  const longest = Math.max(width, height);
+  const downscale = longest > MAX_EXTRACTED_IMAGE_DIM ? MAX_EXTRACTED_IMAGE_DIM / longest : 1;
+  const targetW = Math.max(5, Math.round(width * downscale));
+  const targetH = Math.max(5, Math.round(height * downscale));
+
   const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
+  canvas.width = targetW;
+  canvas.height = targetH;
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
 
+  let hasTransparency = false;
+
   try {
     if (obj.bitmap) {
-      ctx.drawImage(obj.bitmap, 0, 0, width, height);
+      ctx.drawImage(obj.bitmap, 0, 0, targetW, targetH);
     } else if (typeof HTMLElement !== "undefined" && imgData instanceof HTMLElement) {
-      ctx.drawImage(imgData as unknown as CanvasImageSource, 0, 0, width, height);
+      ctx.drawImage(imgData as unknown as CanvasImageSource, 0, 0, targetW, targetH);
     } else if (obj.data && obj.data.length > 0) {
       const rgba = new Uint8ClampedArray(width * height * 4);
       const src = obj.data;
@@ -291,6 +304,12 @@ async function imageDataToPngBytes(imgData: unknown): Promise<{ pngBytes: Uint8A
 
       if (src.length === expectedRgba) {
         rgba.set(src);
+        for (let a = 3; a < expectedRgba; a += 16) {
+          if (src[a] < 250) {
+            hasTransparency = true;
+            break;
+          }
+        }
       } else if (src.length === expectedRgb) {
         for (let i = 0, j = 0; i < expectedRgb; i += 3, j += 4) {
           rgba[j] = src[i];
@@ -307,7 +326,6 @@ async function imageDataToPngBytes(imgData: unknown): Promise<{ pngBytes: Uint8A
           rgba[j + 3] = 255;
         }
       } else {
-        // 1bpp monochrome mask/image packed 8 pixels per byte per row
         const rowBytes = Math.ceil(width / 8);
         for (let y = 0; y < height; y++) {
           for (let x = 0; x < width; x++) {
@@ -322,18 +340,41 @@ async function imageDataToPngBytes(imgData: unknown): Promise<{ pngBytes: Uint8A
           }
         }
       }
-      const imageData = new ImageData(rgba, width, height);
-      ctx.putImageData(imageData, 0, 0);
+
+      if (downscale < 1) {
+        const srcCanvas = document.createElement("canvas");
+        srcCanvas.width = width;
+        srcCanvas.height = height;
+        const srcCtx = srcCanvas.getContext("2d");
+        if (srcCtx) {
+          srcCtx.putImageData(new ImageData(rgba, width, height), 0, 0);
+          ctx.drawImage(srcCanvas, 0, 0, targetW, targetH);
+          srcCanvas.width = 0;
+          srcCanvas.height = 0;
+        }
+      } else {
+        ctx.putImageData(new ImageData(rgba, width, height), 0, 0);
+      }
     } else {
       return null;
     }
 
-    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob((b) => resolve(b), "image/png"));
+    // Use JPEG for opaque large raster images to avoid multi-fold PNG inflation in 50-100 MB PDFs
+    const useJpeg = !hasTransparency && targetW * targetH > 16000;
+    const mime = useJpeg ? "image/jpeg" : "image/png";
+    const blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob((b) => resolve(b), mime, useJpeg ? 0.88 : undefined)
+    );
     canvas.width = 0;
     canvas.height = 0;
     if (!blob) return null;
     const buf = await blob.arrayBuffer();
-    return { pngBytes: new Uint8Array(buf), pixelWidth: width, pixelHeight: height };
+    return {
+      bytes: new Uint8Array(buf),
+      imageType: useJpeg ? "jpg" : "png",
+      pixelWidth: targetW,
+      pixelHeight: targetH,
+    };
   } catch {
     canvas.width = 0;
     canvas.height = 0;
@@ -676,7 +717,7 @@ async function extractPageData(
           : await resolvePdfObj(page.objs as never, objId);
       }
 
-      const encoded = await imageDataToPngBytes(imgObj);
+      const encoded = await imageDataToEncodedBytes(imgObj);
       if (encoded) {
         images.push({
           x: minX,
@@ -685,7 +726,8 @@ async function extractPageData(
           heightPt: imgH,
           pixelWidth: encoded.pixelWidth,
           pixelHeight: encoded.pixelHeight,
-          pngBytes: encoded.pngBytes,
+          imageType: encoded.imageType,
+          bytes: encoded.bytes,
         });
       }
     }
@@ -787,7 +829,7 @@ async function renderScannedPageFallbackImage(
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     await page.render({ canvasContext: ctx, viewport }).promise;
-    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob((b) => resolve(b), "image/png"));
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob((b) => resolve(b), "image/jpeg", 0.88));
     canvas.width = 0;
     canvas.height = 0;
     page.cleanup();
@@ -801,7 +843,8 @@ async function renderScannedPageFallbackImage(
       heightPt: baseVp.height,
       pixelWidth: Math.floor(viewport.width),
       pixelHeight: Math.floor(viewport.height),
-      pngBytes: new Uint8Array(buf),
+      imageType: "jpg",
+      bytes: new Uint8Array(buf),
     };
   } catch {
     canvas.width = 0;
@@ -1381,12 +1424,12 @@ export class PdfToWordService {
    * Validates PDF bytes, rejects password-protected or malformed files, and samples
    * early pages to flag scanned image-only PDFs before conversion begins.
    */
-  public static async inspect(file: File): Promise<PdfToWordInspection> {
+  public static async inspect(file: File, existingBuffer?: ArrayBuffer): Promise<PdfToWordInspection> {
     if (file.size > MAX_FILE_SIZE_BYTES) {
       throw new FileSizeLimitError(file.name, file.size, MAX_FILE_SIZE_BYTES);
     }
 
-    const buffer = await file.arrayBuffer();
+    const buffer = existingBuffer ?? (await file.arrayBuffer());
     checkNonPdfUpload(file.name, buffer);
     const pdfDoc = await loadPdfSafely(buffer, file.name);
     const pageCount = pdfDoc.getPageCount();
@@ -1396,8 +1439,10 @@ export class PdfToWordService {
 
     try {
       const pdfjs = await getPdfJs();
+      // Only copy buffer if caller owns existingBuffer and needs it kept un-detached for previews
+      const dataView = existingBuffer ? new Uint8Array(buffer.slice(0)) : new Uint8Array(buffer);
       const loadingTask = pdfjs.getDocument({
-        data: new Uint8Array(buffer.slice(0)),
+        data: dataView,
         useSystemFonts: true,
         stopAtErrors: false,
       });
@@ -1469,8 +1514,9 @@ export class PdfToWordService {
 
     onProgress?.(12, "Starting local PDF layout engine...");
     const pdfjs = await getPdfJs();
+    // Pass buffer directly without .slice(0) copy since pdfLibDoc validation is done
     const loadingTask = pdfjs.getDocument({
-      data: new Uint8Array(buffer.slice(0)),
+      data: new Uint8Array(buffer),
       useSystemFonts: true,
       stopAtErrors: false,
     });
@@ -1486,7 +1532,6 @@ export class PdfToWordService {
         const page = await proxy.getPage(p);
         const data = await extractPageData(pdfjs, page, p, includeImages);
 
-        // If page has no extractable text AND no decoded XObjects but had image ops, render page snapshot fallback
         if (
           includeImages &&
           data.spans.every((s) => !s.text.trim()) &&
@@ -1498,7 +1543,11 @@ export class PdfToWordService {
             data.images.push(fallbackImg);
           }
         }
+        page.cleanup();
         extractedPages.push(data);
+        if (p % 10 === 0) {
+          await new Promise((r) => setTimeout(r, 0));
+        }
       }
     } finally {
       await proxy.destroy();
@@ -1609,8 +1658,8 @@ export class PdfToWordService {
               alignment: AlignmentType.CENTER,
               children: [
                 new ImageRun({
-                  type: "png",
-                  data: blk.image.pngBytes,
+                  type: blk.image.imageType,
+                  data: blk.image.bytes,
                   transformation: { width: widthPx, height: heightPx },
                 }),
               ],
@@ -1643,6 +1692,13 @@ export class PdfToWordService {
           children: pageChildren,
         });
       }
+
+      // Drop references to intermediate page geometry/buffers once converted into DOCX nodes
+      pageData.spans = [];
+      pageData.hSegments = [];
+      pageData.vSegments = [];
+      pageData.fillRects = [];
+      pageData.images = [];
     }
 
     onProgress?.(90, "Packaging OOXML (.docx) archive locally...");

@@ -13,8 +13,11 @@ import { ToolSeoSection } from "@/components/ToolSeoSection";
 import { PDF_TO_WORD_SEO_DATA } from "@/lib/seoData";
 import { useWorkspaceUI } from "@/components/WorkspaceUIContext";
 import { ClientPdfService } from "@/lib/pdf/clientPdfService";
+import { PdfThumbnailService } from "@/lib/pdf/thumbnailService";
 import { PdfToWordService } from "@/lib/converters/pdfToWordService";
 import {
+  FileSizeLimitError,
+  MAX_FILE_SIZE_BYTES,
   PdfToWordInspection,
   PdfToWordStats,
   ProcessedOutput,
@@ -71,6 +74,8 @@ export default function PdfToWordPage() {
     return () => setIsWorkspaceActive(false);
   }, [state, setIsWorkspaceActive]);
 
+  const docKey = file ? `${file.name}_${file.size}_${file.lastModified}` : "";
+
   const handleFileSelected = async (selected: File[]) => {
     if (!selected || selected.length === 0) return;
     const target = selected[0];
@@ -84,10 +89,13 @@ export default function PdfToWordPage() {
     setIsInspecting(true);
 
     try {
+      if (target.size > MAX_FILE_SIZE_BYTES) {
+        throw new FileSizeLimitError(target.name, target.size, MAX_FILE_SIZE_BYTES);
+      }
       const buffer = await target.arrayBuffer();
       setFileBuffer(buffer);
 
-      const info = await PdfToWordService.inspect(target);
+      const info = await PdfToWordService.inspect(target, buffer);
       setInspection(info);
       setIsInspecting(false);
     } catch (err: unknown) {
@@ -101,6 +109,7 @@ export default function PdfToWordPage() {
   };
 
   const handleReset = () => {
+    if (docKey) void PdfThumbnailService.disposeDocument(docKey);
     setState("IDLE");
     setFile(null);
     setFileBuffer(null);
@@ -118,6 +127,8 @@ export default function PdfToWordPage() {
   const handleConvert = async () => {
     if (!file || isInspecting) return;
 
+    if (docKey) void PdfThumbnailService.disposeDocument(docKey);
+    setFileBuffer(null);
     setState("PROCESSING");
     setProgress(8);
     setStatusText("Preparing PDF to Word conversion locally...");
@@ -205,7 +216,7 @@ export default function PdfToWordPage() {
             multiple={false}
             maxFiles={1}
             buttonText="Select PDF file"
-            sublabel="or drop PDF here (up to 50 MB)"
+            sublabel="or drop PDF here (up to 100 MB)"
             dragSublabel="Drop your PDF file here"
           />
         </div>
@@ -305,7 +316,7 @@ export default function PdfToWordPage() {
             {Array.from({ length: totalPagesDisplay }, (_, i) => i + 1).map((pageNum) => (
               <PdfThumbnailCard
                 key={pageNum}
-                docId={file.name}
+                docId={docKey}
                 buffer={fileBuffer}
                 pageNumber={pageNum}
                 onOpenZoom={(p) => setZoomPage(p)}
@@ -471,7 +482,7 @@ export default function PdfToWordPage() {
         <PagePreviewModal
           isOpen={zoomPage !== null}
           onClose={() => setZoomPage(null)}
-          docId={file.name}
+          docId={docKey}
           buffer={fileBuffer}
           pageNumber={zoomPage || 1}
           totalPages={totalPagesDisplay}

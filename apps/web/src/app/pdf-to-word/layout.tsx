@@ -66,7 +66,7 @@ const jsonLd = {
         "Detects bordered and columnar tables",
         "Preserves embedded raster images (PNG/JPEG)",
         "Zero server uploads - 100% in-browser processing",
-        "Supports files up to 50 MB",
+        "Supports files up to 100 MB",
       ],
     },
     {

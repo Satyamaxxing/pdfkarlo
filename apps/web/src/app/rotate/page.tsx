@@ -21,8 +21,9 @@ import {
   Lock,
   Compass,
 } from "lucide-react";
-import { ClientPdfService } from "@/lib/pdf/clientPdfService";
-import { ProcessedOutput } from "@/lib/pdf/types";
+import { ClientPdfService, FileSizeLimitError } from "@/lib/pdf/clientPdfService";
+import { PdfThumbnailService } from "@/lib/pdf/thumbnailService";
+import { MAX_FILE_SIZE_BYTES, ProcessedOutput } from "@/lib/pdf/types";
 import { ToolSeoSection } from "@/components/ToolSeoSection";
 import { ROTATE_SEO_DATA } from "@/lib/seoData";
 import { useWorkspaceUI } from "@/components/WorkspaceUIContext";
@@ -63,6 +64,8 @@ export default function RotatePdfPage() {
   const [processedOutput, setProcessedOutput] = useState<ProcessedOutput | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
 
+  const docKey = file ? `${file.name}_${file.size}_${file.lastModified}` : "";
+
   const handleFileSelected = async (selected: File[]) => {
     if (!selected || selected.length === 0) return;
     const target = selected[0];
@@ -72,10 +75,13 @@ export default function RotatePdfPage() {
     setErrorMessage("");
 
     try {
+      if (target.size > MAX_FILE_SIZE_BYTES) {
+        throw new FileSizeLimitError(target.name, target.size, MAX_FILE_SIZE_BYTES);
+      }
       const buffer = await target.arrayBuffer();
       setFileBuffer(buffer);
 
-      const inspection = await ClientPdfService.inspectFile(target);
+      const inspection = await ClientPdfService.inspectFile(target, buffer);
       setIsDetectingPages(false);
       setPageCount(inspection.pageCount);
 
@@ -95,6 +101,7 @@ export default function RotatePdfPage() {
   };
 
   const handleReset = () => {
+    if (docKey) void PdfThumbnailService.disposeDocument(docKey);
     setFile(null);
     setFileBuffer(null);
     setPageCount(null);
@@ -202,6 +209,8 @@ export default function RotatePdfPage() {
       return;
     }
 
+    if (docKey) void PdfThumbnailService.disposeDocument(docKey);
+    setFileBuffer(null);
     setState("PROCESSING");
     setProgress(15);
     setStatusText("Preparing document pages locally...");
@@ -269,7 +278,7 @@ export default function RotatePdfPage() {
             multiple={false}
             maxFiles={1}
             buttonText="Select PDF file"
-            sublabel="or drop PDF here"
+            sublabel="or drop PDF here (up to 100 MB)"
           />
         </div>
       )}
@@ -373,7 +382,7 @@ export default function RotatePdfPage() {
               return (
                 <PdfThumbnailCard
                   key={pageNum}
-                  docId={file.name}
+                  docId={docKey}
                   buffer={fileBuffer}
                   pageNumber={pageNum}
                   rotation={angle}
@@ -533,7 +542,7 @@ export default function RotatePdfPage() {
           onClose={() => setZoomPage(null)}
           pageNumber={zoomPage}
           totalPages={totalPagesDisplay}
-          docId={file ? file.name : "doc"}
+          docId={docKey}
           buffer={fileBuffer}
           rotation={pageAngles[zoomPage] || 0}
           onNavigate={(nextP) => setZoomPage(nextP)}
