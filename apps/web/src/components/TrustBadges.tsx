@@ -251,3 +251,95 @@ export const ZeroTrackingVaultLockSvg: React.FC<{ className?: string }> = ({
     <path d="M20 25.5V29.2" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" />
   </svg>
 );
+
+export const WhyInBrowserEmblemSvg: React.FC<{ className?: string }> = ({
+  className = "w-10 h-10 sm:w-12 sm:h-12",
+}) => (
+  <svg
+    viewBox="0 0 48 48"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id="whyBrowserFrame" x1="4" y1="7" x2="39" y2="37" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#FFFFFF" />
+        <stop offset="60%" stopColor="#F1F5F9" />
+        <stop offset="100%" stopColor="#CBD5E1" />
+      </linearGradient>
+      <linearGradient id="whyBrowserBar" x1="4" y1="7" x2="39" y2="15" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#1E293B" />
+        <stop offset="100%" stopColor="#0F172A" />
+      </linearGradient>
+      <linearGradient id="whyDocChromeRim" x1="21" y1="16" x2="43" y2="43" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#FFFFFF" />
+        <stop offset="50%" stopColor="#CBD5E1" />
+        <stop offset="100%" stopColor="#475569" />
+      </linearGradient>
+      <linearGradient id="whyDocCore" x1="22" y1="17" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#FB923C" />
+        <stop offset="45%" stopColor="#EA580C" />
+        <stop offset="100%" stopColor="#B91C1C" />
+      </linearGradient>
+      <linearGradient id="whyDocFold" x1="34" y1="17" x2="41" y2="24" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#FED7AA" />
+        <stop offset="100%" stopColor="#F97316" />
+      </linearGradient>
+    </defs>
+
+    {/* Metallic Chrome & White Browser Sandbox Frame */}
+    <rect
+      x="4"
+      y="7"
+      width="35"
+      height="29"
+      rx="5.5"
+      fill="url(#whyBrowserFrame)"
+      stroke="#64748B"
+      strokeWidth="1.5"
+    />
+
+    {/* Dark Navy Browser Header Bar */}
+    <path
+      d="M4.75 12.5C4.75 9.87665 6.87665 7.75 9.5 7.75H33.5C36.1234 7.75 38.25 9.87665 38.25 12.5V15H4.75V12.5Z"
+      fill="url(#whyBrowserBar)"
+    />
+    <circle cx="9.5" cy="11.4" r="1.4" fill="#F97316" />
+    <circle cx="13.8" cy="11.4" r="1.4" fill="#FBBF24" />
+    <circle cx="18.1" cy="11.4" r="1.4" fill="#94A3B8" />
+
+    {/* Browser Workspace Subtle Guide Lines */}
+    <rect x="8.5" y="19.5" width="12" height="2.6" rx="1.3" fill="#CBD5E1" />
+    <rect x="8.5" y="24.5" width="9" height="2.6" rx="1.3" fill="#E2E8F0" />
+    <rect x="8.5" y="29.5" width="10.5" height="2.6" rx="1.3" fill="#E2E8F0" />
+
+    {/* Floating Local PDF Card with Chrome Rim & Orange-Crimson Gloss */}
+    <path
+      d="M22.5 16.5H35.2L42.5 23.8V38.5C42.5 40.433 40.933 42 39 42H22.5C20.567 42 19 40.433 19 38.5V20C19 18.067 20.567 16.5 22.5 16.5Z"
+      fill="url(#whyDocChromeRim)"
+      stroke="#475569"
+      strokeWidth="1.3"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M23.2 18.2H34.5L40.8 24.5V37.8C40.8 39.2 39.7 40.3 38.3 40.3H23.2C21.8 40.3 20.7 39.2 20.7 37.8V20.7C20.7 19.3 21.8 18.2 23.2 18.2Z"
+      fill="url(#whyDocCore)"
+    />
+    {/* Diagonal Glass Gloss on Orange Document */}
+    <path
+      d="M21 31C25.5 26.8 31.8 24.2 40.5 24.5L34.5 18.4H23.2C21.9 18.4 21 19.4 21 20.7V31Z"
+      fill="#FFF7ED"
+      fillOpacity="0.28"
+    />
+    {/* Crisp Folded Page Corner */}
+    <path
+      d="M34.5 18.2V22.8C34.5 23.7389 35.2611 24.5 36.2 24.5H40.8L34.5 18.2Z"
+      fill="url(#whyDocFold)"
+    />
+    {/* Crisp Document Lines */}
+    <rect x="24.5" y="27.2" width="12.2" height="2.2" rx="1.1" fill="#FFFFFF" fillOpacity="0.95" />
+    <rect x="24.5" y="31.4" width="9.2" height="2.2" rx="1.1" fill="#FFFFFF" fillOpacity="0.82" />
+    <rect x="24.5" y="35.6" width="6.5" height="2.2" rx="1.1" fill="#FED7AA" />
+  </svg>
+);

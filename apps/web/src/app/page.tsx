@@ -2,11 +2,12 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ToolGrid, RoadmapSection } from "@/components/ToolGrid";
-import { ShieldCheck, Cpu, Lock, Code2, Sparkles, CheckCircle2, ArrowRight, HelpCircle } from "lucide-react";
+import { ShieldCheck, Cpu, Lock, Code2, CheckCircle2, ArrowRight, HelpCircle } from "lucide-react";
 import {
   ZeroServerUploadsShieldSvg,
   ClientSideWebWorkersChipSvg,
   ZeroTrackingVaultLockSvg,
+  WhyInBrowserEmblemSvg,
 } from "@/components/TrustBadges";
 import { HOMEPAGE_FAQS } from "@/lib/seoData";
 
@@ -97,9 +98,7 @@ export default function HomePage() {
           {/* Header Row of the Dialogue Box - Centered Alignment */}
           <div className="flex flex-col items-center text-center pb-6 sm:pb-8 border-b border-slate-100">
             <div className="flex items-center justify-center gap-3">
-              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-orange-50 border border-orange-200/80 flex items-center justify-center text-orange-600 flex-shrink-0 shadow-xs">
-                <Sparkles className="w-5 h-5" />
-              </div>
+              <WhyInBrowserEmblemSvg className="w-10 h-10 sm:w-12 sm:h-12 flex-shrink-0 drop-shadow-sm" />
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
                 Why In-Browser?
               </h2>
