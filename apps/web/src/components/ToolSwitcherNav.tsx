@@ -5,7 +5,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
 
-export type ToolId = "merge" | "split" | "rotate" | "reorder" | "remove";
+export type ToolId =
+  | "merge"
+  | "split"
+  | "rotate"
+  | "reorder"
+  | "remove"
+  | "pdf-to-word"
+  | "word-to-pdf";
 
 interface ToolSwitcherNavProps {
   currentTool: ToolId;
@@ -17,6 +24,8 @@ const TOOLS: { id: ToolId; name: string; href: string; iconSrc: string }[] = [
   { id: "rotate", name: "Rotate", href: "/rotate", iconSrc: "/icons/tool-rotate.png" },
   { id: "reorder", name: "Reorder", href: "/reorder", iconSrc: "/icons/tool-reorder.png" },
   { id: "remove", name: "Remove", href: "/remove", iconSrc: "/icons/tool-remove.png" },
+  { id: "pdf-to-word", name: "PDF to Word", href: "/pdf-to-word", iconSrc: "/icons/tool-pdf-to-word.png" },
+  { id: "word-to-pdf", name: "Word to PDF", href: "/word-to-pdf", iconSrc: "/icons/tool-word-to-pdf.png" },
 ];
 
 export const ToolSwitcherNav: React.FC<ToolSwitcherNavProps> = ({ currentTool }) => {

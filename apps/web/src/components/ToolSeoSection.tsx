@@ -60,6 +60,7 @@ export interface ToolSeoData {
     outputFormat: string;
     browserSupport: string;
   };
+  limitations?: string[];
   faqs: FaqItem[];
   relatedTools: RelatedToolItem[];
 }
@@ -200,6 +201,26 @@ export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({ data }) => {
             </div>
           </div>
         </div>
+
+        {data.limitations && data.limitations.length > 0 && (
+          <div className="mt-8 pt-6 border-t border-slate-200/80">
+            <h3 className="font-bold text-sm sm:text-base text-slate-900 flex items-center gap-2 mb-3">
+              <AlertCircle className="w-4 h-4 text-orange-600 flex-shrink-0" />
+              <span>Known Conversion Limitations (Browser-Local Processing)</span>
+            </h3>
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-600">
+              {data.limitations.map((item, idx) => (
+                <li
+                  key={idx}
+                  className="flex items-start gap-2.5 p-3.5 rounded-xl bg-white border border-slate-200/80"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-1.5 flex-shrink-0" />
+                  <span className="leading-relaxed">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
 
       {/* 3. Practical Use Cases */}

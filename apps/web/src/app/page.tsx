@@ -59,7 +59,7 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-5 text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed font-normal max-w-xl">
-              <strong className="text-slate-900 font-semibold">PDF ka kaam online karo, free mein — with PDFKarlo.</strong> Fast, private, and 100% browser-local. Merge, split, rotate, reorder, and remove PDF pages directly on your device with isolated Web Workers &mdash; no server uploads, no accounts, and up to 50 MB per file.
+              <strong className="text-slate-900 font-semibold">PDF ka kaam online karo, free mein — with PDFKarlo.</strong> Fast, private, and 100% browser-local. Merge, split, rotate, reorder, remove pages, and convert PDF &amp; Word files directly on your device with isolated client-side engines &mdash; no server uploads, no accounts, and up to 50 MB per file.
             </p>
 
             {/* Core Trust & Architecture Points */}
@@ -87,7 +87,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Right Column (Blue Box): All 5 Accessible Tools */}
+          {/* Right Column (Blue Box): All 7 Accessible Tools */}
           <div className="lg:col-span-6">
             <ToolGrid />
           </div>
@@ -153,7 +153,7 @@ export default function HomePage() {
                 <span>100% Free to Use</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                All 5 available PDF tools are completely free to use. Zero subscriptions, zero paywalls, and zero watermarks on your exported documents.
+                All 7 available PDF &amp; Word tools are completely free to use. Zero subscriptions, zero paywalls, and zero watermarks on your exported documents.
               </p>
             </div>
 

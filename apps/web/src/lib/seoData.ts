@@ -36,6 +36,20 @@ const ALL_TOOLS_CATALOG: Record<string, RelatedToolItem> = {
     href: "/remove/",
     iconSrc: "/icons/tool-remove.png",
   },
+  pdfToWord: {
+    id: "pdf-to-word",
+    name: "PDF to Word",
+    description: "Convert PDF documents into editable Word (.docx) files locally in your browser.",
+    href: "/pdf-to-word/",
+    iconSrc: "/icons/tool-pdf-to-word.png",
+  },
+  wordToPdf: {
+    id: "word-to-pdf",
+    name: "Word to PDF",
+    description: "Convert Word (.docx) files into share-ready PDF documents with zero server uploads.",
+    href: "/word-to-pdf/",
+    iconSrc: "/icons/tool-word-to-pdf.png",
+  },
 };
 
 export const MERGE_SEO_DATA: ToolSeoData = {
@@ -139,8 +153,8 @@ export const MERGE_SEO_DATA: ToolSeoData = {
   ],
   relatedTools: [
     ALL_TOOLS_CATALOG.split,
-    ALL_TOOLS_CATALOG.rotate,
-    ALL_TOOLS_CATALOG.reorder,
+    ALL_TOOLS_CATALOG.pdfToWord,
+    ALL_TOOLS_CATALOG.wordToPdf,
     ALL_TOOLS_CATALOG.remove,
   ],
 };
@@ -241,9 +255,9 @@ export const SPLIT_SEO_DATA: ToolSeoData = {
   ],
   relatedTools: [
     ALL_TOOLS_CATALOG.merge,
-    ALL_TOOLS_CATALOG.remove,
+    ALL_TOOLS_CATALOG.pdfToWord,
     ALL_TOOLS_CATALOG.reorder,
-    ALL_TOOLS_CATALOG.rotate,
+    ALL_TOOLS_CATALOG.remove,
   ],
 };
 
@@ -548,8 +562,224 @@ export const REMOVE_SEO_DATA: ToolSeoData = {
   relatedTools: [
     ALL_TOOLS_CATALOG.split,
     ALL_TOOLS_CATALOG.reorder,
-    ALL_TOOLS_CATALOG.rotate,
+    ALL_TOOLS_CATALOG.wordToPdf,
+    ALL_TOOLS_CATALOG.pdfToWord,
+  ],
+};
+
+export const PDF_TO_WORD_SEO_DATA: ToolSeoData = {
+  toolId: "pdf-to-word",
+  toolName: "Convert PDF to Word Online Free",
+  tagline: "Turn PDF documents into editable Word (.docx) files locally in your browser with zero uploads",
+  summary:
+    "Extract text, headings, tables, and embedded images from any unencrypted PDF into a standard .docx document directly inside your browser without uploading files to external servers.",
+  howToSteps: [
+    {
+      step: 1,
+      title: "Select Your PDF Document",
+      description:
+        "Choose a PDF file (up to 50 MB) from your device. PDFKarlo checks file signatures, page counts, and whether an embedded text layer is present.",
+    },
+    {
+      step: 2,
+      title: "Preview Pages & Conversion Options",
+      description:
+        "Inspect local page thumbnails in the preview grid and toggle table reconstruction, embedded image extraction, or page breaks as needed.",
+    },
+    {
+      step: 3,
+      title: "Reconstruct Word Layout Locally",
+      description:
+        "Click 'Convert to Word (.docx)'. PDF.js extracts positioned text, font styles, table grids, and images to assemble an OOXML .docx archive in browser RAM.",
+    },
+    {
+      step: 4,
+      title: "Download Editable .DOCX File",
+      description:
+        "Review the conversion summary (paragraphs, tables, images, and any layout notices) and click Download to save your .docx file immediately.",
+    },
+  ],
+  technicalDetails: {
+    heading: "How In-Browser PDF to Word Reconstruction Works",
+    paragraphs: [
+      "Unlike Word files, PDF documents store fixed-position drawing instructions rather than semantic paragraphs or tables. Converting a PDF back into an editable Word (.docx) document requires inspecting text coordinates, baseline groupings, font weights, vector borders, and embedded image streams.",
+      "PDFKarlo uses Mozilla PDF.js inside a local Web Worker to analyze each page's text runs, font styles, fill colors, vector line segments, and image XObjects. Our client-side layout reconstructor groups lines into paragraphs and headings, detects bordered and columnar tables, and packs a standards-compliant .docx file using the MIT-licensed docx library.",
+      "Because all parsing and packaging stay inside your browser tab with zero server uploads, sensitive contracts, resumes, and financial statements remain completely private. For complex layouts, we document known formatting trade-offs transparently rather than overpromising pixel-identical reconstruction.",
+    ],
+  },
+  useCases: [
+    {
+      tag: "Editing & Revisions",
+      title: "Updating Resumes, Contracts & Proposals",
+      description:
+        "Convert a finalized PDF back into an editable .docx file when you need to update clauses, refresh dates, or revise copy without retyping everything manually.",
+    },
+    {
+      tag: "Reports & Data",
+      title: "Extracting Structured Tables & Paragraphs",
+      description:
+        "Recover structured grid tables and multi-section report text into Microsoft Word, Google Docs, or LibreOffice Writer for editing and reuse.",
+    },
+    {
+      tag: "Confidential Documents",
+      title: "Private Legal & Financial Conversions",
+      description:
+        "Keep NDAs, tax notices, and medical forms completely off external conversion servers while producing clean editable drafts on your own machine.",
+    },
+  ],
+  specifications: {
+    maxFileSize: "50 MB per file (up to 500 pages)",
+    engine: "pdfjs-dist, pdf-lib & docx (Client-Side)",
+    privacy: "100% In-Browser (0 bytes uploaded)",
+    outputFormat: "Microsoft Word (.docx)",
+    browserSupport: "Chrome, Edge, Safari, Firefox, Opera",
+  },
+  limitations: [
+    "PDF is a fixed-layout format, so complex multi-column magazine designs, overlapping text boxes, or custom positioning may simplify into linear document flow.",
+    "Scanned or image-only PDFs without an embedded text layer cannot be turned into editable text because PDFKarlo runs locally without cloud OCR; scanned pages are preserved as embedded images.",
+    "Embedded PDF fonts not installed locally map to standard Word equivalents (Calibri, Times New Roman, or Courier New), which can slightly affect line wrapping.",
+    "Borderless tables with irregular column spacing, mathematical equations, rotated text, and password-protected PDFs may require manual cleanup or prior decryption.",
+  ],
+  faqs: [
+    {
+      question: "Does PDFKarlo preserve tables, images, and headings when converting PDF to Word?",
+      answer:
+        "Yes, as accurately as browser-local layout reconstruction permits. PDFKarlo detects heading sizes, bold/italic styles, embedded PNG/JPEG images, bordered grid tables, and aligned multi-column tables. However, intricate multi-column magazine layouts or overlapping vector diagrams may not match the original PDF pixel-for-pixel.",
+    },
+    {
+      question: "What happens if I upload a scanned PDF without selectable text?",
+      answer:
+        "PDFKarlo detects scanned image-only PDFs during inspection and notifies you clearly. Because no server uploads or cloud OCR are performed, scanned pages are preserved as embedded images inside the generated .docx file rather than editable text.",
+    },
+    {
+      question: "Can I convert a password-protected PDF to Word?",
+      answer:
+        "No. Password-protected or encrypted PDFs are cleanly rejected during local magic-byte and security inspection. Please remove password protection before converting.",
+    },
+    {
+      question: "Are my PDF or Word files sent to any server during conversion?",
+      answer:
+        "Never. Zero bytes leave your browser. All PDF parsing, image decoding, and .docx ZIP generation happen strictly in local browser memory.",
+    },
+    {
+      question: "PDF ko Word (.docx) me free mein kaise convert kare (Hindi)?",
+      answer:
+        "PDFKarlo par apna PDF select karein, preview check karein, aur 'Convert to Word (.docx)' button par click karein. Kuch hi seconds mein aapka editable Word file bina kisi server upload ke download ke liye ready ho jayega.",
+    },
+  ],
+  relatedTools: [
+    ALL_TOOLS_CATALOG.wordToPdf,
     ALL_TOOLS_CATALOG.merge,
+    ALL_TOOLS_CATALOG.split,
+    ALL_TOOLS_CATALOG.remove,
+  ],
+};
+
+export const WORD_TO_PDF_SEO_DATA: ToolSeoData = {
+  toolId: "word-to-pdf",
+  toolName: "Convert Word to PDF Online Free",
+  tagline: "Turn Microsoft Word (.docx) documents into crisp, share-ready PDFs locally in your browser",
+  summary:
+    "Convert .docx Word files into multi-page PDF documents directly in your browser. Preserves headings, styled text, bordered tables, lists, and embedded images with zero server uploads.",
+  howToSteps: [
+    {
+      step: 1,
+      title: "Select a .DOCX Word Document",
+      description:
+        "Choose or drop a .docx file (up to 50 MB) from your computer or phone. PDFKarlo validates the OOXML archive and checks for encryption or legacy .doc files.",
+    },
+    {
+      step: 2,
+      title: "Review Rendered Page Previews",
+      description:
+        "Inspect local page thumbnails of your Word document right in the workspace and zoom into any page to check margins, tables, and image placement.",
+    },
+    {
+      step: 3,
+      title: "Convert to PDF Locally",
+      description:
+        "Click 'Convert to PDF'. The browser-local renderer paginates sections cleanly without slicing lines or table rows and compiles a standard PDF via pdf-lib.",
+    },
+    {
+      step: 4,
+      title: "Download Your PDF",
+      description:
+        "Save your generated PDF instantly with zero watermarks, zero signups, and zero network transfers of your confidential Word content.",
+    },
+  ],
+  technicalDetails: {
+    heading: "How Client-Side Word (.docx) to PDF Conversion Works",
+    paragraphs: [
+      "Most online Word-to-PDF converters upload your .docx files to cloud servers running Microsoft Office or LibreOffice. PDFKarlo preserves 100% browser-local privacy by parsing the OOXML package (.docx) directly in your browser using JSZip and docx-preview.",
+      "Our local renderer interprets Word styles, paragraph alignments, numbered lists, bordered and shaded tables, headers, footers, and base64-embedded images at exact A4 or Letter page dimensions. Long flowing sections are paginated cleanly at paragraph, line, and table-row boundaries before assembling the PDF with pdf-lib.",
+      "For English and Latin text, PDFKarlo also overlays an invisible searchable text layer inside the generated PDF so text search (Ctrl+F) works in PDF viewers while keeping complex typography, tables, and Unicode scripts visually intact.",
+    ],
+  },
+  useCases: [
+    {
+      tag: "Job Applications",
+      title: "Sending Fixed-Layout Resumes & Cover Letters",
+      description:
+        "Lock your .docx resume formatting into a clean PDF before uploading to job portals so recruiters see consistent margins and tables.",
+    },
+    {
+      tag: "Invoices & Business",
+      title: "Archiving Client Proposals & Invoices",
+      description:
+        "Convert Word invoices, purchase orders, and statements containing shaded pricing tables and company logos into portable PDFs.",
+    },
+    {
+      tag: "Academic & Personal",
+      title: "Submitting Assignments & Official Letters",
+      description:
+        "Export multi-page reports, essays, and formal applications into PDF right in your browser without creating an account or uploading private drafts.",
+    },
+  ],
+  specifications: {
+    maxFileSize: "50 MB per .docx file (up to 500 pages)",
+    engine: "docx-preview, modern-screenshot & pdf-lib",
+    privacy: "100% In-Browser (0 bytes uploaded)",
+    outputFormat: "Standard Portable Document Format (.pdf)",
+    browserSupport: "Chrome, Edge, Safari, Firefox, Opera",
+  },
+  limitations: [
+    "Only .docx (Office Open XML) files are supported. Legacy binary .doc (Word 97-2003), .rtf, .odt, and password-encrypted .docx files are rejected with clear guidance.",
+    "Desktop-only fonts not installed on your operating system fall back to local system equivalents, which can cause slight line-break or pagination differences compared to Microsoft Word.",
+    "Advanced Word features such as dynamic Table of Contents page numbers, VBA macros, tracked-change balloons, SmartArt, and legacy .emf/.wmf metafiles may not render identically.",
+    "PDF pages are rendered from browser layout snapshots with an optional invisible searchable text layer for standard Latin text; visual fidelity is prioritized over editable vector text streams.",
+  ],
+  faqs: [
+    {
+      question: "Which Word file formats are supported?",
+      answer:
+        "PDFKarlo supports modern Microsoft Word .docx files up to 50 MB. Legacy binary .doc files, .rtf, .odt, and password-encrypted Word files are cleanly detected and rejected with instructions on how to re-save as unencrypted .docx.",
+    },
+    {
+      question: "Does Word to PDF preserve tables, colors, and embedded images?",
+      answer:
+        "Yes. Bordered and shaded tables, headings, bold/italic/colored text, bulleted or numbered lists, and embedded PNG/JPEG images are rendered locally and preserved across multi-page PDFs.",
+    },
+    {
+      question: "Will the output PDF look 100% identical to Microsoft Word on desktop?",
+      answer:
+        "We aim for high visual accuracy, but browser-local conversion cannot guarantee 100% identical pagination for every proprietary Microsoft Word font, SmartArt graphic, or complex floating text wrap. Always preview pages before downloading.",
+    },
+    {
+      question: "Can I search text inside the converted PDF?",
+      answer:
+        "Yes. By default, PDFKarlo embeds an invisible searchable text layer alongside the high-resolution page render for standard Latin text so Ctrl+F search works in PDF readers.",
+    },
+    {
+      question: "Word (.docx) file ko PDF me free mein kaise badle (Hindi)?",
+      answer:
+        "PDFKarlo par apni .docx Word file chunein, page previews dekhein, aur 'Convert to PDF' par click karein. Bina kisi server upload ya signup ke aapka PDF turant download ho jayega.",
+    },
+  ],
+  relatedTools: [
+    ALL_TOOLS_CATALOG.pdfToWord,
+    ALL_TOOLS_CATALOG.merge,
+    ALL_TOOLS_CATALOG.split,
+    ALL_TOOLS_CATALOG.rotate,
   ],
 };
 
@@ -557,12 +787,12 @@ export const HOMEPAGE_FAQS: FaqItem[] = [
   {
     question: "What is PDFKarlo?",
     answer:
-      "PDFKarlo is a free, privacy-first online PDF utility platform. It provides essential tools to merge, split, rotate, reorder, and remove PDF pages directly inside your web browser without uploading documents to remote processing servers.",
+      "PDFKarlo is a free, privacy-first online PDF utility platform. It provides essential tools to merge, split, rotate, reorder, remove PDF pages, and convert between PDF and Word (.docx) directly inside your web browser without uploading documents to remote processing servers.",
   },
   {
     question: "Are all tools on PDFKarlo really free to use?",
     answer:
-      "Yes. All 5 currently live PDF tools on PDFKarlo are completely free. There are no subscriptions, no credit card requirements, no paywalls, and no watermarks added to your exported files.",
+      "Yes. All 7 currently live PDF and Word tools on PDFKarlo are completely free. There are no subscriptions, no credit card requirements, no paywalls, and no watermarks added to your exported files.",
   },
   {
     question: "How is PDFKarlo different from traditional online PDF editors?",

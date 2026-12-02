@@ -6,20 +6,26 @@ import { Plus } from "lucide-react";
 interface FileUploadZoneProps {
   onFilesSelected: (files: File[]) => void;
   accept?: string;
+  acceptedExtensions?: string[];
+  passAllDroppedFiles?: boolean;
   multiple?: boolean;
   maxFiles?: number;
   label?: string;
   sublabel?: string;
   buttonText?: string;
+  dragSublabel?: string;
 }
 
 export const FileUploadZone: React.FC<FileUploadZoneProps> = ({
   onFilesSelected,
   accept = ".pdf,application/pdf",
+  acceptedExtensions = [".pdf"],
+  passAllDroppedFiles = false,
   multiple = true,
   maxFiles = 20,
   buttonText = "Select PDF files",
   sublabel = "or drop PDFs here",
+  dragSublabel = "Drop your PDF files here",
 }) => {
   const [isDragging, setIsDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -43,9 +49,12 @@ export const FileUploadZone: React.FC<FileUploadZoneProps> = ({
     setIsDragging(false);
 
     if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-      const droppedFiles = Array.from(e.dataTransfer.files).filter((file) =>
-        file.name.toLowerCase().endsWith(".pdf")
-      );
+      const normalizedExts = acceptedExtensions.map((ext) => ext.toLowerCase());
+      const droppedFiles = Array.from(e.dataTransfer.files).filter((file) => {
+        if (passAllDroppedFiles) return true;
+        const lower = file.name.toLowerCase();
+        return normalizedExts.some((ext) => lower.endsWith(ext));
+      });
       if (droppedFiles.length > 0) {
         onFilesSelected(droppedFiles.slice(0, maxFiles));
       }
@@ -91,7 +100,7 @@ export const FileUploadZone: React.FC<FileUploadZoneProps> = ({
 
       {/* Clear Drop Sublabel */}
       <p className="mt-2.5 text-xs sm:text-sm font-medium text-slate-400">
-        {isDragging ? "Drop your PDF files here" : sublabel}
+        {isDragging ? dragSublabel : sublabel}
       </p>
     </div>
   );

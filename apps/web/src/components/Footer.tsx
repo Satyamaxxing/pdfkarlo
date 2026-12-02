@@ -81,7 +81,7 @@ export const Footer: React.FC = () => {
               />
             </Link>
             <p className="text-slate-600 leading-relaxed pr-6">
-              <strong className="text-slate-900">PDF ka kaam online karo, free mein &mdash; with PDFKarlo.</strong> Free, privacy-first browser PDF utility suite. All 5 tools run 100% locally in your device memory with zero server uploads and no account signup required.
+              <strong className="text-slate-900">PDF ka kaam online karo, free mein &mdash; with PDFKarlo.</strong> Free, privacy-first browser PDF utility suite. All 7 tools run 100% locally in your device memory with zero server uploads and no account signup required.
             </p>
             <div className="flex items-center gap-2 text-emerald-700 font-bold">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -118,6 +118,16 @@ export const Footer: React.FC = () => {
               <li>
                 <Link href="/remove/" className="hover:text-orange-600 transition-colors">
                   Remove Pages &bull; Delete Sheets
+                </Link>
+              </li>
+              <li>
+                <Link href="/pdf-to-word/" className="hover:text-orange-600 transition-colors">
+                  PDF to Word &bull; Convert to DOCX
+                </Link>
+              </li>
+              <li>
+                <Link href="/word-to-pdf/" className="hover:text-orange-600 transition-colors">
+                  Word to PDF &bull; DOCX to PDF
                 </Link>
               </li>
             </ul>

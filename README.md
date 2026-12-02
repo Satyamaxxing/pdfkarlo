@@ -14,9 +14,9 @@
 
 ---
 
-## 1. Five Browser-Based PDF Tools
+## 1. Seven Browser-Based PDF & Word Tools
 
-All five tools execute completely within the client browser using Web Workers and HTML5 Canvas:
+All seven tools execute completely within the client browser using Web Workers, HTML5 Canvas, and client-side OOXML processing:
 
 | Tool | Route | Capabilities |
 | :--- | :--- | :--- |
@@ -25,6 +25,10 @@ All five tools execute completely within the client browser using Web Workers an
 | **Rotate PDF** | [`/rotate`](https://pdfkarlo.pages.dev/rotate) | Rotate pages visually with instant orientation preview. Dedicated bidirectional rotation buttons (CW +90°, CCW -90°) on every card, bulk rotate actions, and full-page high-resolution zoom modal. |
 | **Reorder PDF** | [`/reorder`](https://pdfkarlo.pages.dev/reorder) | Visually rearrange pages with HTML5 drag-and-drop or position buttons (start, left, right, end). Includes "Reverse Order", "Reset to Original", and live moved indicators. |
 | **Remove PDF** | [`/remove`](https://pdfkarlo.pages.dev/remove) | Delete unwanted or blank pages. Features click-to-delete toggles with red overlay and grayscale preview, quick range selection (e.g. `2-4`), and a zero-page deletion safeguard. |
+| **PDF to Word** | [`/pdf-to-word`](https://pdfkarlo.pages.dev/pdf-to-word) | Convert unencrypted PDFs into editable `.docx` files locally in browser RAM. Extracts text runs, headings, lists, bordered/columnar tables, and embedded images, with explicit scanned-PDF warnings. |
+| **Word to PDF** | [`/word-to-pdf`](https://pdfkarlo.pages.dev/word-to-pdf) | Convert `.docx` documents into multi-page PDFs locally with live page previews. Preserves styled text, tables, lists, and embedded images plus an invisible searchable Latin text layer. |
+
+> **Known Conversion Limitations:** Browser-local PDF ↔ Word conversion prioritizes privacy and best-effort structure preservation rather than server-grade 1:1 desktop fidelity (e.g., no cloud OCR for scanned PDFs, system font fallback for desktop-only fonts, and no legacy binary `.doc` or encrypted `.docx` support). See [documentation/14-pdf-word-conversion-engines-and-limitations.md](documentation/14-pdf-word-conversion-engines-and-limitations.md) for full details.
 
 ---
 
@@ -69,8 +73,9 @@ Unlike traditional cloud PDF services that upload your confidential documents to
   - **Framework:** Next.js 15 (App Router, Static HTML Export)
   - **UI Library:** React 19, Tailwind CSS, Lucide Icons
   - **PDF Manipulation Engine:** `pdf-lib` (v1.17.1)
-  - **PDF Preview Engine:** `pdfjs-dist` (v4.10.38)
-  - **Archive Bundling:** `jszip` (v3.10.1)
+  - **PDF Preview & Extraction Engine:** `pdfjs-dist` (v4.10.38)
+  - **DOCX Generation & Rendering:** `docx` (v9.x), `docx-preview` (v0.4.1), `modern-screenshot` (v4.7.0)
+  - **Archive Bundling:** `jszip` (v3.10.2)
   - **Hosting:** Cloudflare Pages Free Tier
 - **Preserved Backend (`apps/api`, `apps/worker`):**
   - **API Gateway:** FastAPI, Python 3.12+, Uvicorn

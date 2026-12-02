@@ -47,6 +47,20 @@ const LAUNCH_TOOLS: ToolItem[] = [
     iconSrc: "/icons/tool-remove.png",
     href: "/remove",
   },
+  {
+    id: "pdf-to-word",
+    name: "PDF to Word",
+    description: "Convert PDF documents into editable Word (.docx) files preserving text, tables, and images.",
+    iconSrc: "/icons/tool-pdf-to-word.png",
+    href: "/pdf-to-word",
+  },
+  {
+    id: "word-to-pdf",
+    name: "Word to PDF",
+    description: "Convert Word (.docx) documents into share-ready PDFs locally with tables and layout intact.",
+    iconSrc: "/icons/tool-word-to-pdf.png",
+    href: "/word-to-pdf",
+  },
 ];
 
 const ROADMAP_TOOLS = [
@@ -60,8 +74,8 @@ const ROADMAP_TOOLS = [
 export const ToolGrid: React.FC = () => {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      {LAUNCH_TOOLS.map((tool) => {
-        const isLastOdd = tool.id === "remove";
+      {LAUNCH_TOOLS.map((tool, index) => {
+        const isLastOdd = index === LAUNCH_TOOLS.length - 1 && LAUNCH_TOOLS.length % 2 === 1;
         return (
           <Link
             key={tool.id}
