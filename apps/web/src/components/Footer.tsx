@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ShieldCheck, Cpu, Lock, Sparkles } from "lucide-react";
+import { ShieldCheck, Cpu, Lock } from "lucide-react";
 import { useWorkspaceUI } from "@/components/WorkspaceUIContext";
 
 export const Footer: React.FC = () => {
@@ -83,10 +83,6 @@ export const Footer: React.FC = () => {
             <p className="text-slate-600 leading-relaxed pr-6">
               <strong className="text-slate-900">PDF ka kaam online karo, free mein &mdash; with PDFKarlo.</strong> Free, privacy-first browser PDF utility suite. All 7 tools run 100% locally in your device memory with zero server uploads and no account signup required.
             </p>
-            <div className="flex items-center gap-2 text-emerald-700 font-bold">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>100% Free &bull; Max 100 MB / file &bull; 0 Bytes Uploaded</span>
-            </div>
           </div>
 
           {/* Column 1: PDF Tools */}
@@ -176,17 +172,21 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Copyright & Disclaimer */}
+        {/* Bottom Copyright & Creator Attribution */}
         <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>© {new Date().getFullYear()} PDFKarlo. Official web platform: <a href="https://pdfkarlo.pages.dev/" className="underline hover:text-orange-600">pdfkarlo.pages.dev</a>. All document processing is strictly client-side.</p>
-          <div className="flex flex-wrap gap-4 sm:gap-6 justify-center font-medium">
-            <Link href="/security/" className="hover:text-orange-600 transition-colors">
-              Why In-Browser &amp; Security USP
-            </Link>
-            <span>Client-Side v1.0.0</span>
-            <span>Zero Data Collection</span>
-            <span>Zero AGPL Dependencies</span>
-          </div>
+          <p className="text-slate-500 flex-shrink-0">
+            Built by{" "}
+            <a
+              href="https://www.google.com/search?q=satyamaxxing"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Search satyamaxxing on Google"
+              className="font-semibold text-slate-900 underline decoration-slate-300 underline-offset-4 hover:text-orange-600 hover:decoration-orange-500 transition-colors"
+            >
+              satyamaxxing
+            </a>
+          </p>
         </div>
       </div>
     </footer>

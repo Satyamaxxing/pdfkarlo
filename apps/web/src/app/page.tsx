@@ -5,7 +5,7 @@ import { ToolGrid, RoadmapSection } from "@/components/ToolGrid";
 import { ShieldCheck, Cpu, Lock, Code2, CheckCircle2, ArrowRight, HelpCircle } from "lucide-react";
 import {
   ZeroServerUploadsShieldSvg,
-  ClientSideWebWorkersChipSvg,
+  AllFreeChillBadgeSvg,
   ZeroTrackingVaultLockSvg,
   WhyInBrowserEmblemSvg,
 } from "@/components/TrustBadges";
@@ -50,7 +50,7 @@ export default function HomePage() {
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14 items-start">
           {/* Left Column (Red Box): Heading, Intro & Trust Guarantees */}
-          <div className="lg:col-span-6 flex flex-col justify-start lg:sticky lg:top-24 pt-1 sm:pt-2">
+          <div className="lg:col-span-6 flex flex-col justify-start pt-1 sm:pt-2">
             <h1 className="font-heading text-4xl sm:text-5xl lg:text-[3.25rem] xl:text-[3.85rem] 2xl:text-[4.25rem] font-extrabold tracking-tight text-slate-900 leading-[1.08] sm:leading-[1.05]">
               Every tool you need<br />
               <span className="sm:whitespace-nowrap">to work with PDFs,</span><br />
@@ -71,8 +71,8 @@ export default function HomePage() {
               </div>
 
               <div className="flex items-center gap-3.5 text-sm sm:text-base font-bold text-slate-800">
-                <ClientSideWebWorkersChipSvg className="w-9 h-9 sm:w-10 sm:h-10 flex-shrink-0 drop-shadow-xs" />
-                <span>Client-Side Web Workers Engine</span>
+                <AllFreeChillBadgeSvg className="w-9 h-9 sm:w-10 sm:h-10 flex-shrink-0 drop-shadow-xs" />
+                <span>Aaram se use kar bhai, sab free hai.</span>
               </div>
 
               <div className="flex items-center gap-3.5 text-sm sm:text-base font-bold text-slate-800">

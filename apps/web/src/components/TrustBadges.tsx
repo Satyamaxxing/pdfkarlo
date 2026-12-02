@@ -332,7 +332,7 @@ export const WhyInBrowserEmblemSvg: React.FC<{ className?: string }> = ({
       fill="#FFF7ED"
       fillOpacity="0.28"
     />
-    {/* Crisp Folded Page Corner */}
+    {/* Glossy Corner Highlight */}
     <path
       d="M34.5 18.2V22.8C34.5 23.7389 35.2611 24.5 36.2 24.5H40.8L34.5 18.2Z"
       fill="url(#whyDocFold)"
@@ -341,5 +341,83 @@ export const WhyInBrowserEmblemSvg: React.FC<{ className?: string }> = ({
     <rect x="24.5" y="27.2" width="12.2" height="2.2" rx="1.1" fill="#FFFFFF" fillOpacity="0.95" />
     <rect x="24.5" y="31.4" width="9.2" height="2.2" rx="1.1" fill="#FFFFFF" fillOpacity="0.82" />
     <rect x="24.5" y="35.6" width="6.5" height="2.2" rx="1.1" fill="#FED7AA" />
+  </svg>
+);
+
+export const AllFreeChillBadgeSvg: React.FC<{ className?: string }> = ({
+  className = "w-9 h-9 sm:w-10 sm:h-10",
+}) => (
+  <svg
+    viewBox="0 0 40 40"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id="trustFreeChrome" x1="5" y1="5" x2="35" y2="35" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#FFFFFF" />
+        <stop offset="45%" stopColor="#CBD5E1" />
+        <stop offset="82%" stopColor="#94A3B8" />
+        <stop offset="100%" stopColor="#475569" />
+      </linearGradient>
+      <linearGradient id="trustFreeNavy" x1="8" y1="8" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#1E293B" />
+        <stop offset="100%" stopColor="#0F172A" />
+      </linearGradient>
+      <linearGradient id="trustFreeCore" x1="9" y1="9" x2="31" y2="31" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#FB923C" />
+        <stop offset="45%" stopColor="#EA580C" />
+        <stop offset="100%" stopColor="#B91C1C" />
+      </linearGradient>
+    </defs>
+
+    {/* Outer Brushed Chrome Coin Ring */}
+    <circle
+      cx="20"
+      cy="20"
+      r="16.2"
+      fill="url(#trustFreeChrome)"
+      stroke="#64748B"
+      strokeWidth="1.25"
+    />
+
+    {/* Dark Navy Precision Bezel */}
+    <circle cx="20" cy="20" r="13.5" fill="url(#trustFreeNavy)" />
+
+    {/* Glossy Orange-Crimson Center Medallion */}
+    <circle
+      cx="20"
+      cy="20"
+      r="11.6"
+      fill="url(#trustFreeCore)"
+      stroke="#E2E8F0"
+      strokeWidth="0.7"
+    />
+
+    {/* Diagonal Glass Gloss on Top Half */}
+    <path
+      d="M9.4 22.8C12.2 18.8 18.2 15.8 30.8 16C28.8 11.4 24.7 8.8 20 8.8C13.8 8.8 8.8 13.8 8.8 20C8.8 21 9 21.9 9.4 22.8Z"
+      fill="#FFF7ED"
+      fillOpacity="0.26"
+    />
+
+    {/* Crisp Vector "₹0" (Sab Free Hai) */}
+    <path
+      d="M12.7 15.4H18.4M12.7 18.2H18.1M14.7 15.4C17.1 15.4 17.4 20.3 13.4 20.6L17.6 24.8"
+      stroke="#FFFFFF"
+      strokeWidth="2.0"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <rect
+      x="20.7"
+      y="15.3"
+      width="5.6"
+      height="9.4"
+      rx="2.8"
+      stroke="#FFFFFF"
+      strokeWidth="2.0"
+    />
   </svg>
 );
