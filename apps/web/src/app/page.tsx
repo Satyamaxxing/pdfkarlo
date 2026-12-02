@@ -65,23 +65,17 @@ export default function HomePage() {
             {/* Core Trust & Architecture Points */}
             <div className="mt-8 space-y-4 pt-6 border-t border-slate-200/80">
               <div className="flex items-center gap-3.5 text-sm sm:text-base font-bold text-slate-800">
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-b from-white to-emerald-50 border border-emerald-200/90 shadow-xs flex items-center justify-center flex-shrink-0">
-                  <ZeroServerUploadsShieldSvg className="w-5.5 h-5.5 sm:w-6 sm:h-6" />
-                </div>
+                <ZeroServerUploadsShieldSvg className="w-9 h-9 sm:w-10 sm:h-10 flex-shrink-0 drop-shadow-xs" />
                 <span>Zero Server Uploads &bull; 100% In-Browser</span>
               </div>
 
               <div className="flex items-center gap-3.5 text-sm sm:text-base font-bold text-slate-800">
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-b from-white to-emerald-50 border border-emerald-200/90 shadow-xs flex items-center justify-center flex-shrink-0">
-                  <ClientSideWebWorkersChipSvg className="w-5.5 h-5.5 sm:w-6 sm:h-6" />
-                </div>
+                <ClientSideWebWorkersChipSvg className="w-9 h-9 sm:w-10 sm:h-10 flex-shrink-0 drop-shadow-xs" />
                 <span>Client-Side Web Workers Engine</span>
               </div>
 
               <div className="flex items-center gap-3.5 text-sm sm:text-base font-bold text-slate-800">
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-b from-white to-emerald-50 border border-emerald-200/90 shadow-xs flex items-center justify-center flex-shrink-0">
-                  <ZeroTrackingVaultLockSvg className="w-5.5 h-5.5 sm:w-6 sm:h-6" />
-                </div>
+                <ZeroTrackingVaultLockSvg className="w-9 h-9 sm:w-10 sm:h-10 flex-shrink-0 drop-shadow-xs" />
                 <span>Zero Tracking &bull; Zero Data Retention</span>
               </div>
             </div>
