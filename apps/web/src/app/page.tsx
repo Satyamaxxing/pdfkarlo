@@ -25,12 +25,12 @@ export default function HomePage() {
     })),
   };
   return (
-    <div className="max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-12">
+    <div className="pdfkarlo-container py-8 sm:py-12">
       {/* 2-Column Split Hero & Tools Workspace */}
       <section id="tools" className="pb-12 scroll-mt-20 relative max-sm:overflow-x-clip">
         {/* Ambient Brand Mascot Background Watermark (Simple, Clean, Breathable) */}
         <div
-          className="block absolute -top-4 sm:-top-12 lg:-top-10 left-1/2 sm:left-[48%] lg:left-[44%] -translate-x-1/2 w-[300px] min-[400px]:w-[360px] sm:w-[640px] lg:w-[740px] xl:w-[820px] aspect-square pointer-events-none select-none -z-10"
+          className="block absolute -top-4 sm:-top-12 lg:-top-10 left-1/2 sm:left-[48%] lg:left-[44%] 2xl:left-[43%] -translate-x-1/2 w-[300px] min-[400px]:w-[360px] sm:w-[640px] lg:w-[740px] xl:w-[820px] 2xl:w-[900px] aspect-square pointer-events-none select-none -z-10"
           style={{ opacity: 0.12 }}
           aria-hidden="true"
         >
@@ -48,10 +48,10 @@ export default function HomePage() {
             priority
           />
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14 items-start">
-          {/* Left Column (Red Box): Heading, Intro & Trust Guarantees */}
-          <div className="lg:col-span-6 flex flex-col justify-start pt-1 sm:pt-2">
-            <h1 className="font-heading text-4xl sm:text-5xl lg:text-[3.25rem] xl:text-[3.85rem] 2xl:text-[4.25rem] font-extrabold tracking-tight text-slate-900 leading-[1.08] sm:leading-[1.05]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 2xl:grid-cols-[minmax(0,5.5fr)_minmax(0,6.5fr)] gap-8 lg:gap-10 xl:gap-12 2xl:gap-16 items-start">
+          {/* Left Column: Heading, Intro & Trust Guarantees */}
+          <div className="lg:col-span-6 2xl:col-span-1 flex flex-col justify-start pt-1 sm:pt-2 min-w-0">
+            <h1 className="font-heading text-4xl sm:text-5xl lg:text-[3.25rem] xl:text-[3.75rem] 2xl:text-[4.15rem] font-extrabold tracking-tight text-slate-900 leading-[1.08] sm:leading-[1.05]">
               Every tool you need<br />
               <span className="sm:whitespace-nowrap">to work with PDFs,</span><br />
               <span className="bg-gradient-to-r from-orange-600 via-orange-500 to-amber-600 bg-clip-text text-transparent">
@@ -59,7 +59,7 @@ export default function HomePage() {
               </span>
             </h1>
 
-            <p className="mt-5 text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed font-normal max-w-xl">
+            <p className="mt-5 text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed font-normal max-w-xl xl:max-w-2xl 2xl:max-w-[44rem]">
               <strong className="text-slate-900 font-semibold">PDF ka kaam online karo, free mein — with PDFKarlo.</strong> Fast, private, and 100% browser-local. Merge, split, rotate, reorder, remove pages, compress PDFs, and convert between PDF, Word &amp; JPG directly on your device &mdash; no server uploads, no accounts, and up to 100 MB per file.
             </p>
 
@@ -82,8 +82,8 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Right Column (Blue Box): All 7 Accessible Tools */}
-          <div className="lg:col-span-6">
+          {/* Right Column: Accessible Tool Cards Grid */}
+          <div className="lg:col-span-6 2xl:col-span-1 min-w-0">
             <ToolGrid />
           </div>
         </div>
@@ -109,7 +109,7 @@ export default function HomePage() {
           </div>
 
           {/* Core Philosophy Statement */}
-          <div className="py-6 sm:py-8 max-w-4xl mx-auto text-center">
+          <div className="py-6 sm:py-8 max-w-5xl mx-auto text-center">
             <p className="text-base sm:text-xl lg:text-2xl text-slate-800 font-medium leading-relaxed">
               Traditional PDF editors upload your sensitive files to remote servers. PDFKarlo runs WebAssembly &amp; Web Workers locally in your browser so <span className="text-orange-600 font-extrabold underline decoration-orange-300 underline-offset-4">documents never leave your machine</span>.
             </p>
@@ -239,7 +239,7 @@ export default function HomePage() {
           </p>
         </div>
 
-        <div className="max-w-4xl mx-auto space-y-4">
+        <div className="max-w-5xl 2xl:max-w-6xl mx-auto space-y-4">
           {HOMEPAGE_FAQS.map((faq, idx) => (
             <div
               key={idx}

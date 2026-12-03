@@ -269,7 +269,7 @@ export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({ data }) => {
           </p>
         </div>
 
-        <div className="max-w-4xl mx-auto space-y-4">
+        <div className="max-w-5xl 2xl:max-w-6xl mx-auto space-y-4">
           {data.faqs.map((faq, idx) => (
             <div
               key={idx}

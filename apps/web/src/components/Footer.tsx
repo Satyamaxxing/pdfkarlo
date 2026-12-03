@@ -29,7 +29,7 @@ export const Footer: React.FC = () => {
         />
       </div>
 
-      <div className="max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12 py-10">
+      <div className="pdfkarlo-container py-10">
         {/* Core Pillars */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
           <div className="flex items-start gap-4">

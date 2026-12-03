@@ -8,7 +8,7 @@ export const ToolGrid: React.FC = () => {
   const liveTools = getLiveTools();
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 xl:gap-5">
       {liveTools.map((tool, index) => {
         const isLastOdd = index === liveTools.length - 1 && liveTools.length % 2 === 1;
         return (
@@ -53,7 +53,7 @@ export const RoadmapSection: React.FC = () => {
         <Clock className="w-4 h-4 text-orange-500" />
         <span>Post-Launch Roadmap Tools</span>
       </div>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 xl:gap-4">
         {FUTURE_TOOLS.map((item) => (
           <div
             key={item.id}

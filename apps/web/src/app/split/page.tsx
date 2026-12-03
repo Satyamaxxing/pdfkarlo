@@ -241,7 +241,7 @@ export default function SplitPdfPage() {
 
   return (
     <div
-      className={`max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 sm:pt-3 ${
+      className={`pdfkarlo-container pt-2 sm:pt-3 ${
         state === "IDLE" ? "pb-16 sm:pb-24" : "pb-8 sm:pb-10"
       } flex flex-col`}
     >

@@ -141,7 +141,7 @@ export const Header: React.FC = () => {
   return (
     <>
     <header className="border-b border-slate-200/80 bg-white/80 backdrop-blur-md sticky top-0 z-50">
-      <div className="max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between">
+      <div className="pdfkarlo-container h-16 sm:h-20 flex items-center justify-between">
         <Link href="/" className="flex items-center group py-1" aria-label="PDFKarlo Home">
           <Image
             src="/logo.png"
@@ -160,7 +160,7 @@ export const Header: React.FC = () => {
             onClick={() => setAllToolsOpen((prev) => !prev)}
             aria-expanded={allToolsOpen}
             aria-controls="all-tools-panel"
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 whitespace-nowrap px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
               allToolsOpen || pathname === "/tools" || pathname === "/tools/"
                 ? "text-orange-600 bg-orange-50"
                 : "hover:text-orange-600 hover:bg-orange-50"
@@ -175,7 +175,7 @@ export const Header: React.FC = () => {
           </button>
           <Link
             href="/security"
-            className="px-3.5 py-1.5 rounded-lg hover:text-orange-600 hover:bg-orange-50 transition-colors"
+            className="whitespace-nowrap px-3.5 py-1.5 rounded-lg hover:text-orange-600 hover:bg-orange-50 transition-colors"
           >
             Privacy & Security
           </Link>
@@ -275,9 +275,10 @@ export const Header: React.FC = () => {
           id="all-tools-panel"
           role="dialog"
           aria-label="All PDFKarlo Tools"
-          className="hidden md:block fixed left-0 right-0 top-16 sm:top-20 z-50 px-6 lg:px-12 pt-3 pointer-events-none"
+          className="hidden md:block fixed left-0 right-0 top-16 sm:top-20 z-50 pt-3 pointer-events-none"
         >
-          <div className="max-w-[1440px] mx-auto bg-white rounded-3xl border border-slate-200 shadow-2xl p-6 sm:p-7 max-h-[calc(100vh-6.5rem)] overflow-y-auto pointer-events-auto">
+          <div className="pdfkarlo-container">
+            <div className="w-full bg-white rounded-3xl border border-slate-200 shadow-2xl p-6 sm:p-7 max-h-[calc(100vh-6.5rem)] overflow-y-auto pointer-events-auto">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3.5 border-b border-slate-200">
               <div>
                 <h2 className="font-heading text-lg font-extrabold text-slate-900">
@@ -308,6 +309,7 @@ export const Header: React.FC = () => {
             </div>
 
             <AllToolsCatalog compact onSelectTool={() => setAllToolsOpen(false)} />
+            </div>
           </div>
         </div>
       </>

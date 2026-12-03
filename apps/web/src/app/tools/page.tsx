@@ -5,7 +5,7 @@ import { AllToolsCatalog } from "@/components/AllToolsCatalog";
 
 export default function AllToolsPage() {
   return (
-    <div className="max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-12">
+    <div className="pdfkarlo-container py-8 sm:py-12">
       <div className="mb-8 pb-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <Link

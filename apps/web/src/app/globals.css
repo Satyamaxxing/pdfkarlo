@@ -25,6 +25,17 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+@layer components {
+  /* Fluid responsive container balancing laptops, 1920px monitors, and 2560px ultra-wide screens */
+  .pdfkarlo-container {
+    width: 100%;
+    max-width: 2200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-inline: clamp(1rem, 2.8vw, 4rem);
+  }
+}
+
 @layer utilities {
   .no-scrollbar::-webkit-scrollbar {
     display: none;

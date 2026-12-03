@@ -85,7 +85,7 @@ const securityJsonLd = {
 
 export default function SecurityPage() {
   return (
-    <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-16">
+    <div className="pdfkarlo-container py-10 sm:py-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(securityJsonLd) }}

@@ -277,7 +277,7 @@ export default function CompressPdfPage() {
 
   return (
     <div
-      className={`max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 sm:pt-3 ${
+      className={`pdfkarlo-container pt-2 sm:pt-3 ${
         state === "IDLE" ? "pb-16 sm:pb-24" : "pb-8 sm:pb-12"
       } flex flex-col`}
     >
@@ -331,7 +331,7 @@ export default function CompressPdfPage() {
 
       {/* Step 2: Clean Split Workspace */}
       {state === "FILE_SELECTED" && file && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-2">
+        <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-2">
           {/* Left Column: Clean PDF Preview Card */}
           <div className="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between gap-3">
