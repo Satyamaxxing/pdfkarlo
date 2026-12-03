@@ -49,7 +49,7 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-5 text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed font-normal max-w-xl xl:max-w-2xl 2xl:max-w-[44rem]">
-              <strong className="text-slate-900 font-semibold">PDF ka kaam online karo, free mein — with PDFKarlo.</strong> Fast, private, and 100% browser-local. Merge, split, rotate, reorder, remove pages, compress PDFs, and convert between PDF, Word &amp; JPG directly on your device &mdash; no server uploads, no accounts, and up to 100 MB per file.
+              <strong className="text-slate-900 font-semibold">PDF ka saara kaam, free mein with PDFKarlo.</strong> Merge, split, compress aur convert PDFs, all directly in your browser. No uploads, no accounts. Bas kaam karo!
             </p>
 
             {/* Core Trust & Architecture Points */}
