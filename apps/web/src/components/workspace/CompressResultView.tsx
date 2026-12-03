@@ -217,7 +217,7 @@ export const CompressResultView: React.FC<CompressResultViewProps> = ({
               className="group flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200/80 hover:border-orange-300 hover:bg-orange-50/40 transition-all"
             >
               <span className="text-xs font-bold text-slate-800 group-hover:text-orange-700">
-                {tool.title}
+                {tool.name}
               </span>
               <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-orange-600 transition-colors" />
             </Link>
