@@ -3,7 +3,6 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ShieldCheck, Cpu, Lock } from "lucide-react";
 import { useWorkspaceUI } from "@/components/WorkspaceUIContext";
 import { getLiveTools } from "@/lib/toolsRegistry";
 
@@ -29,46 +28,7 @@ export const Footer: React.FC = () => {
         />
       </div>
 
-      <div className="pdfkarlo-container py-10">
-        {/* Core Pillars */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-          <div className="flex items-start gap-4">
-            <div className="p-2.5 rounded-xl bg-orange-50 text-orange-600 border border-orange-100 flex-shrink-0">
-              <ShieldCheck className="w-5 h-5" />
-            </div>
-            <div>
-              <h4 className="font-bold text-sm text-slate-900">Strict Privacy Guarantee</h4>
-              <p className="mt-1 text-xs text-slate-600 leading-relaxed">
-                Your PDFs are processed locally in your browser. PDF files are not uploaded to our servers, indexed, or stored anywhere.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-4">
-            <div className="p-2.5 rounded-xl bg-orange-50 text-orange-600 border border-orange-100 flex-shrink-0">
-              <Cpu className="w-5 h-5" />
-            </div>
-            <div>
-              <h4 className="font-bold text-sm text-slate-900">Zero Server Retention</h4>
-              <p className="mt-1 text-xs text-slate-600 leading-relaxed">
-                Because all document operations execute on your device, there is no remote database, cloud storage, or server retention window.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-4">
-            <div className="p-2.5 rounded-xl bg-orange-50 text-orange-600 border border-orange-100 flex-shrink-0">
-              <Lock className="w-5 h-5" />
-            </div>
-            <div>
-              <h4 className="font-bold text-sm text-slate-900">Web Worker Isolation</h4>
-              <p className="mt-1 text-xs text-slate-600 leading-relaxed">
-                Heavy PDF parsing and compilation execute in dedicated background Web Worker threads to keep your browser fast and responsive.
-              </p>
-            </div>
-          </div>
-        </div>
-
+      <div className="pdfkarlo-container pt-4 pb-10">
         {/* Crawlable Footer Navigation Columns */}
         <div className="pt-8 pb-10 border-t border-slate-200/90 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 text-xs">
           {/* Brand Info */}
