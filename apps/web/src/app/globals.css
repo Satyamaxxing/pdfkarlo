@@ -49,7 +49,7 @@ body {
   .pdfkarlo-faq-scroll {
     scrollbar-width: thin;
     scrollbar-color: rgba(148, 163, 184, 0.55) transparent;
-    overscroll-behavior-y: contain;
+    overscroll-behavior-y: auto;
     touch-action: pan-y;
     -webkit-overflow-scrolling: touch;
   }

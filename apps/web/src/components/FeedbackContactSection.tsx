@@ -2,12 +2,12 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { MessageSquare, ExternalLink, X, ArrowRight } from "lucide-react";
+import { ExternalLink, X, ArrowRight } from "lucide-react";
 import { VERIFIED_CONTACT_CHANNELS } from "@/lib/contactChannels";
 
 /**
  * Feedback & Contact section placed immediately below the Homepage FAQ section.
- * Clicking "Get in Touch" reveals an animated selector of verified channels
+ * Clicking "Get My Socials" reveals an animated selector of verified channels
  * without blocking page interaction, supporting Escape and outside-click dismissal.
  */
 export const FeedbackContactSection: React.FC = () => {
@@ -57,11 +57,6 @@ export const FeedbackContactSection: React.FC = () => {
         />
 
         <div className="relative z-10 max-w-2xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200/80 text-orange-700 text-xs font-bold mb-4">
-            <MessageSquare className="w-3.5 h-3.5 text-orange-600" />
-            <span>Feedback &amp; Support</span>
-          </div>
-
           <h2
             id="feedback-heading"
             className="font-heading text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight"
@@ -69,8 +64,8 @@ export const FeedbackContactSection: React.FC = () => {
             Found something that needs fixing?
           </h2>
 
-          <p className="mt-3 sm:mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
-            Spotted a bug, run into trouble with a document, or thought of a feature that would make PDFKarlo more useful? Let us know&mdash;every report goes straight into improving the toolkit.
+          <p className="mt-3 sm:mt-4 text-base sm:text-lg font-medium text-slate-600 leading-relaxed">
+            Kuch scene hogya? Ya dimag mein koi cool idea? Jo bhi ho sab bindaas drop kardo, We are all ears!
           </p>
 
           {/* Interactive CTA & Animated Channel Selector Wrapper */}
@@ -83,7 +78,7 @@ export const FeedbackContactSection: React.FC = () => {
               aria-controls="contact-channel-selector"
               className="group inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-orange-600 hover:bg-orange-700 active:scale-[0.97] text-white font-bold text-sm sm:text-base shadow-lg shadow-orange-600/20 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 cursor-pointer"
             >
-              <span>Get in Touch</span>
+              <span>Get My Socials</span>
               <ArrowRight
                 className={`w-4 h-4 transition-transform duration-200 ${
                   isOpen ? "rotate-90" : "group-hover:translate-x-1"

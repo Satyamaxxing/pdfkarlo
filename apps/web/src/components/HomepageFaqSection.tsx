@@ -73,19 +73,41 @@ export const HomepageFaqSection: React.FC = () => {
       syncScrollIndicators();
     };
 
-    // Capture wheel anywhere inside the bordered FAQ box and glide only the
-    // internal FAQ list without moving the outer webpage.
+    // Capture wheel anywhere inside the bordered FAQ box and glide the internal FAQ
+    // list smoothly; once at top/bottom endpoint, pass continuous scroll to main page.
     const onNativeWheel = (e: WheelEvent) => {
       if (e.ctrlKey) return;
       const maxScroll = scrollEl.scrollHeight - scrollEl.clientHeight;
       if (maxScroll <= 0) return;
 
-      e.preventDefault();
-      e.stopPropagation();
-
       let deltaY = e.deltaY;
       if (e.deltaMode === 1) deltaY *= 32;
       else if (e.deltaMode === 2) deltaY *= scrollEl.clientHeight;
+
+      if (deltaY === 0) return;
+
+      const activePos = isAnimating ? currentScrollTop : scrollEl.scrollTop;
+      const atTop = activePos <= 1 && scrollEl.scrollTop <= 1;
+      const atBottom = activePos >= maxScroll - 1.5 && scrollEl.scrollTop >= maxScroll - 1.5;
+
+      // Hand off smoothly to main webpage once user reaches top/bottom endpoint
+      if ((deltaY < 0 && atTop) || (deltaY > 0 && atBottom)) {
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        isAnimating = false;
+        lastTime = 0;
+        const snappedEdge = deltaY < 0 ? 0 : maxScroll;
+        currentScrollTop = snappedEdge;
+        targetScrollTop = snappedEdge;
+        scrollEl.scrollTop = snappedEdge;
+        syncScrollIndicators();
+        return;
+      }
+
+      e.preventDefault();
+      e.stopPropagation();
 
       if (!isAnimating) {
         currentScrollTop = scrollEl.scrollTop;
