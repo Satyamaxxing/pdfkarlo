@@ -7,11 +7,12 @@ import { HOMEPAGE_FAQS } from "@/lib/seoData";
 /**
  * Renders the Homepage FAQ section inside a clean bordered card container.
  * Roughly 3–4 FAQ items remain visible at a time inside an internal scrollable
- * viewport; placing the cursor inside the FAQ box and scrolling moves only the
- * internal FAQ list without scrolling the outer document. All 7 FAQs remain in DOM & JSON-LD.
+ * list; placing the cursor inside the FAQ items area and scrolling moves only the
+ * internal FAQ list until its top/bottom endpoint (then hands off to the main page),
+ * while scrolling over the header or outer padding scrolls the main page directly.
+ * All 7 FAQs remain in DOM & JSON-LD.
  */
 export const HomepageFaqSection: React.FC = () => {
-  const faqBoxRef = useRef<HTMLDivElement | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const [canScrollUp, setCanScrollUp] = useState(false);
   const [canScrollDown, setCanScrollDown] = useState(true);
@@ -24,9 +25,8 @@ export const HomepageFaqSection: React.FC = () => {
   };
 
   useEffect(() => {
-    const boxEl = faqBoxRef.current;
     const scrollEl = scrollContainerRef.current;
-    if (!boxEl || !scrollEl) return;
+    if (!scrollEl) return;
 
     syncScrollIndicators();
 
@@ -73,8 +73,8 @@ export const HomepageFaqSection: React.FC = () => {
       syncScrollIndicators();
     };
 
-    // Capture wheel anywhere inside the bordered FAQ box and glide the internal FAQ
-    // list smoothly; once at top/bottom endpoint, pass continuous scroll to main page.
+    // Capture wheel strictly inside the FAQ items scroll list (#faq-scroll-list) and
+    // glide smoothly; once at top/bottom endpoint, pass continuous scroll to main page.
     const onNativeWheel = (e: WheelEvent) => {
       if (e.ctrlKey) return;
       const maxScroll = scrollEl.scrollHeight - scrollEl.clientHeight;
@@ -130,12 +130,12 @@ export const HomepageFaqSection: React.FC = () => {
       }
     };
 
-    boxEl.addEventListener("wheel", onNativeWheel, { passive: false });
+    scrollEl.addEventListener("wheel", onNativeWheel, { passive: false });
     scrollEl.addEventListener("scroll", handleScrollSync, { passive: true });
     window.addEventListener("resize", syncScrollIndicators);
     return () => {
       if (rafId !== null) window.cancelAnimationFrame(rafId);
-      boxEl.removeEventListener("wheel", onNativeWheel);
+      scrollEl.removeEventListener("wheel", onNativeWheel);
       scrollEl.removeEventListener("scroll", handleScrollSync);
       window.removeEventListener("resize", syncScrollIndicators);
     };
@@ -163,7 +163,6 @@ export const HomepageFaqSection: React.FC = () => {
 
       {/* Square-styled Framed FAQ Container */}
       <div
-        ref={faqBoxRef}
         id="faq-box"
         className="max-w-5xl 2xl:max-w-6xl mx-auto rounded-xl sm:rounded-2xl border-2 border-slate-200 bg-white/95 shadow-sm p-5 sm:p-8"
       >
