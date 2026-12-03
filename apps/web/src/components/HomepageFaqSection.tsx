@@ -13,6 +13,7 @@ import { HOMEPAGE_FAQS } from "@/lib/seoData";
  * All 7 FAQs remain in DOM & JSON-LD.
  */
 export const HomepageFaqSection: React.FC = () => {
+  const faqBoxRef = useRef<HTMLDivElement | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const [canScrollUp, setCanScrollUp] = useState(false);
   const [canScrollDown, setCanScrollDown] = useState(true);
@@ -25,8 +26,9 @@ export const HomepageFaqSection: React.FC = () => {
   };
 
   useEffect(() => {
+    const boxEl = faqBoxRef.current;
     const scrollEl = scrollContainerRef.current;
-    if (!scrollEl) return;
+    if (!boxEl || !scrollEl) return;
 
     syncScrollIndicators();
 
@@ -73,10 +75,14 @@ export const HomepageFaqSection: React.FC = () => {
       syncScrollIndicators();
     };
 
-    // Capture wheel strictly inside the FAQ items scroll list (#faq-scroll-list) and
-    // glide smoothly; once at top/bottom endpoint, pass continuous scroll to main page.
+    // Attach non-passive listener on #faq-box so Chromium waits for main-thread hit
+    // testing before compositor-scrolling the outer page, then act ONLY when the
+    // pointer target is strictly inside #faq-scroll-list.
     const onNativeWheel = (e: WheelEvent) => {
       if (e.ctrlKey) return;
+      const target = e.target as Node | null;
+      if (!target || !scrollEl.contains(target)) return;
+
       const maxScroll = scrollEl.scrollHeight - scrollEl.clientHeight;
       if (maxScroll <= 0) return;
 
@@ -130,12 +136,12 @@ export const HomepageFaqSection: React.FC = () => {
       }
     };
 
-    scrollEl.addEventListener("wheel", onNativeWheel, { passive: false });
+    boxEl.addEventListener("wheel", onNativeWheel, { passive: false });
     scrollEl.addEventListener("scroll", handleScrollSync, { passive: true });
     window.addEventListener("resize", syncScrollIndicators);
     return () => {
       if (rafId !== null) window.cancelAnimationFrame(rafId);
-      scrollEl.removeEventListener("wheel", onNativeWheel);
+      boxEl.removeEventListener("wheel", onNativeWheel);
       scrollEl.removeEventListener("scroll", handleScrollSync);
       window.removeEventListener("resize", syncScrollIndicators);
     };
@@ -163,6 +169,7 @@ export const HomepageFaqSection: React.FC = () => {
 
       {/* Square-styled Framed FAQ Container */}
       <div
+        ref={faqBoxRef}
         id="faq-box"
         className="max-w-5xl 2xl:max-w-6xl mx-auto rounded-xl sm:rounded-2xl border-2 border-slate-200 bg-white/95 shadow-sm p-5 sm:p-8"
       >
