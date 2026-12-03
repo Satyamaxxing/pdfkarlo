@@ -20,6 +20,7 @@ const ALL_TOOLS_CATALOG: Record<string, RelatedToolItem> = {
   remove: toRelatedTool("remove"),
   pdfToWord: toRelatedTool("pdf-to-word"),
   wordToPdf: toRelatedTool("word-to-pdf"),
+  pdfToJpg: toRelatedTool("pdf-to-jpg"),
 };
 
 export const MERGE_SEO_DATA: ToolSeoData = {
@@ -750,6 +751,108 @@ export const WORD_TO_PDF_SEO_DATA: ToolSeoData = {
     ALL_TOOLS_CATALOG.merge,
     ALL_TOOLS_CATALOG.split,
     ALL_TOOLS_CATALOG.rotate,
+  ],
+};
+
+export const PDF_TO_JPG_SEO_DATA: ToolSeoData = {
+  toolId: "pdf-to-jpg",
+  toolName: "Convert PDF to JPG Online Free",
+  tagline: "Render PDF pages into high-resolution JPG images locally inside your browser",
+  summary:
+    "Convert all pages or selected pages from any unencrypted PDF document into sharp JPEG images. Download individual JPG files or bundle all converted pages in a single ZIP archive with zero server uploads.",
+  howToSteps: [
+    {
+      step: 1,
+      title: "Select Your PDF Document",
+      description:
+        "Choose or drop a PDF file up to 100 MB (max 500 pages). PDFKarlo validates the document structure and renders live thumbnails locally.",
+    },
+    {
+      step: 2,
+      title: "Choose Pages & Quality",
+      description:
+        "Convert all pages or pick specific page cards, and choose Standard (108 DPI), High Quality (144 DPI), or Ultra Crisp (216 DPI) output.",
+    },
+    {
+      step: 3,
+      title: "Render JPG Images Locally",
+      description:
+        "Click Convert to JPG. PDF.js rasterizes each page directly on HTML5 Canvas while preserving original page rotation and aspect ratio.",
+    },
+    {
+      step: 4,
+      title: "Download Single JPGs or ZIP",
+      description:
+        "Preview every converted image and download individual pages directly, or grab all converted JPGs together in one instant ZIP download.",
+    },
+  ],
+  technicalDetails: {
+    heading: "Client-Side High-DPI Rasterization via Mozilla PDF.js",
+    paragraphs: [
+      "PDFKarlo uses Mozilla PDF.js with a local Web Worker to decode PDF vector graphics, embedded images, and font glyphs into crisp HTML5 Canvas bitmaps inside your browser memory.",
+      "Each page renders against a solid white canvas background (since JPEG does not support alpha transparency) using each page's inherent orientation and aspect ratio, then encodes directly to binary JPEG blobs via canvas.toBlob without keeping giant base64 copies in RAM.",
+      "Multi-page exports are packaged into a ZIP archive with zero-overhead STORE framing because JPEG files are already compressed, giving fast downloads with zero external server transfers.",
+    ],
+  },
+  useCases: [
+    {
+      tag: "Presentations & Social",
+      title: "Sharing Slides & Brochures as Images",
+      description:
+        "Turn PDF flyers, product catalogs, and slide decks into crisp JPG images ready for WhatsApp, LinkedIn, presentations, and websites.",
+    },
+    {
+      tag: "Design & Review",
+      title: "Extracting Selected Proof Pages",
+      description:
+        "Pick just the specific pages you need from a 100-page proof PDF and export only those sheets cleanly as individual JPGs.",
+    },
+    {
+      tag: "Confidential Documents",
+      title: "Offline-Safe Document Snapshots",
+      description:
+        "Convert sensitive tax receipts, forms, and certificates into image snapshots without uploading confidential files to third-party servers.",
+    },
+  ],
+  specifications: {
+    maxFileSize: "100 MB per file (up to 500 pages)",
+    engine: "pdfjs-dist Web Worker, HTML5 Canvas & JSZip",
+    privacy: "100% In-Browser (0 bytes uploaded)",
+    outputFormat: "JPEG (.jpg) or ZIP Archive (.zip)",
+    browserSupport: "Chrome, Edge, Safari, Firefox, Opera",
+  },
+  limitations: [
+    "Exported JPG files are raster images rather than editable text or vector PDFs.",
+    "Very large poster or CAD PDF sheets are automatically capped around 16 megapixels per page so browser tabs do not run out of canvas memory.",
+    "Password-protected PDFs must be unlocked before conversion.",
+  ],
+  faqs: [
+    {
+      question: "Can I convert only specific pages of a PDF to JPG?",
+      answer:
+        "Yes! Switch to 'Select Pages' mode, click the exact page cards you want, and export only those selected pages.",
+    },
+    {
+      question: "Can I download each page as a separate JPG or all pages together?",
+      answer:
+        "Both options are available after conversion: download any individual JPG directly from the results grid, or click 'Download All as ZIP' to save every converted page in one archive.",
+    },
+    {
+      question: "Does PDF to JPG preserve rotated or landscape PDF pages?",
+      answer:
+        "Yes. PDFKarlo respects each page's PDF rotation flag and exact dimensions so landscape and portrait pages keep their correct aspect ratio.",
+    },
+    {
+      question: "Are my PDF files uploaded anywhere during conversion?",
+      answer:
+        "No. Every page is decoded and encoded inside your own browser tab using local memory with zero server uploads.",
+    },
+  ],
+  relatedTools: [
+    ALL_TOOLS_CATALOG.split,
+    ALL_TOOLS_CATALOG.merge,
+    ALL_TOOLS_CATALOG.pdfToWord,
+    ALL_TOOLS_CATALOG.wordToPdf,
   ],
 };
 

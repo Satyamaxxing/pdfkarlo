@@ -13,7 +13,8 @@ export type LiveToolId =
   | "reorder"
   | "remove"
   | "pdf-to-word"
-  | "word-to-pdf";
+  | "word-to-pdf"
+  | "pdf-to-jpg";
 
 export interface ToolCategoryMeta {
   id: ToolCategoryId;
@@ -155,6 +156,18 @@ export const LIVE_TOOLS: LiveToolDefinition[] = [
     category: "convert",
     status: "live",
   },
+  {
+    id: "pdf-to-jpg",
+    name: "PDF to JPG",
+    shortName: "PDF to JPG",
+    footerTag: "Export JPG Images",
+    description: "Convert PDF pages into crisp JPG images locally and download individual pages or a ZIP bundle.",
+    href: "/pdf-to-jpg",
+    canonicalHref: "/pdf-to-jpg/",
+    iconSrc: "/icons/tool-pdf-to-jpg.png",
+    category: "convert",
+    status: "live",
+  },
 ];
 
 export const FUTURE_TOOLS: FutureToolDefinition[] = [
@@ -191,9 +204,9 @@ export const FUTURE_TOOLS: FutureToolDefinition[] = [
     badgeText: "Post-Launch",
   },
   {
-    id: "pdf-to-jpg-upcoming",
-    name: "PDF to JPG",
-    description: "High-res rasterization",
+    id: "extract-pdf-images-upcoming",
+    name: "Extract PDF Images",
+    description: "Extract embedded images from PDF documents.",
     category: "future",
     status: "upcoming",
     badgeText: "Post-Launch",
