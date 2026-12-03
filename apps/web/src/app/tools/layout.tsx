@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "All Free PDF Tools | Organize, Convert & Optimize PDFs",
   description:
-    "Explore all browser-local PDFKarlo tools in one place: Merge, Split, Rotate, Reorder, Remove PDF Pages, PDF to Word, and Word to PDF. 100% free with zero uploads.",
+    "Explore all 10 browser-local PDFKarlo tools in one place: Merge, Split, Rotate, Reorder, Remove PDF Pages, PDF to Word, Word to PDF, JPG to PDF, PDF to JPG, and Compress PDF. 100% free with zero uploads.",
   alternates: {
     canonical: "https://pdfkarlo.pages.dev/tools/",
   },

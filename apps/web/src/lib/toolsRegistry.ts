@@ -15,7 +15,8 @@ export type LiveToolId =
   | "pdf-to-word"
   | "word-to-pdf"
   | "jpg-to-pdf"
-  | "pdf-to-jpg";
+  | "pdf-to-jpg"
+  | "compress";
 
 export interface ToolCategoryMeta {
   id: ToolCategoryId;
@@ -181,6 +182,19 @@ export const LIVE_TOOLS: LiveToolDefinition[] = [
     category: "convert",
     status: "live",
   },
+  // 3. Optimize PDF
+  {
+    id: "compress",
+    name: "Compress PDF",
+    shortName: "Compress",
+    footerTag: "Optimize Size",
+    description: "Reduce PDF file size via embedded image optimization and stream compaction while keeping text intact.",
+    href: "/compress",
+    canonicalHref: "/compress/",
+    iconSrc: "/icons/tool-compress.png",
+    category: "optimize",
+    status: "live",
+  },
 ];
 
 export const FUTURE_TOOLS: FutureToolDefinition[] = [
@@ -201,9 +215,9 @@ export const FUTURE_TOOLS: FutureToolDefinition[] = [
     badgeText: "Post-Launch",
   },
   {
-    id: "compress-upcoming",
-    name: "Compress PDF",
-    description: "Stream compaction",
+    id: "add-watermark-upcoming",
+    name: "Add Watermark",
+    description: "Apply text or image watermarks to PDF pages.",
     category: "future",
     status: "upcoming",
     badgeText: "Post-Launch",

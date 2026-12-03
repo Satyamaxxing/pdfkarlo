@@ -14,9 +14,9 @@
 
 ---
 
-## 1. Seven Browser-Based PDF & Word Tools
+## 1. Ten Browser-Based PDF, Word & Image Tools
 
-All seven tools execute completely within the client browser using Web Workers, HTML5 Canvas, and client-side OOXML processing:
+All ten tools execute completely within the client browser using Web Workers, HTML5 Canvas, and client-side OOXML/PDF processing (up to 100 MB per file; 200 MB combined for multi-file Merge & JPG to PDF):
 
 | Tool | Route | Capabilities |
 | :--- | :--- | :--- |
@@ -27,8 +27,11 @@ All seven tools execute completely within the client browser using Web Workers, 
 | **Remove PDF** | [`/remove`](https://pdfkarlo.pages.dev/remove) | Delete unwanted or blank pages. Features click-to-delete toggles with red overlay and grayscale preview, quick range selection (e.g. `2-4`), and a zero-page deletion safeguard. |
 | **PDF to Word** | [`/pdf-to-word`](https://pdfkarlo.pages.dev/pdf-to-word) | Convert unencrypted PDFs into editable `.docx` files locally in browser RAM. Extracts text runs, headings, lists, bordered/columnar tables, and embedded images, with explicit scanned-PDF warnings. |
 | **Word to PDF** | [`/word-to-pdf`](https://pdfkarlo.pages.dev/word-to-pdf) | Convert `.docx` documents into multi-page PDFs locally with live page previews. Preserves styled text, tables, lists, and embedded images plus an invisible searchable Latin text layer. |
+| **PDF to JPG** | [`/pdf-to-jpg`](https://pdfkarlo.pages.dev/pdf-to-jpg) | Render all or selected PDF pages into high-resolution JPG images locally with Standard/High/Ultra presets, preserving rotation & aspect ratio with per-page JPG and bulk ZIP download. |
+| **JPG to PDF** | [`/jpg-to-pdf`](https://pdfkarlo.pages.dev/jpg-to-pdf) | Combine multiple `.jpg`/`.jpeg` images into one PDF via transferable Web Workers with visual previews, drag-and-drop ordering, EXIF auto-orientation, and Fit/A4/Letter page sizing. |
+| **Compress PDF** | [`/compress`](https://pdfkarlo.pages.dev/compress) | Analyze and optimize PDFs locally via in-place embedded image XObject recompression, downsampling, metadata pruning, and object stream compaction while keeping text & links searchable. |
 
-> **Known Conversion Limitations:** Browser-local PDF ↔ Word conversion prioritizes privacy and best-effort structure preservation rather than server-grade 1:1 desktop fidelity (e.g., no cloud OCR for scanned PDFs, system font fallback for desktop-only fonts, and no legacy binary `.doc` or encrypted `.docx` support). See [documentation/14-pdf-word-conversion-engines-and-limitations.md](documentation/14-pdf-word-conversion-engines-and-limitations.md) for full details.
+> **Known Engine Limitations:** See [documentation/14-pdf-word-conversion-engines-and-limitations.md](documentation/14-pdf-word-conversion-engines-and-limitations.md) and [documentation/15-pdf-image-compression-engines-and-limitations.md](documentation/15-pdf-image-compression-engines-and-limitations.md) for conversion fidelity trade-offs and compression details.
 
 ---
 

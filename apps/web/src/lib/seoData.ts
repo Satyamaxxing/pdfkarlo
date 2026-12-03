@@ -22,6 +22,7 @@ const ALL_TOOLS_CATALOG: Record<string, RelatedToolItem> = {
   wordToPdf: toRelatedTool("word-to-pdf"),
   jpgToPdf: toRelatedTool("jpg-to-pdf"),
   pdfToJpg: toRelatedTool("pdf-to-jpg"),
+  compress: toRelatedTool("compress"),
 };
 
 export const MERGE_SEO_DATA: ToolSeoData = {
@@ -953,9 +954,111 @@ export const JPG_TO_PDF_SEO_DATA: ToolSeoData = {
   ],
   relatedTools: [
     ALL_TOOLS_CATALOG.pdfToJpg,
+    ALL_TOOLS_CATALOG.compress,
     ALL_TOOLS_CATALOG.merge,
-    ALL_TOOLS_CATALOG.rotate,
     ALL_TOOLS_CATALOG.split,
+  ],
+};
+
+export const COMPRESS_SEO_DATA: ToolSeoData = {
+  toolId: "compress",
+  toolName: "Compress PDF Online Free",
+  tagline: "Shrink PDF file sizes in browser memory while preserving searchable text and hyperlinks",
+  summary:
+    "Analyze and compress PDF files up to 100 MB directly in your browser. Optimize oversized embedded images, prune redundant metadata bloat, and compact PDF object streams with honest size reduction metrics and zero uploads.",
+  howToSteps: [
+    {
+      step: 1,
+      title: "Select a PDF up to 100 MB",
+      description:
+        "Choose or drop your PDF file. PDFKarlo inspects embedded images, metadata streams, and structure locally before compression.",
+    },
+    {
+      step: 2,
+      title: "Review Analysis & Pick Level",
+      description:
+        "See embedded image volume and select Low Compression (best quality), Recommended (balanced), or High Compression (smallest size).",
+    },
+    {
+      step: 3,
+      title: "Optimize Locally in Browser",
+      description:
+        "Click Compress PDF Now. Embedded raster images are selectively recompressed while keeping vector typography, links, and annotations untouched.",
+    },
+    {
+      step: 4,
+      title: "Compare Exact Sizes & Download",
+      description:
+        "Review original size, compressed size, and exact reduction percentage before downloading your compressed PDF.",
+    },
+  ],
+  technicalDetails: {
+    heading: "In-Place Image Optimization & PDF Object Stream Compaction",
+    paragraphs: [
+      "Many web-based PDF compressors flatten every page into raster JPEG snapshots, which breaks text selection, Ctrl+F search, vector sharp lines, and clickable hyperlinks. PDFKarlo preserves document structure cleanly by modifying embedded PDF image XObjects directly inside the PDF object tree.",
+      "High-resolution JPEG (/DCTDecode) and heavy lossless raster bitmaps (/FlateDecode RGB/Grayscale) are selectively downsampled to preset dimension caps and re-encoded only when byte savings exceed a minimum threshold, while uncompressed content streams are zlib-deflated and object tables are packed using PDF Object Streams.",
+      "Pure text/vector PDFs already encoded tightly by Word, LaTeX, or Acrobat have little redundant data left to remove losslessly. PDFKarlo reports actual byte differences honestly and never displays fabricated savings when a file cannot shrink further.",
+    ],
+  },
+  useCases: [
+    {
+      tag: "Email & Portals",
+      title: "Shrinking Photo-Heavy Application Packets",
+      description:
+        "Compress scanned forms, portfolio PDFs, and Word exports containing heavy embedded pictures so they pass strict upload size caps.",
+    },
+    {
+      tag: "Reports & Decks",
+      title: "Keeping Vector Text & Hyperlinks Intact",
+      description:
+        "Reduce oversized marketing decks or academic reports while keeping every table, font glyph, bookmark, and URL clickable.",
+    },
+    {
+      tag: "Confidential Filings",
+      title: "Zero-Upload Document Optimization",
+      description:
+        "Shrink legal contracts and tax PDFs strictly inside client RAM without uploading sensitive files to external servers.",
+    },
+  ],
+  specifications: {
+    maxFileSize: "100 MB per file (up to 500 pages)",
+    engine: "pdf-lib XObject Stream Optimizer & HTML5 Canvas",
+    privacy: "100% In-Browser (0 bytes uploaded)",
+    outputFormat: "Optimized Vector/Hybrid PDF (.pdf)",
+    browserSupport: "Chrome, Edge, Safari, Firefox, Opera",
+  },
+  limitations: [
+    "Image compression in Recommended and High modes is lossy on embedded RGB/Grayscale raster images; pure lossless mode is not guaranteed when image downsampling is applied.",
+    "Pure vector-text PDFs with no heavy images (or PDFs already tightly compressed) may achieve small or zero byte reduction without destructive rasterization.",
+    "CMYK print-plate, indexed-palette, JPEG2000 (/JPXDecode), and stencil-mask images are preserved untouched to avoid color distortion or broken transparency.",
+  ],
+  faqs: [
+    {
+      question: "Does Compress PDF turn selectable text into blurry images?",
+      answer:
+        "No. PDFKarlo optimizes embedded image XObjects, removes redundant metadata bloat, and compacts object streams while preserving vector text, fonts, hyperlinks, and annotations.",
+    },
+    {
+      question: "Why did my text-only PDF barely shrink?",
+      answer:
+        "Most text-heavy PDFs already use compressed font subsets and Flate-compressed text streams. Because PDFKarlo refuses to degrade crisp text into blurry images or fabricate fake percentages, already-optimized text files report minimal or 0% reduction honestly.",
+    },
+    {
+      question: "Which compression preset should I pick?",
+      answer:
+        "Start with Recommended for balanced quality and strong savings on image-heavy PDFs. Pick Low Compression for printing/archiving, or High Compression when hitting tight upload limits.",
+    },
+    {
+      question: "Is my file uploaded to a server to compress?",
+      answer:
+        "Never. Document analysis, image re-encoding, and PDF reassembly happen 100% locally inside your web browser.",
+    },
+  ],
+  relatedTools: [
+    ALL_TOOLS_CATALOG.merge,
+    ALL_TOOLS_CATALOG.split,
+    ALL_TOOLS_CATALOG.pdfToJpg,
+    ALL_TOOLS_CATALOG.wordToPdf,
   ],
 };
 
@@ -963,12 +1066,12 @@ export const HOMEPAGE_FAQS: FaqItem[] = [
   {
     question: "What is PDFKarlo?",
     answer:
-      "PDFKarlo is a free, privacy-first online PDF utility platform. It provides essential tools to merge, split, rotate, reorder, remove PDF pages, and convert between PDF and Word (.docx) directly inside your web browser without uploading documents to remote processing servers.",
+      "PDFKarlo is a free, privacy-first online PDF utility platform. It provides 10 essential tools to merge, split, rotate, reorder, remove PDF pages, compress PDFs, and convert between PDF, Word (.docx), and JPG directly inside your web browser without uploading documents to remote servers.",
   },
   {
     question: "Are all tools on PDFKarlo really free to use?",
     answer:
-      "Yes. All 7 currently live PDF and Word tools on PDFKarlo are completely free. There are no subscriptions, no credit card requirements, no paywalls, and no watermarks added to your exported files.",
+      "Yes. All 10 currently live PDF tools on PDFKarlo are completely free. There are no subscriptions, no credit card requirements, no paywalls, and no watermarks added to your exported files.",
   },
   {
     question: "How is PDFKarlo different from traditional online PDF editors?",
