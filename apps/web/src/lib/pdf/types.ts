@@ -4,6 +4,7 @@
 
 export const MAX_FILE_SIZE_BYTES = 100 * 1024 * 1024; // 100 MB safeguard per individual file
 export const MAX_MERGE_TOTAL_BYTES = 200 * 1024 * 1024; // 200 MB combined input safeguard for Merge
+export const MAX_JPG_TO_PDF_TOTAL_BYTES = 200 * 1024 * 1024; // 200 MB combined input safeguard for JPG to PDF
 export const MAX_TOTAL_PAGES = 500; // Safeguard against memory exhaustion on mobile/desktop browsers
 
 export class PdfEngineError extends Error {
@@ -137,5 +138,15 @@ export interface ReorderOptions {
 export interface RemoveOptions {
   file: { name: string; buffer: ArrayBuffer };
   pagesToRemove: number[]; // 1-based page numbers to delete
+  outputFilename?: string;
+}
+
+export type JpgPageSizeMode = "fit" | "a4-auto" | "a4-portrait" | "letter-auto";
+export type JpgMarginMode = "none" | "small" | "normal";
+
+export interface JpgToPdfOptions {
+  images: Array<{ name: string; buffer: ArrayBuffer }>;
+  pageSize: JpgPageSizeMode;
+  margin: JpgMarginMode;
   outputFilename?: string;
 }

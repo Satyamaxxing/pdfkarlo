@@ -10,6 +10,7 @@ import {
   rotatePdfDocumentRaw,
   reorderPdfDocumentRaw,
   removePdfDocumentRaw,
+  jpgToPdfDocumentRaw,
 } from "./engine";
 import {
   MergeOptions,
@@ -17,6 +18,7 @@ import {
   RotateOptions,
   ReorderOptions,
   RemoveOptions,
+  JpgToPdfOptions,
   WorkerTransferableResult,
 } from "./types";
 
@@ -44,6 +46,9 @@ self.onmessage = async (event: MessageEvent) => {
         break;
       case "REMOVE":
         result = await removePdfDocumentRaw(payload as RemoveOptions, onProgress);
+        break;
+      case "JPG_TO_PDF":
+        result = await jpgToPdfDocumentRaw(payload as JpgToPdfOptions, onProgress);
         break;
       default:
         throw new Error(`Unknown worker operation: ${type}`);

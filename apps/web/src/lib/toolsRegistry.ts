@@ -14,6 +14,7 @@ export type LiveToolId =
   | "remove"
   | "pdf-to-word"
   | "word-to-pdf"
+  | "jpg-to-pdf"
   | "pdf-to-jpg";
 
 export interface ToolCategoryMeta {
@@ -157,6 +158,18 @@ export const LIVE_TOOLS: LiveToolDefinition[] = [
     status: "live",
   },
   {
+    id: "jpg-to-pdf",
+    name: "JPG to PDF",
+    shortName: "JPG to PDF",
+    footerTag: "Images to PDF",
+    description: "Combine JPG/JPEG photos into one clean PDF with custom page sizes and drag-and-drop ordering.",
+    href: "/jpg-to-pdf",
+    canonicalHref: "/jpg-to-pdf/",
+    iconSrc: "/icons/tool-jpg-to-pdf.png",
+    category: "convert",
+    status: "live",
+  },
+  {
     id: "pdf-to-jpg",
     name: "PDF to JPG",
     shortName: "PDF to JPG",
@@ -196,9 +209,9 @@ export const FUTURE_TOOLS: FutureToolDefinition[] = [
     badgeText: "Post-Launch",
   },
   {
-    id: "jpg-to-pdf-upcoming",
-    name: "JPG to PDF",
-    description: "Encapsulate images",
+    id: "sign-pdf-upcoming",
+    name: "Sign PDF",
+    description: "Add a signature to PDF documents.",
     category: "future",
     status: "upcoming",
     badgeText: "Post-Launch",

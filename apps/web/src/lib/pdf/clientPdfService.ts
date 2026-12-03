@@ -31,6 +31,7 @@ import {
   RotateOptions,
   ReorderOptions,
   RemoveOptions,
+  JpgToPdfOptions,
 } from "./types";
 
 export interface DocumentInspection {
@@ -40,8 +41,17 @@ export interface DocumentInspection {
 }
 
 function collectTransferables(
-  payload: MergeOptions | SplitOptions | RotateOptions | ReorderOptions | RemoveOptions
+  payload:
+    | MergeOptions
+    | SplitOptions
+    | RotateOptions
+    | ReorderOptions
+    | RemoveOptions
+    | JpgToPdfOptions
 ): Transferable[] {
+  if ("images" in payload) {
+    return payload.images.map((img) => img.buffer);
+  }
   if ("files" in payload) {
     return payload.files.map((f) => f.buffer);
   }
@@ -52,9 +62,15 @@ function collectTransferables(
  * Executes a PDF operation in a Web Worker when supported using transferable ArrayBuffers
  * (zero-copy input & output), with safe File-reloading fallback to main thread processing.
  */
-function runWithWorkerOrFallback(
-  type: "MERGE" | "SPLIT" | "ROTATE" | "REORDER" | "REMOVE",
-  payload: MergeOptions | SplitOptions | RotateOptions | ReorderOptions | RemoveOptions,
+export function runWithWorkerOrFallback(
+  type: "MERGE" | "SPLIT" | "ROTATE" | "REORDER" | "REMOVE" | "JPG_TO_PDF",
+  payload:
+    | MergeOptions
+    | SplitOptions
+    | RotateOptions
+    | ReorderOptions
+    | RemoveOptions
+    | JpgToPdfOptions,
   fallbackFn: () => Promise<ProcessedOutput>,
   onProgress?: ProgressCallback
 ): Promise<ProcessedOutput> {

@@ -9,6 +9,7 @@ import JSZip from "jszip";
 import {
   MAX_FILE_SIZE_BYTES,
   MAX_MERGE_TOTAL_BYTES,
+  MAX_JPG_TO_PDF_TOTAL_BYTES,
   MAX_TOTAL_PAGES,
   EncryptedPdfError,
   CorruptedPdfError,
@@ -24,6 +25,7 @@ import {
   RotateOptions,
   ReorderOptions,
   RemoveOptions,
+  JpgToPdfOptions,
   SplitRangeSpec,
 } from "./types";
 
@@ -590,4 +592,122 @@ export async function removePdfDocument(
   onProgress?: ProgressCallback
 ): Promise<ProcessedOutput> {
   return transferableToProcessedOutput(await removePdfDocumentRaw(options, onProgress));
+}
+
+/**
+ * 6. JPG TO PDF
+ * Encapsulates validated JPEG byte streams into a clean PDF document in browser/worker memory.
+ */
+export async function jpgToPdfDocumentRaw(
+  options: JpgToPdfOptions,
+  onProgress?: ProgressCallback
+): Promise<WorkerTransferableResult> {
+  const { images, pageSize, margin, outputFilename } = options;
+  if (!images || images.length === 0) {
+    throw new InvalidOperationError("Please select at least 1 JPG image to convert.");
+  }
+  if (images.length > MAX_TOTAL_PAGES) {
+    throw new PageCountLimitError(images.length, MAX_TOTAL_PAGES);
+  }
+
+  let totalBytes = 0;
+  for (const img of images) {
+    if (img.buffer.byteLength > MAX_FILE_SIZE_BYTES) {
+      throw new FileSizeLimitError(img.name, img.buffer.byteLength, MAX_FILE_SIZE_BYTES);
+    }
+    totalBytes += img.buffer.byteLength;
+    if (totalBytes > MAX_JPG_TO_PDF_TOTAL_BYTES) {
+      throw new MergeTotalSizeLimitError(totalBytes, MAX_JPG_TO_PDF_TOTAL_BYTES);
+    }
+  }
+
+  const marginPt = margin === "none" ? 0 : margin === "small" ? 20 : 42;
+  const pdfDoc = await PDFDocument.create();
+
+  for (let i = 0; i < images.length; i++) {
+    const item = images[i];
+    const pct = 10 + Math.round(((i + 0.5) / images.length) * 75);
+    onProgress?.(pct, `Adding image ${i + 1} of ${images.length} ("${item.name}")...`);
+
+    const bytes = new Uint8Array(item.buffer);
+    if (bytes.length < 3 || bytes[0] !== 0xff || bytes[1] !== 0xd8 || bytes[2] !== 0xff) {
+      throw new InvalidOperationError(`"${item.name}" is not a valid JPG/JPEG image file.`);
+    }
+
+    let embedded;
+    try {
+      embedded = await pdfDoc.embedJpg(bytes);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      throw new InvalidOperationError(`Failed to decode JPG "${item.name}": ${msg}`);
+    }
+
+    // Release transferred buffer as soon as the JPEG stream is embedded into pdfDoc
+    item.buffer = new ArrayBuffer(0);
+
+    const imgW = Math.max(1, embedded.width);
+    const imgH = Math.max(1, embedded.height);
+    const isLandscape = imgW > imgH;
+
+    let pageW: number;
+    let pageH: number;
+
+    if (pageSize === "fit") {
+      const maxPagePt = 14000;
+      const baseW = imgW * 0.75;
+      const baseH = imgH * 0.75;
+      const clampScale = Math.min(1, (maxPagePt - marginPt * 2) / Math.max(baseW, baseH));
+      pageW = baseW * clampScale + marginPt * 2;
+      pageH = baseH * clampScale + marginPt * 2;
+    } else if (pageSize === "a4-portrait") {
+      pageW = 595.28;
+      pageH = 841.89;
+    } else if (pageSize === "a4-auto") {
+      pageW = isLandscape ? 841.89 : 595.28;
+      pageH = isLandscape ? 595.28 : 841.89;
+    } else {
+      // letter-auto
+      pageW = isLandscape ? 792 : 612;
+      pageH = isLandscape ? 612 : 792;
+    }
+
+    const page = pdfDoc.addPage([pageW, pageH]);
+    const availW = Math.max(10, pageW - marginPt * 2);
+    const availH = Math.max(10, pageH - marginPt * 2);
+    const fitScale = Math.min(availW / imgW, availH / imgH);
+    const drawW = imgW * fitScale;
+    const drawH = imgH * fitScale;
+    const x = (pageW - drawW) / 2;
+    const y = (pageH - drawH) / 2;
+
+    page.drawImage(embedded, {
+      x,
+      y,
+      width: drawW,
+      height: drawH,
+    });
+  }
+
+  onProgress?.(90, "Compiling PDF document...");
+  const outBytes = await pdfDoc.save({ useObjectStreams: true });
+  onProgress?.(100, "PDF generated successfully!");
+
+  const firstBase = (images[0]?.name || "images").replace(/\.(jpe?g)$/i, "");
+  const finalName =
+    outputFilename || (images.length === 1 ? `${firstBase}.pdf` : `${firstBase}_bundle.pdf`);
+
+  return buildResultFromBuffer(
+    `jpg-to-pdf-${Date.now()}`,
+    uint8ToOwnedArrayBuffer(outBytes),
+    finalName.endsWith(".pdf") ? finalName : `${finalName}.pdf`,
+    "application/pdf",
+    images.length
+  );
+}
+
+export async function jpgToPdfDocument(
+  options: JpgToPdfOptions,
+  onProgress?: ProgressCallback
+): Promise<ProcessedOutput> {
+  return transferableToProcessedOutput(await jpgToPdfDocumentRaw(options, onProgress));
 }

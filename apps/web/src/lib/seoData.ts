@@ -20,6 +20,7 @@ const ALL_TOOLS_CATALOG: Record<string, RelatedToolItem> = {
   remove: toRelatedTool("remove"),
   pdfToWord: toRelatedTool("pdf-to-word"),
   wordToPdf: toRelatedTool("word-to-pdf"),
+  jpgToPdf: toRelatedTool("jpg-to-pdf"),
   pdfToJpg: toRelatedTool("pdf-to-jpg"),
 };
 
@@ -851,8 +852,110 @@ export const PDF_TO_JPG_SEO_DATA: ToolSeoData = {
   relatedTools: [
     ALL_TOOLS_CATALOG.split,
     ALL_TOOLS_CATALOG.merge,
+    ALL_TOOLS_CATALOG.jpgToPdf,
     ALL_TOOLS_CATALOG.pdfToWord,
-    ALL_TOOLS_CATALOG.wordToPdf,
+  ],
+};
+
+export const JPG_TO_PDF_SEO_DATA: ToolSeoData = {
+  toolId: "jpg-to-pdf",
+  toolName: "Convert JPG to PDF Online Free",
+  tagline: "Combine JPG/JPEG photos into a share-ready PDF document locally inside your browser",
+  summary:
+    "Convert single or multiple JPG/JPEG images into one clean PDF document. Drag and drop images into any order, adjust page size (Fit to Image, A4, US Letter) and margins, and build your PDF in a local Web Worker.",
+  howToSteps: [
+    {
+      step: 1,
+      title: "Select or Drop JPG Images",
+      description:
+        "Upload one or multiple .jpg / .jpeg images (up to 100 MB each, 200 MB combined, up to 500 images). PDFKarlo validates authentic JPEG signatures locally.",
+    },
+    {
+      step: 2,
+      title: "Reorder & Configure Layout",
+      description:
+        "Drag cards into your preferred sequence or reverse order, remove unwanted shots, and choose Fit to Image, A4, or US Letter sizing.",
+    },
+    {
+      step: 3,
+      title: "Build PDF in Web Worker",
+      description:
+        "Click Convert Images to PDF. Transferred JPEG streams are compiled into a standards-compliant PDF off the main thread while preserving aspect ratios.",
+    },
+    {
+      step: 4,
+      title: "Download Combined PDF",
+      description:
+        "Save your generated PDF instantly with zero watermarks, zero signups, and zero network uploads.",
+    },
+  ],
+  technicalDetails: {
+    heading: "Zero-Upload JPEG Encapsulation & EXIF-Aware Page Layout",
+    paragraphs: [
+      "PDFKarlo inspects uploaded files client-side for valid .jpg/.jpeg extensions and FF D8 FF JPEG magic bytes before creating lightweight object-URL previews without duplicating image ArrayBuffers in UI state.",
+      "For standard JPEGs, raw compressed image streams are transferred into an isolated Web Worker and embedded directly via pdf-lib without degrading image quality through unnecessary re-encoding. Smartphone photos carrying non-default EXIF orientation flags are normalized upright cleanly so pages never appear sideways.",
+      "Every page scales images proportionally using preserved aspect ratios within Fit-to-Image dimensions or centered A4/US Letter sheets.",
+    ],
+  },
+  useCases: [
+    {
+      tag: "Scans & Forms",
+      title: "Combining Photo Scans into One PDF",
+      description:
+        "Assemble multi-page passport copies, bills, or handwritten notes photographed on your phone into a single clean PDF packet.",
+    },
+    {
+      tag: "Portfolios & Proofing",
+      title: "Compiling Product & Design Sheets",
+      description:
+        "Order multiple JPEG mockups or photography sheets into an A4 or original-dimension PDF brochure.",
+    },
+    {
+      tag: "Private Records",
+      title: "Zero-Upload ID & Document Archiving",
+      description:
+        "Convert sensitive ID photos and receipts locally on your device without uploading files to external PDF cloud APIs.",
+    },
+  ],
+  specifications: {
+    maxFileSize: "100 MB per JPG (200 MB combined, max 500 images)",
+    engine: "pdf-lib Transferable Web Worker",
+    privacy: "100% In-Browser (0 bytes uploaded)",
+    outputFormat: "Standard Portable Document Format (.pdf)",
+    browserSupport: "Chrome, Edge, Safari, Firefox, Opera",
+  },
+  limitations: [
+    "Only .jpg and .jpeg image files are supported right now; PNG, WebP, GIF, and HEIC files are explicitly rejected with clear guidance.",
+    "Maximum 500 images per PDF and 200 MB combined upload size are enforced to protect browser tab memory.",
+    "Exported PDFs contain embedded image pages rather than OCR-searchable text.",
+  ],
+  faqs: [
+    {
+      question: "Which image formats does JPG to PDF accept?",
+      answer:
+        "Only authentic .jpg and .jpeg images (verified by binary JPEG signature) are accepted. Non-JPG formats such as PNG or WebP are clearly rejected instead of failing silently.",
+    },
+    {
+      question: "Can I rearrange JPG pages before creating the PDF?",
+      answer:
+        "Yes! Drag and drop preview cards or use the Move Left / Move Right and Reverse Order controls before clicking Convert.",
+    },
+    {
+      question: "Does JPG to PDF stretch or crop my photos?",
+      answer:
+        "No. Every image keeps its exact natural aspect ratio whether you choose Fit to Image, A4, or US Letter sizing.",
+    },
+    {
+      question: "How large can my JPG files be?",
+      answer:
+        "Each individual JPG can be up to 100 MB, with a combined total limit of 200 MB and up to 500 images per PDF.",
+    },
+  ],
+  relatedTools: [
+    ALL_TOOLS_CATALOG.pdfToJpg,
+    ALL_TOOLS_CATALOG.merge,
+    ALL_TOOLS_CATALOG.rotate,
+    ALL_TOOLS_CATALOG.split,
   ],
 };
 
