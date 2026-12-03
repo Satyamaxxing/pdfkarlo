@@ -31,9 +31,12 @@ import {
 } from "@/lib/pdf/types";
 
 export type CompressQualityPreset = "low" | "recommended" | "high";
+export type CompressSelectionMode = "light" | "recommended" | "strong" | "custom";
 
 export interface CompressPresetConfig {
   id: CompressQualityPreset;
+  mode: Exclude<CompressSelectionMode, "custom">;
+  intensity: number;
   label: string;
   subtitle: string;
   jpegQuality: number;
@@ -42,11 +45,19 @@ export interface CompressPresetConfig {
   stripOptionalMetadata: boolean;
 }
 
+export const COMPRESS_MODE_ANCHORS: Record<Exclude<CompressSelectionMode, "custom">, number> = {
+  light: 25,
+  recommended: 55,
+  strong: 85,
+};
+
 export const COMPRESS_PRESETS: Record<CompressQualityPreset, CompressPresetConfig> = {
   low: {
     id: "low",
-    label: "Low Compression",
-    subtitle: "Best quality • light optimization",
+    mode: "light",
+    intensity: COMPRESS_MODE_ANCHORS.light,
+    label: "Light Compression",
+    subtitle: "Prioritize image quality • conservative optimization",
     jpegQuality: 0.86,
     maxImageDim: 2400,
     minGainRatio: 0.08,
@@ -54,8 +65,10 @@ export const COMPRESS_PRESETS: Record<CompressQualityPreset, CompressPresetConfi
   },
   recommended: {
     id: "recommended",
-    label: "Recommended",
-    subtitle: "Balanced quality & size savings",
+    mode: "recommended",
+    intensity: COMPRESS_MODE_ANCHORS.recommended,
+    label: "Recommended Compression",
+    subtitle: "Balance output size and sharp visual quality",
     jpegQuality: 0.72,
     maxImageDim: 1650,
     minGainRatio: 0.05,
@@ -63,14 +76,254 @@ export const COMPRESS_PRESETS: Record<CompressQualityPreset, CompressPresetConfi
   },
   high: {
     id: "high",
-    label: "High Compression",
-    subtitle: "Smallest size • stronger image downsampling",
+    mode: "strong",
+    intensity: COMPRESS_MODE_ANCHORS.strong,
+    label: "Strong Compression",
+    subtitle: "Smallest file size • image quality may decrease",
     jpegQuality: 0.50,
     maxImageDim: 1100,
     minGainRatio: 0.02,
     stripOptionalMetadata: true,
   },
 };
+
+export interface ResolvedCompressionSettings {
+  intensity: number;
+  mode: CompressSelectionMode;
+  presetKey: CompressQualityPreset | "custom";
+  levelLabel: string;
+  qualityLabel: string;
+  jpegQuality: number;
+  maxImageDim: number;
+  minGainRatio: number;
+  stripOptionalMetadata: boolean;
+}
+
+const INTENSITY_ANCHOR_CURVE = [
+  { intensity: 0, jpegQuality: 0.92, maxImageDim: 2800, minGainRatio: 0.10 },
+  { intensity: 25, jpegQuality: 0.86, maxImageDim: 2400, minGainRatio: 0.08 },
+  { intensity: 55, jpegQuality: 0.72, maxImageDim: 1650, minGainRatio: 0.05 },
+  { intensity: 85, jpegQuality: 0.50, maxImageDim: 1100, minGainRatio: 0.02 },
+  { intensity: 100, jpegQuality: 0.38, maxImageDim: 850, minGainRatio: 0.01 },
+] as const;
+
+export function formatCompressionBytes(bytes: number): string {
+  if (bytes === 0) return "0 Bytes";
+  const k = 1024;
+  const sizes = ["Bytes", "KB", "MB", "GB"];
+  const i = Math.floor(Math.log(Math.abs(bytes)) / Math.log(k));
+  const clampedIdx = Math.max(0, Math.min(sizes.length - 1, i));
+  return `${parseFloat((bytes / Math.pow(k, clampedIdx)).toFixed(2))} ${sizes[clampedIdx]}`;
+}
+
+export function getPresetForMode(mode: Exclude<CompressSelectionMode, "custom">): CompressPresetConfig {
+  if (mode === "light") return COMPRESS_PRESETS.low;
+  if (mode === "strong") return COMPRESS_PRESETS.high;
+  return COMPRESS_PRESETS.recommended;
+}
+
+/**
+ * Maps preset names or a continuous 0–100 slider intensity to concrete engine parameters.
+ */
+export function resolveCompressionSettings(
+  input: CompressQualityPreset | Exclude<CompressSelectionMode, "custom"> | number | { intensity: number; mode?: CompressSelectionMode } = "recommended"
+): ResolvedCompressionSettings {
+  let rawIntensity: number;
+  let explicitMode: CompressSelectionMode | undefined;
+
+  if (typeof input === "number") {
+    rawIntensity = input;
+  } else if (typeof input === "object" && input !== null) {
+    rawIntensity = input.intensity;
+    explicitMode = input.mode;
+  } else if (input === "low" || input === "light") {
+    rawIntensity = COMPRESS_MODE_ANCHORS.light;
+    explicitMode = "light";
+  } else if (input === "high" || input === "strong") {
+    rawIntensity = COMPRESS_MODE_ANCHORS.strong;
+    explicitMode = "strong";
+  } else {
+    rawIntensity = COMPRESS_MODE_ANCHORS.recommended;
+    explicitMode = "recommended";
+  }
+
+  const intensity = Math.max(0, Math.min(100, Math.round(rawIntensity)));
+
+  let mode: CompressSelectionMode;
+  if (explicitMode && explicitMode !== "custom") {
+    mode = explicitMode;
+  } else if (intensity === COMPRESS_MODE_ANCHORS.light) {
+    mode = "light";
+  } else if (intensity === COMPRESS_MODE_ANCHORS.recommended) {
+    mode = "recommended";
+  } else if (intensity === COMPRESS_MODE_ANCHORS.strong) {
+    mode = "strong";
+  } else {
+    mode = "custom";
+  }
+
+  let jpegQuality: number = INTENSITY_ANCHOR_CURVE[INTENSITY_ANCHOR_CURVE.length - 1].jpegQuality;
+  let maxImageDim: number = INTENSITY_ANCHOR_CURVE[INTENSITY_ANCHOR_CURVE.length - 1].maxImageDim;
+  let minGainRatio: number = INTENSITY_ANCHOR_CURVE[INTENSITY_ANCHOR_CURVE.length - 1].minGainRatio;
+
+  for (let i = 0; i < INTENSITY_ANCHOR_CURVE.length - 1; i++) {
+    const a = INTENSITY_ANCHOR_CURVE[i];
+    const b = INTENSITY_ANCHOR_CURVE[i + 1];
+    if (intensity >= a.intensity && intensity <= b.intensity) {
+      const t = (intensity - a.intensity) / (b.intensity - a.intensity);
+      jpegQuality = Math.round((a.jpegQuality + (b.jpegQuality - a.jpegQuality) * t) * 100) / 100;
+      maxImageDim = Math.round((a.maxImageDim + (b.maxImageDim - a.maxImageDim) * t) / 10) * 10;
+      minGainRatio = Math.round((a.minGainRatio + (b.minGainRatio - a.minGainRatio) * t) * 1000) / 1000;
+      break;
+    }
+  }
+
+  const stripOptionalMetadata = intensity >= 40;
+  const presetKey: CompressQualityPreset | "custom" =
+    mode === "light" ? "low" : mode === "recommended" ? "recommended" : mode === "strong" ? "high" : "custom";
+
+  const levelLabel =
+    mode === "light"
+      ? `Light (${intensity}/100)`
+      : mode === "recommended"
+      ? `Recommended (${intensity}/100)`
+      : mode === "strong"
+      ? `Strong (${intensity}/100)`
+      : `Custom (${intensity}/100)`;
+
+  const qualityLabel =
+    intensity <= 30
+      ? "Very High Detail"
+      : intensity <= 48
+      ? "High Visual Quality"
+      : intensity <= 68
+      ? "Balanced Quality & Size"
+      : intensity <= 86
+      ? "Compact (Moderate Detail Loss)"
+      : "Maximum Savings (Noticeable Compression)";
+
+  return {
+    intensity,
+    mode,
+    presetKey,
+    levelLabel,
+    qualityLabel,
+    jpegQuality,
+    maxImageDim,
+    minGainRatio,
+    stripOptionalMetadata,
+  };
+}
+
+export interface CompressionEstimate {
+  originalBytes: number;
+  minEstimatedBytes: number;
+  maxEstimatedBytes: number;
+  minReductionPercent: number;
+  maxReductionPercent: number;
+  isModestExpectation: boolean;
+  confidenceNote: string;
+}
+
+/**
+ * Estimates a realistic byte range using analyzed stream composition rather than
+ * subtracting slider percentage blindly from file size.
+ */
+export function estimateCompressionRange(
+  analysis: PdfCompressionAnalysis | null,
+  settings: ResolvedCompressionSettings
+): CompressionEstimate | null {
+  if (!analysis || analysis.fileSizeBytes <= 0) return null;
+
+  const orig = analysis.fileSizeBytes;
+  const flateBytes = analysis.recompressibleFlateBytes;
+  const jpegBytes = analysis.recompressibleJpegBytes;
+  const bloatBytes = analysis.metadataBloatBytes;
+  const rawStreamBytes = analysis.uncompressedNonImageBytes;
+  const optimizableImageBytes = flateBytes + jpegBytes;
+  const protectedBaseBytes = Math.max(0, orig - optimizableImageBytes - bloatBytes - rawStreamBytes);
+
+  const hasOptimizableImages = analysis.recompressibleImageCount > 0 && optimizableImageBytes > 0;
+  const hasMetadataOrRawSavings =
+    (settings.stripOptionalMetadata && bloatBytes >= 1024) || rawStreamBytes >= 1024;
+
+  if (!hasOptimizableImages && !hasMetadataOrRawSavings) {
+    // Mostly vector text or pre-compressed streams: never promise major reduction
+    const minOut = Math.max(512, Math.round(orig * 0.94));
+    const maxOut = orig;
+    return {
+      originalBytes: orig,
+      minEstimatedBytes: minOut,
+      maxEstimatedBytes: maxOut,
+      minReductionPercent: 0,
+      maxReductionPercent: Math.min(6, Math.round(((orig - minOut) / orig) * 100)),
+      isModestExpectation: true,
+      confidenceNote:
+        "No heavy optimizable raster images detected. Vector text and pre-compressed fonts stay untouched, so size change will likely be minimal (0–6% est.).",
+    };
+  }
+
+  // Normalized intensity 0..1 drives conservative retention bounds per stream type
+  const norm = settings.intensity / 100;
+
+  // Lossless/Flate bitmaps typically drop sharply when converted to JPEG; higher dim caps retain slightly more
+  const flateRetainLow = 0.08 + (1 - norm) * 0.14;
+  const flateRetainHigh = 0.18 + (1 - norm) * 0.24;
+
+  // Existing JPEGs shrink moderately depending on whether their dimensions/quality exceed target
+  const jpegRetainLow = Math.min(0.95, 0.24 + (1 - norm) * 0.56);
+  const jpegRetainHigh = Math.min(1.0, 0.52 + (1 - norm) * 0.44);
+
+  const retainedBloatLow = settings.stripOptionalMetadata ? 0 : bloatBytes;
+  const retainedBloatHigh = settings.stripOptionalMetadata ? Math.round(bloatBytes * 0.1) : bloatBytes;
+
+  const retainedRawLow = Math.round(rawStreamBytes * 0.32);
+  const retainedRawHigh = Math.round(rawStreamBytes * 0.58);
+
+  // Small PDF structural variance from rebuilding object streams (+/- ~1.5%)
+  const minOut = Math.min(
+    orig,
+    Math.max(
+      512,
+      Math.round(
+        protectedBaseBytes * 0.96 +
+          flateBytes * flateRetainLow +
+          jpegBytes * jpegRetainLow +
+          retainedBloatLow +
+          retainedRawLow
+      )
+    )
+  );
+  const maxOut = Math.min(
+    orig,
+    Math.max(
+      minOut,
+      Math.round(
+        protectedBaseBytes +
+          flateBytes * flateRetainHigh +
+          jpegBytes * jpegRetainHigh +
+          retainedBloatHigh +
+          retainedRawHigh
+      )
+    )
+  );
+
+  const maxReductionPercent = Math.max(0, Math.round(((orig - minOut) / orig) * 100));
+  const minReductionPercent = Math.max(0, Math.min(maxReductionPercent, Math.round(((orig - maxOut) / orig) * 100)));
+  const isModestExpectation = !hasOptimizableImages && maxReductionPercent < 12;
+
+  return {
+    originalBytes: orig,
+    minEstimatedBytes: minOut,
+    maxEstimatedBytes: maxOut,
+    minReductionPercent,
+    maxReductionPercent,
+    isModestExpectation,
+    confidenceNote: hasOptimizableImages
+      ? "Approximate range estimated from scanned image streams and metadata bloat. Actual savings depend on source image compressibility and PDF structure."
+      : "Estimated from removable metadata bloat and object stream compaction; embedded vector text and links remain untouched.",
+  };
+}
 
 export interface PdfCompressionAnalysis {
   filename: string;
@@ -79,6 +332,9 @@ export interface PdfCompressionAnalysis {
   totalImageCount: number;
   recompressibleImageCount: number;
   totalImageStreamBytes: number;
+  recompressibleJpegBytes: number;
+  recompressibleFlateBytes: number;
+  uncompressedNonImageBytes: number;
   metadataBloatBytes: number;
   compressibilityLabel: "High Potential" | "Moderate Potential" | "Already Compact";
   analysisSummary: string;
@@ -96,7 +352,15 @@ export interface PdfCompressionResult {
   reductionPercent: number;
   isSmaller: boolean;
   pageCount: number;
-  preset: CompressQualityPreset;
+  preset: CompressQualityPreset | "custom";
+  mode: CompressSelectionMode;
+  intensity: number;
+  levelLabel: string;
+  effectiveSettings: {
+    jpegQuality: number;
+    maxImageDim: number;
+    stripOptionalMetadata: boolean;
+  };
   imagesOptimized: number;
   imagesInspected: number;
   metadataTrimmedBytes: number;
@@ -270,6 +534,9 @@ export class CompressPdfService {
     let totalImageCount = 0;
     let recompressibleImageCount = 0;
     let totalImageStreamBytes = 0;
+    let recompressibleJpegBytes = 0;
+    let recompressibleFlateBytes = 0;
+    let uncompressedNonImageBytes = 0;
     let metadataBloatBytes = 0;
 
     // Check catalog XMP / Metadata & PieceInfo
@@ -299,6 +566,16 @@ export class CompressPdfService {
         const cand = isImageCandidate(pdfDoc, obj);
         if (cand.eligible) {
           recompressibleImageCount++;
+          if (cand.filterKind === "jpeg") {
+            recompressibleJpegBytes += obj.contents.byteLength;
+          } else if (cand.filterKind === "flate") {
+            recompressibleFlateBytes += obj.contents.byteLength;
+          }
+        }
+      } else {
+        const filters = getFilterNames(pdfDoc, obj.dict);
+        if (filters.length === 0 && obj.contents.byteLength > 512) {
+          uncompressedNonImageBytes += obj.contents.byteLength;
         }
       }
     }
@@ -327,6 +604,9 @@ export class CompressPdfService {
       totalImageCount,
       recompressibleImageCount,
       totalImageStreamBytes,
+      recompressibleJpegBytes,
+      recompressibleFlateBytes,
+      uncompressedNonImageBytes,
       metadataBloatBytes,
       compressibilityLabel,
       analysisSummary,
@@ -339,14 +619,18 @@ export class CompressPdfService {
    */
   public static async compress(
     file: File,
-    presetId: CompressQualityPreset = "recommended",
+    presetOrIntensity:
+      | CompressQualityPreset
+      | Exclude<CompressSelectionMode, "custom">
+      | number
+      | { intensity: number; mode?: CompressSelectionMode } = "recommended",
     onProgress?: ProgressCallback
   ): Promise<PdfCompressionResult> {
     if (file.size > MAX_FILE_SIZE_BYTES) {
       throw new FileSizeLimitError(file.name, file.size, MAX_FILE_SIZE_BYTES);
     }
 
-    const preset = COMPRESS_PRESETS[presetId] ?? COMPRESS_PRESETS.recommended;
+    const preset = resolveCompressionSettings(presetOrIntensity);
     onProgress?.(5, "Validating and loading PDF structure...");
 
     const inputBuffer = await file.arrayBuffer();
@@ -590,7 +874,15 @@ export class CompressPdfService {
       reductionPercent,
       isSmaller,
       pageCount,
-      preset: presetId,
+      preset: preset.presetKey,
+      mode: preset.mode,
+      intensity: preset.intensity,
+      levelLabel: preset.levelLabel,
+      effectiveSettings: {
+        jpegQuality: preset.jpegQuality,
+        maxImageDim: preset.maxImageDim,
+        stripOptionalMetadata: preset.stripOptionalMetadata,
+      },
       imagesOptimized,
       imagesInspected: totalImageXObjects,
       metadataTrimmedBytes,
