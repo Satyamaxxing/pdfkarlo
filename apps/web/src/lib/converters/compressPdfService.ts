@@ -184,23 +184,23 @@ export function resolveCompressionSettings(
 
   const levelLabel =
     mode === "light"
-      ? `Light (${intensity}/100)`
+      ? `Light (${intensity}%)`
       : mode === "recommended"
-      ? `Recommended (${intensity}/100)`
+      ? `Recommended (${intensity}%)`
       : mode === "strong"
-      ? `Strong (${intensity}/100)`
-      : `Custom (${intensity}/100)`;
+      ? `Strong (${intensity}%)`
+      : `Custom (${intensity}%)`;
 
   const qualityLabel =
     intensity <= 30
-      ? "Very High Detail"
+      ? "Best Detail"
       : intensity <= 48
-      ? "High Visual Quality"
+      ? "High Quality"
       : intensity <= 68
-      ? "Balanced Quality & Size"
+      ? "Balanced"
       : intensity <= 86
-      ? "Compact (Moderate Detail Loss)"
-      : "Maximum Savings (Noticeable Compression)";
+      ? "Compact"
+      : "Max Savings";
 
   return {
     intensity,
@@ -259,7 +259,7 @@ export function estimateCompressionRange(
       maxReductionPercent: Math.min(6, Math.round(((orig - minOut) / orig) * 100)),
       isModestExpectation: true,
       confidenceNote:
-        "No heavy optimizable raster images detected. Vector text and pre-compressed fonts stay untouched, so size change will likely be minimal (0–6% est.).",
+        "Already compact PDF — text stays sharp, so savings may be minimal.",
     };
   }
 
@@ -320,8 +320,8 @@ export function estimateCompressionRange(
     maxReductionPercent,
     isModestExpectation,
     confidenceNote: hasOptimizableImages
-      ? "Approximate range estimated from scanned image streams and metadata bloat. Actual savings depend on source image compressibility and PDF structure."
-      : "Estimated from removable metadata bloat and object stream compaction; embedded vector text and links remain untouched.",
+      ? "Estimate based on image content; actual result depends on your PDF."
+      : "Estimate based on removable metadata; text and links stay untouched.",
   };
 }
 

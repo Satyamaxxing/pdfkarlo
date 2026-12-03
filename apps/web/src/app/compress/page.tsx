@@ -14,8 +14,6 @@ import { ToolSeoSection } from "@/components/ToolSeoSection";
 import {
   AlertCircle,
   Lock,
-  Info,
-  ShieldCheck,
   Trash2,
   RefreshCw,
   ChevronDown,
@@ -279,7 +277,7 @@ export default function CompressPdfPage() {
 
   return (
     <div
-      className={`max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 sm:pt-3 ${
+      className={`max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 sm:pt-3 ${
         state === "IDLE" ? "pb-16 sm:pb-24" : "pb-8 sm:pb-12"
       } flex flex-col`}
     >
@@ -303,7 +301,7 @@ export default function CompressPdfPage() {
               Compress PDF
             </h1>
             <p className="mt-2 text-xs sm:text-sm text-slate-500 font-medium">
-              Choose Light, Recommended, Strong, or custom slider intensity locally while keeping text and links sharp.
+              Shrink PDF file size locally in your browser while keeping text and links sharp.
             </p>
           </div>
 
@@ -331,194 +329,114 @@ export default function CompressPdfPage() {
         aria-label="Replace selected PDF file"
       />
 
-      {/* Step 2: Split Compression Workspace */}
+      {/* Step 2: Clean Split Workspace */}
       {state === "FILE_SELECTED" && file && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-2">
-          {/* Left Column: Uploaded PDF Preview & Stream Analysis */}
-          <div className="lg:col-span-7 space-y-5">
-            <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
-              {/* Top File Action Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-9 h-9 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center flex-shrink-0">
-                    <Image
-                      src="/icons/tool-compress.png"
-                      alt="Compress PDF"
-                      width={24}
-                      height={24}
-                      className="w-5 h-5 object-contain"
-                    />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs sm:text-sm font-bold text-slate-900 truncate" title={file.name}>
-                        {file.name}
-                      </span>
-                      <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-50 text-orange-700 border border-orange-200 flex-shrink-0">
-                        <ShieldCheck className="w-3 h-3 text-orange-600" /> Local
-                      </span>
-                    </div>
-                    <div className="text-[11px] text-slate-500 mt-0.5">
-                      {formatCompressionBytes(file.size)} &bull;{" "}
-                      {isAnalyzing
-                        ? "Analyzing PDF..."
-                        : totalPagesDisplay > 0
-                        ? `${totalPagesDisplay} ${totalPagesDisplay === 1 ? "page" : "pages"}`
-                        : "Ready"}
-                    </div>
-                  </div>
+          {/* Left Column: Clean PDF Preview Card */}
+          <div className="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <div className="text-xs sm:text-sm font-bold text-slate-900 truncate" title={file.name}>
+                  {file.name}
                 </div>
-
-                <div className="flex items-center gap-2 flex-shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => replaceInputRef.current?.click()}
-                    disabled={isSubmitting}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-orange-50 hover:text-orange-700 border border-transparent hover:border-orange-200 transition-colors cursor-pointer"
-                  >
-                    <RefreshCw className="w-3.5 h-3.5" />
-                    <span>Replace</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleReset}
-                    disabled={isSubmitting}
-                    aria-label="Remove uploaded PDF"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200/70 transition-colors cursor-pointer"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                    <span>Remove</span>
-                  </button>
+                <div className="text-[11px] text-slate-500 mt-0.5">
+                  {formatCompressionBytes(file.size)} &bull;{" "}
+                  {isAnalyzing
+                    ? "Inspecting..."
+                    : totalPagesDisplay > 0
+                    ? `${totalPagesDisplay} ${totalPagesDisplay === 1 ? "page" : "pages"}`
+                    : "Ready"}
                 </div>
               </div>
 
-              {/* Centered Single-File Preview Card (iLovePDF inspired, PDFKarlo styling) */}
-              <div className="rounded-2xl bg-slate-50/75 border border-slate-200/80 p-5 sm:p-6 flex flex-col items-center justify-center">
-                {totalPagesDisplay > 0 ? (
-                  <div className="w-full max-w-[210px] space-y-2.5">
-                    <PdfThumbnailCard
-                      docId={docKey}
-                      buffer={fileBuffer}
-                      pageNumber={1}
-                      onOpenZoom={(p) => setZoomPage(p)}
-                      actionsSlot={
-                        <div className="text-[10px] font-semibold text-slate-500 text-center truncate" title={file.name}>
-                          {totalPagesDisplay > 1 ? `Page 1 of ${totalPagesDisplay}` : "Page 1"}
-                        </div>
-                      }
-                    />
-                  </div>
-                ) : (
-                  <div className="py-10 text-center text-xs text-slate-500">
-                    Rendering document preview...
-                  </div>
-                )}
-
-                {totalPagesDisplay > 1 && (
-                  <button
-                    type="button"
-                    onClick={() => setShowAllPages((prev) => !prev)}
-                    className="mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:border-orange-300 hover:text-orange-700 transition-colors cursor-pointer shadow-xs"
-                  >
-                    {showAllPages ? (
-                      <>
-                        <ChevronUp className="w-3.5 h-3.5" />
-                        <span>Hide All {totalPagesDisplay} Pages</span>
-                      </>
-                    ) : (
-                      <>
-                        <ChevronDown className="w-3.5 h-3.5" />
-                        <span>Preview All {totalPagesDisplay} Pages</span>
-                      </>
-                    )}
-                  </button>
-                )}
-              </div>
-
-              {/* Expandable Multi-Page Grid */}
-              {showAllPages && totalPagesDisplay > 1 && (
-                <PdfPageGrid totalPages={totalPagesDisplay} hideToolbar={true}>
-                  {Array.from({ length: totalPagesDisplay }, (_, i) => i + 1).map((pageNum) => (
-                    <PdfThumbnailCard
-                      key={pageNum}
-                      docId={docKey}
-                      buffer={fileBuffer}
-                      pageNumber={pageNum}
-                      onOpenZoom={(p) => setZoomPage(p)}
-                      actionsSlot={
-                        <div className="text-[10px] text-slate-500 text-center font-medium">
-                          Page {pageNum}
-                        </div>
-                      }
-                    />
-                  ))}
-                </PdfPageGrid>
-              )}
-
-              {/* Pre-Compression Document Analysis Summary */}
-              {analysis && (
-                <div className="p-4 rounded-2xl bg-slate-50/70 border border-slate-200/90 space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200/70">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-700">
-                      Document Analysis
-                    </span>
-                    <span
-                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
-                        analysis.compressibilityLabel === "High Potential"
-                          ? "bg-orange-100 text-orange-800 border border-orange-200"
-                          : analysis.compressibilityLabel === "Moderate Potential"
-                          ? "bg-amber-50 text-amber-800 border border-amber-200"
-                          : "bg-white text-slate-700 border border-slate-200"
-                      }`}
-                    >
-                      {analysis.compressibilityLabel}
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-                    <div className="p-2.5 rounded-xl bg-white border border-slate-200/70">
-                      <div className="text-[10px] text-slate-500">Original Size</div>
-                      <div className="font-extrabold text-slate-900 mt-0.5">
-                        {formatCompressionBytes(analysis.fileSizeBytes)}
-                      </div>
-                    </div>
-                    <div className="p-2.5 rounded-xl bg-white border border-slate-200/70">
-                      <div className="text-[10px] text-slate-500">Embedded Images</div>
-                      <div className="font-extrabold text-slate-900 mt-0.5">
-                        {analysis.totalImageCount} ({analysis.recompressibleImageCount} optimizable)
-                      </div>
-                    </div>
-                    <div className="p-2.5 rounded-xl bg-white border border-slate-200/70">
-                      <div className="text-[10px] text-slate-500">Image Data</div>
-                      <div className="font-extrabold text-slate-900 mt-0.5">
-                        {formatCompressionBytes(analysis.totalImageStreamBytes)}
-                      </div>
-                    </div>
-                    <div className="p-2.5 rounded-xl bg-white border border-slate-200/70">
-                      <div className="text-[10px] text-slate-500">Metadata Bloat</div>
-                      <div className="font-extrabold text-slate-900 mt-0.5">
-                        {formatCompressionBytes(analysis.metadataBloatBytes)}
-                      </div>
-                    </div>
-                  </div>
-
-                  <p className="text-xs text-slate-600 flex items-start gap-2">
-                    <Info className="w-4 h-4 text-orange-600 flex-shrink-0 mt-0.5" />
-                    <span>{analysis.analysisSummary}</span>
-                  </p>
-                </div>
-              )}
-
-              <div className="p-3 rounded-xl bg-orange-50/40 border border-orange-200/70 text-[11px] text-slate-600 flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-orange-600 flex-shrink-0" />
-                <span>
-                  Lossy optimization applies only to embedded raster images; vector text, fonts, hyperlinks, and annotations stay sharp and searchable.
-                </span>
+              <div className="flex items-center gap-1.5 flex-shrink-0">
+                <button
+                  type="button"
+                  onClick={() => replaceInputRef.current?.click()}
+                  disabled={isSubmitting}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-orange-50 hover:text-orange-700 transition-colors cursor-pointer"
+                >
+                  <RefreshCw className="w-3.5 h-3.5" />
+                  <span>Replace</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  disabled={isSubmitting}
+                  aria-label="Remove uploaded PDF"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 transition-colors cursor-pointer"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  <span>Remove</span>
+                </button>
               </div>
             </div>
+
+            {/* Clean Centered Thumbnail Preview */}
+            <div className="rounded-2xl bg-slate-50/80 border border-slate-200/75 p-6 flex flex-col items-center justify-center min-h-[300px]">
+              {totalPagesDisplay > 0 ? (
+                <div className="w-full max-w-[210px]">
+                  <PdfThumbnailCard
+                    docId={docKey}
+                    buffer={fileBuffer}
+                    pageNumber={1}
+                    onOpenZoom={(p) => setZoomPage(p)}
+                    actionsSlot={
+                      <div className="text-[11px] font-medium text-slate-500 text-center truncate" title={file.name}>
+                        {totalPagesDisplay > 1 ? `Page 1 of ${totalPagesDisplay}` : "Page 1"}
+                      </div>
+                    }
+                  />
+                </div>
+              ) : (
+                <div className="py-12 text-center text-xs text-slate-500">
+                  Loading preview...
+                </div>
+              )}
+
+              {totalPagesDisplay > 1 && (
+                <button
+                  type="button"
+                  onClick={() => setShowAllPages((prev) => !prev)}
+                  className="mt-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:border-orange-300 hover:text-orange-700 transition-colors cursor-pointer"
+                >
+                  {showAllPages ? (
+                    <>
+                      <ChevronUp className="w-3.5 h-3.5" />
+                      <span>Hide All {totalPagesDisplay} Pages</span>
+                    </>
+                  ) : (
+                    <>
+                      <ChevronDown className="w-3.5 h-3.5" />
+                      <span>Preview All {totalPagesDisplay} Pages</span>
+                    </>
+                  )}
+                </button>
+              )}
+            </div>
+
+            {/* Optional Expandable Multi-Page Grid */}
+            {showAllPages && totalPagesDisplay > 1 && (
+              <PdfPageGrid totalPages={totalPagesDisplay} hideToolbar={true}>
+                {Array.from({ length: totalPagesDisplay }, (_, i) => i + 1).map((pageNum) => (
+                  <PdfThumbnailCard
+                    key={pageNum}
+                    docId={docKey}
+                    buffer={fileBuffer}
+                    pageNumber={pageNum}
+                    onOpenZoom={(p) => setZoomPage(p)}
+                    actionsSlot={
+                      <div className="text-[10px] text-slate-500 text-center font-medium">
+                        Page {pageNum}
+                      </div>
+                    }
+                  />
+                ))}
+              </PdfPageGrid>
+            )}
           </div>
 
-          {/* Right Column: Sticky Compression Level & Slider Panel */}
+          {/* Right Column: Clean Compression Level Panel */}
           <div className="lg:col-span-5">
             <CompressOptionsPanel
               intensity={intensity}
@@ -540,7 +458,7 @@ export default function CompressPdfPage() {
         <JobProgressBar
           progress={progress}
           statusText={statusText}
-          subtext="Optimizing embedded images and PDF streams locally in browser memory"
+          subtext="Compressing PDF locally in browser memory"
         />
       )}
 

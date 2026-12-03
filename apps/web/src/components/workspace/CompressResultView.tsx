@@ -9,7 +9,6 @@ import {
   Info,
   AlertTriangle,
   ShieldCheck,
-  ArrowRight,
 } from "lucide-react";
 import {
   PdfCompressionResult,
@@ -26,15 +25,14 @@ interface CompressResultViewProps {
 const CONTINUE_TOOL_IDS = ["merge", "split", "pdf-to-jpg", "pdf-to-word"] as const;
 
 /**
- * Results screen displayed after client-side PDF compression finishes.
- * Presents verified actual sizes, percentage gauge, metadata/image breakdown, and next actions.
+ * Clean results view shown after client-side PDF compression finishes.
  */
 export const CompressResultView: React.FC<CompressResultViewProps> = ({
   result,
   onDownload,
   onReset,
 }) => {
-  const radius = 32;
+  const radius = 30;
   const circumference = 2 * Math.PI * radius;
   const clampedSavingsPct = result.isSmaller
     ? Math.max(0, Math.min(100, result.reductionPercent))
@@ -53,9 +51,8 @@ export const CompressResultView: React.FC<CompressResultViewProps> = ({
   );
 
   return (
-    <div className="max-w-2xl mx-auto w-full space-y-5">
-      <div className="p-6 sm:p-8 bg-white rounded-3xl border border-slate-200 shadow-md text-center space-y-6">
-        {/* Heading */}
+    <div className="max-w-xl mx-auto w-full space-y-4">
+      <div className="p-6 sm:p-8 bg-white rounded-3xl border border-slate-200 shadow-md text-center space-y-5">
         <div className="space-y-2">
           <div
             className={`w-12 h-12 mx-auto rounded-full flex items-center justify-center ${
@@ -68,7 +65,7 @@ export const CompressResultView: React.FC<CompressResultViewProps> = ({
               <Info className="w-7 h-7" />
             )}
           </div>
-          <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+          <h2 className="text-2xl font-black text-slate-900 tracking-tight">
             {result.isSmaller
               ? "PDF Compressed Successfully!"
               : "PDF Analyzed & Saved (Already Compact)"}
@@ -77,12 +74,12 @@ export const CompressResultView: React.FC<CompressResultViewProps> = ({
             {result.isSmaller
               ? `Saved ${formatCompressionBytes(result.savedBytes)} across ${result.pageCount} ${
                   result.pageCount === 1 ? "page" : "pages"
-                } inside browser memory.`
-              : "Your original PDF was already compactly encoded, so avoiding blurry rasterization kept output near its original size."}
+                }.`
+              : "Your PDF was already compactly encoded, keeping text sharp and output near original size."}
           </p>
         </div>
 
-        {/* Prominent Download CTA */}
+        {/* Download Button */}
         <button
           type="button"
           onClick={onDownload}
@@ -92,26 +89,18 @@ export const CompressResultView: React.FC<CompressResultViewProps> = ({
           <span>{result.isSmaller ? "Download Compressed PDF" : "Download Optimized Copy"}</span>
         </button>
 
-        {/* Visual Savings Ring & Summary */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/85 flex flex-col sm:flex-row items-center gap-5 text-left">
-          {/* Circular Gauge */}
-          <div className="relative w-24 h-24 flex-shrink-0 flex items-center justify-center">
-            <svg className="w-24 h-24 -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
+        {/* Savings Ring & Size Breakdown */}
+        <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/85 flex flex-col sm:flex-row items-center gap-4 text-left">
+          <div className="relative w-20 h-20 flex-shrink-0 flex items-center justify-center">
+            <svg className="w-20 h-20 -rotate-90" viewBox="0 0 72 72" aria-hidden="true">
+              <circle cx="36" cy="36" r={radius} fill="none" stroke="#e2e8f0" strokeWidth="6" />
               <circle
-                cx="40"
-                cy="40"
-                r={radius}
-                fill="none"
-                stroke="#e2e8f0"
-                strokeWidth="7"
-              />
-              <circle
-                cx="40"
-                cy="40"
+                cx="36"
+                cy="36"
                 r={radius}
                 fill="none"
                 stroke={result.isSmaller ? "#ea580c" : "#94a3b8"}
-                strokeWidth="7"
+                strokeWidth="6"
                 strokeLinecap="round"
                 strokeDasharray={circumference}
                 strokeDashoffset={dashOffset}
@@ -119,46 +108,32 @@ export const CompressResultView: React.FC<CompressResultViewProps> = ({
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
               <span
-                className={`text-lg font-black leading-none tabular-nums ${
+                className={`text-base font-black leading-none tabular-nums ${
                   result.isSmaller ? "text-orange-600" : "text-slate-700"
                 }`}
               >
                 {result.isSmaller ? `${Math.round(result.reductionPercent)}%` : "0%"}
               </span>
-              <span className="text-[9px] font-extrabold uppercase tracking-wider text-slate-500 mt-1">
+              <span className="text-[9px] font-bold uppercase text-slate-500 mt-0.5">
                 {result.isSmaller ? "SAVED" : "COMPACT"}
               </span>
             </div>
           </div>
 
-          {/* Metrics Grid */}
-          <div className="flex-1 w-full grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+          <div className="flex-1 w-full grid grid-cols-2 gap-2.5 text-xs">
             <div className="p-2.5 rounded-xl bg-white border border-slate-200/80">
-              <div className="text-[10px] text-slate-500">Original Size</div>
+              <div className="text-[10px] text-slate-500">Original &rarr; New</div>
               <div className="font-extrabold text-slate-900 mt-0.5">
-                {formatCompressionBytes(result.originalSizeBytes)}
+                {formatCompressionBytes(result.originalSizeBytes)} &rarr;{" "}
+                <span className={result.isSmaller ? "text-orange-600" : "text-slate-900"}>
+                  {formatCompressionBytes(result.compressedSizeBytes)}
+                </span>
               </div>
             </div>
             <div className="p-2.5 rounded-xl bg-white border border-slate-200/80">
-              <div className="text-[10px] text-slate-500">Compressed Size</div>
-              <div className="font-extrabold text-slate-900 mt-0.5">
-                {formatCompressionBytes(result.compressedSizeBytes)}
-              </div>
-            </div>
-            <div className="p-2.5 rounded-xl bg-white border border-slate-200/80">
-              <div className="text-[10px] text-slate-500">Actual Change</div>
-              <div
-                className={`font-extrabold mt-0.5 ${
-                  result.isSmaller ? "text-orange-600" : "text-slate-700"
-                }`}
-              >
-                {sizeChangeDisplay}
-              </div>
-            </div>
-            <div className="p-2.5 rounded-xl bg-white border border-slate-200/80">
-              <div className="text-[10px] text-slate-500">Compression Level</div>
+              <div className="text-[10px] text-slate-500">Level &amp; Change</div>
               <div className="font-bold text-slate-900 mt-0.5 truncate" title={result.levelLabel}>
-                {result.levelLabel}
+                {result.levelLabel} &bull; {sizeChangeDisplay}
               </div>
             </div>
             <div className="p-2.5 rounded-xl bg-white border border-slate-200/80">
@@ -176,13 +151,12 @@ export const CompressResultView: React.FC<CompressResultViewProps> = ({
           </div>
         </div>
 
-        {/* Honest Notices */}
         {result.notices.length > 0 && (
-          <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs text-left flex items-start gap-2.5">
+          <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs text-left flex items-start gap-2">
             <AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
             <div className="space-y-1">
               {result.notices.map((n, idx) => (
-                <p key={idx} className="leading-relaxed">
+                <p key={idx} className="leading-snug">
                   {n}
                 </p>
               ))}
@@ -190,7 +164,6 @@ export const CompressResultView: React.FC<CompressResultViewProps> = ({
           </div>
         )}
 
-        {/* Secondary Reset Action */}
         <button
           type="button"
           onClick={onReset}
@@ -201,37 +174,23 @@ export const CompressResultView: React.FC<CompressResultViewProps> = ({
         </button>
       </div>
 
-      {/* Continue To Next PDFKarlo Tools */}
-      <div className="p-5 bg-white rounded-3xl border border-slate-200 shadow-xs space-y-3">
-        <div className="flex items-center justify-between">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
-            Continue Working With Your PDF
-          </h3>
-          <span className="text-[11px] text-slate-400">All 100% browser-local</span>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          {nextTools.map((tool) => (
-            <Link
-              key={tool.id}
-              href={tool.href}
-              className="group flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200/80 hover:border-orange-300 hover:bg-orange-50/40 transition-all"
-            >
-              <span className="text-xs font-bold text-slate-800 group-hover:text-orange-700">
-                {tool.name}
-              </span>
-              <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-orange-600 transition-colors" />
-            </Link>
-          ))}
-        </div>
+      {/* Slim Continue Links + Local Privacy Note */}
+      <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-slate-500">
+        <span className="font-semibold text-slate-600">Continue:</span>
+        {nextTools.map((tool) => (
+          <Link
+            key={tool.id}
+            href={tool.href}
+            className="px-3 py-1 rounded-full bg-white border border-slate-200 hover:border-orange-300 hover:text-orange-700 font-semibold transition-colors"
+          >
+            {tool.shortName}
+          </Link>
+        ))}
       </div>
 
-      {/* Zero-Upload Assurance */}
-      <div className="px-4 py-3 rounded-2xl bg-orange-50/40 border border-orange-200/70 text-[11px] text-slate-600 flex items-center justify-center gap-2 text-center">
-        <ShieldCheck className="w-4 h-4 text-orange-600 flex-shrink-0" />
-        <span>
-          Processed locally in device RAM with zero server uploads &bull; Searchable text and
-          hyperlinks remain intact.
-        </span>
+      <div className="text-[11px] text-slate-500 flex items-center justify-center gap-1.5">
+        <ShieldCheck className="w-3.5 h-3.5 text-orange-600" />
+        <span>100% browser-local processing &bull; Searchable text and links stay intact.</span>
       </div>
     </div>
   );
