@@ -5,9 +5,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { ShieldCheck, Cpu, Lock } from "lucide-react";
 import { useWorkspaceUI } from "@/components/WorkspaceUIContext";
+import { getLiveTools } from "@/lib/toolsRegistry";
 
 export const Footer: React.FC = () => {
   const { isWorkspaceActive } = useWorkspaceUI();
+  const liveTools = getLiveTools();
 
   if (isWorkspaceActive) {
     return null;
@@ -81,7 +83,7 @@ export const Footer: React.FC = () => {
               />
             </Link>
             <p className="text-slate-600 leading-relaxed pr-6">
-              <strong className="text-slate-900">PDF ka kaam online karo, free mein &mdash; with PDFKarlo.</strong> Free, privacy-first browser PDF utility suite. All 7 tools run 100% locally in your device memory with zero server uploads and no account signup required.
+              <strong className="text-slate-900">PDF ka kaam online karo, free mein &mdash; with PDFKarlo.</strong> Free, privacy-first browser PDF utility suite. All {liveTools.length} tools run 100% locally in your device memory with zero server uploads and no account signup required.
             </p>
           </div>
 
@@ -91,41 +93,13 @@ export const Footer: React.FC = () => {
               Free PDF Tools
             </h5>
             <ul className="space-y-2 text-slate-600">
-              <li>
-                <Link href="/merge/" className="hover:text-orange-600 transition-colors">
-                  Merge PDF &bull; Combine Files
-                </Link>
-              </li>
-              <li>
-                <Link href="/split/" className="hover:text-orange-600 transition-colors">
-                  Split PDF &bull; Extract Pages
-                </Link>
-              </li>
-              <li>
-                <Link href="/rotate/" className="hover:text-orange-600 transition-colors">
-                  Rotate PDF &bull; Fix Orientation
-                </Link>
-              </li>
-              <li>
-                <Link href="/reorder/" className="hover:text-orange-600 transition-colors">
-                  Reorder Pages &bull; Rearrange Sequence
-                </Link>
-              </li>
-              <li>
-                <Link href="/remove/" className="hover:text-orange-600 transition-colors">
-                  Remove Pages &bull; Delete Sheets
-                </Link>
-              </li>
-              <li>
-                <Link href="/pdf-to-word/" className="hover:text-orange-600 transition-colors">
-                  PDF to Word &bull; Convert to DOCX
-                </Link>
-              </li>
-              <li>
-                <Link href="/word-to-pdf/" className="hover:text-orange-600 transition-colors">
-                  Word to PDF &bull; DOCX to PDF
-                </Link>
-              </li>
+              {liveTools.map((tool) => (
+                <li key={tool.id}>
+                  <Link href={tool.canonicalHref} className="hover:text-orange-600 transition-colors">
+                    {tool.name} &bull; {tool.footerTag}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 

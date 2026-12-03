@@ -299,7 +299,7 @@ export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({ data }) => {
             </p>
           </div>
           <Link
-            href="/#tools"
+            href="/tools/"
             className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-orange-600 hover:text-orange-700"
           >
             <span>View All Tools</span>

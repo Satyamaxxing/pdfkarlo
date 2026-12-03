@@ -3,7 +3,9 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { Menu, X, ChevronDown, ArrowRight } from "lucide-react";
+import { AllToolsCatalog } from "@/components/AllToolsCatalog";
 
 const SecurityShieldIcon: React.FC<{ className?: string }> = ({ className = "w-6 h-6" }) => (
   <svg
@@ -112,22 +114,32 @@ const SecurityShieldIcon: React.FC<{ className?: string }> = ({ className = "w-6
 
 export const Header: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [allToolsOpen, setAllToolsOpen] = useState(false);
+  const [mobileToolsExpanded, setMobileToolsExpanded] = useState(false);
+  const pathname = usePathname();
 
-  // Close mobile menu on Escape key press for accessibility
+  useEffect(() => {
+    setAllToolsOpen(false);
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  // Close menus on Escape key press for accessibility
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setMobileMenuOpen(false);
+        setAllToolsOpen(false);
       }
     };
 
-    if (mobileMenuOpen) {
+    if (mobileMenuOpen || allToolsOpen) {
       window.addEventListener("keydown", handleKeyDown);
       return () => window.removeEventListener("keydown", handleKeyDown);
     }
-  }, [mobileMenuOpen]);
+  }, [mobileMenuOpen, allToolsOpen]);
 
   return (
+    <>
     <header className="border-b border-slate-200/80 bg-white/80 backdrop-blur-md sticky top-0 z-50">
       <div className="max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between">
         <Link href="/" className="flex items-center group py-1" aria-label="PDFKarlo Home">
@@ -143,12 +155,24 @@ export const Header: React.FC = () => {
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-2 text-sm font-semibold text-slate-600">
-          <Link
-            href="/#tools"
-            className="px-3.5 py-1.5 rounded-lg hover:text-orange-600 hover:bg-orange-50 transition-colors"
+          <button
+            type="button"
+            onClick={() => setAllToolsOpen((prev) => !prev)}
+            aria-expanded={allToolsOpen}
+            aria-controls="all-tools-panel"
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
+              allToolsOpen || pathname === "/tools" || pathname === "/tools/"
+                ? "text-orange-600 bg-orange-50"
+                : "hover:text-orange-600 hover:bg-orange-50"
+            }`}
           >
-            All Tools
-          </Link>
+            <span>All Tools</span>
+            <ChevronDown
+              className={`w-4 h-4 transition-transform duration-200 ${
+                allToolsOpen ? "rotate-180 text-orange-600" : ""
+              }`}
+            />
+          </button>
           <Link
             href="/security"
             className="px-3.5 py-1.5 rounded-lg hover:text-orange-600 hover:bg-orange-50 transition-colors"
@@ -194,14 +218,39 @@ export const Header: React.FC = () => {
         <nav
           id="mobile-navigation"
           aria-label="Mobile Navigation"
-          className="md:hidden border-t border-slate-200 bg-white text-slate-800 px-4 py-3 space-y-1 shadow-lg animate-in slide-in-from-top-2 duration-150"
+          className="md:hidden border-t border-slate-200 bg-white text-slate-800 px-4 py-3 space-y-2 shadow-lg max-h-[calc(100vh-4rem)] overflow-y-auto animate-in slide-in-from-top-2 duration-150"
         >
+          <div>
+            <button
+              type="button"
+              onClick={() => setMobileToolsExpanded((prev) => !prev)}
+              aria-expanded={mobileToolsExpanded}
+              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-orange-600 hover:bg-orange-50 transition-colors cursor-pointer"
+            >
+              <span>All Tools</span>
+              <ChevronDown
+                className={`w-4 h-4 transition-transform ${mobileToolsExpanded ? "rotate-180 text-orange-600" : ""}`}
+              />
+            </button>
+            {mobileToolsExpanded && (
+              <div className="mt-2 p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-4">
+                <AllToolsCatalog
+                  compact
+                  onSelectTool={() => {
+                    setMobileMenuOpen(false);
+                    setMobileToolsExpanded(false);
+                  }}
+                />
+              </div>
+            )}
+          </div>
           <Link
-            href="/#tools"
+            href="/tools"
             onClick={() => setMobileMenuOpen(false)}
-            className="block px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-orange-600 hover:bg-orange-50 transition-colors"
+            className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-orange-600 hover:bg-orange-50 transition-colors"
           >
-            All Tools
+            <span>All Tools Page</span>
+            <ArrowRight className="w-4 h-4 text-orange-500" />
           </Link>
           <Link
             href="/security"
@@ -213,5 +262,56 @@ export const Header: React.FC = () => {
         </nav>
       )}
     </header>
+
+    {/* Dedicated Categorized All Tools Panel */}
+    {allToolsOpen && (
+      <>
+        <div
+          className="fixed inset-0 top-16 sm:top-20 z-40 bg-slate-900/20 backdrop-blur-[1px]"
+          onClick={() => setAllToolsOpen(false)}
+          aria-hidden="true"
+        />
+        <div
+          id="all-tools-panel"
+          role="dialog"
+          aria-label="All PDFKarlo Tools"
+          className="hidden md:block fixed left-0 right-0 top-16 sm:top-20 z-50 px-6 lg:px-12 pt-3 pointer-events-none"
+        >
+          <div className="max-w-[1440px] mx-auto bg-white rounded-3xl border border-slate-200 shadow-2xl p-6 sm:p-7 max-h-[calc(100vh-6.5rem)] overflow-y-auto pointer-events-auto">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3.5 border-b border-slate-200">
+              <div>
+                <h2 className="font-heading text-lg font-extrabold text-slate-900">
+                  All PDFKarlo Tools
+                </h2>
+                <p className="text-xs text-slate-500">
+                  Browser-local PDF utilities organized by workflow &mdash; 100% free with zero uploads
+                </p>
+              </div>
+              <div className="flex items-center gap-3">
+                <Link
+                  href="/tools"
+                  onClick={() => setAllToolsOpen(false)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-50 text-orange-700 hover:bg-orange-100 border border-orange-200/80 text-xs font-bold transition-colors"
+                >
+                  <span>Open Tools Directory</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setAllToolsOpen(false)}
+                  className="p-1.5 rounded-xl text-slate-400 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
+                  aria-label="Close all tools menu"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            <AllToolsCatalog compact onSelectTool={() => setAllToolsOpen(false)} />
+          </div>
+        </div>
+      </>
+    )}
+    </>
   );
 };

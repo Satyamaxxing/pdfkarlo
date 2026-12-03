@@ -1,55 +1,25 @@
 import { ToolSeoData, RelatedToolItem, FaqItem } from "@/components/ToolSeoSection";
+import { getLiveToolById, LiveToolId } from "@/lib/toolsRegistry";
+
+function toRelatedTool(id: LiveToolId): RelatedToolItem {
+  const tool = getLiveToolById(id);
+  return {
+    id: tool.id,
+    name: tool.name,
+    description: tool.description,
+    href: tool.canonicalHref,
+    iconSrc: tool.iconSrc,
+  };
+}
 
 const ALL_TOOLS_CATALOG: Record<string, RelatedToolItem> = {
-  merge: {
-    id: "merge",
-    name: "Merge PDF",
-    description: "Combine multiple PDF documents into a single unified file in your preferred order.",
-    href: "/merge/",
-    iconSrc: "/icons/tool-merge.png",
-  },
-  split: {
-    id: "split",
-    name: "Split PDF",
-    description: "Extract specific page ranges, extract single sheets, or burst each page into standalone files.",
-    href: "/split/",
-    iconSrc: "/icons/tool-split.png",
-  },
-  rotate: {
-    id: "rotate",
-    name: "Rotate PDF",
-    description: "Rotate document pages by 90, 180, or 270 degrees with persistent orientation preservation.",
-    href: "/rotate/",
-    iconSrc: "/icons/tool-rotate.png",
-  },
-  reorder: {
-    id: "reorder",
-    name: "Reorder Pages",
-    description: "Visually resequence document pages via client-side preview and drag-and-drop orchestration.",
-    href: "/reorder/",
-    iconSrc: "/icons/tool-reorder.png",
-  },
-  remove: {
-    id: "remove",
-    name: "Remove Pages",
-    description: "Delete unwanted pages or confidential sheets from your document before sharing.",
-    href: "/remove/",
-    iconSrc: "/icons/tool-remove.png",
-  },
-  pdfToWord: {
-    id: "pdf-to-word",
-    name: "PDF to Word",
-    description: "Convert PDF documents into editable Word (.docx) files locally in your browser.",
-    href: "/pdf-to-word/",
-    iconSrc: "/icons/tool-pdf-to-word.png",
-  },
-  wordToPdf: {
-    id: "word-to-pdf",
-    name: "Word to PDF",
-    description: "Convert Word (.docx) files into share-ready PDF documents with zero server uploads.",
-    href: "/word-to-pdf/",
-    iconSrc: "/icons/tool-word-to-pdf.png",
-  },
+  merge: toRelatedTool("merge"),
+  split: toRelatedTool("split"),
+  rotate: toRelatedTool("rotate"),
+  reorder: toRelatedTool("reorder"),
+  remove: toRelatedTool("remove"),
+  pdfToWord: toRelatedTool("pdf-to-word"),
+  wordToPdf: toRelatedTool("word-to-pdf"),
 };
 
 export const MERGE_SEO_DATA: ToolSeoData = {
