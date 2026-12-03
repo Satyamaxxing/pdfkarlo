@@ -2,28 +2,17 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ToolGrid, RoadmapSection } from "@/components/ToolGrid";
-import { ShieldCheck, Cpu, Lock, Code2, CheckCircle2, ArrowRight, HelpCircle } from "lucide-react";
+import { ShieldCheck, Cpu, Code2, CheckCircle2, ArrowRight } from "lucide-react";
 import {
   ZeroServerUploadsShieldSvg,
   AllFreeChillBadgeSvg,
   ZeroTrackingVaultLockSvg,
   WhyInBrowserEmblemSvg,
 } from "@/components/TrustBadges";
-import { HOMEPAGE_FAQS } from "@/lib/seoData";
+import { HomepageFaqSection } from "@/components/HomepageFaqSection";
+import { FeedbackContactSection } from "@/components/FeedbackContactSection";
 
 export default function HomePage() {
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: HOMEPAGE_FAQS.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    })),
-  };
   return (
     <div className="pdfkarlo-container py-8 sm:py-12">
       {/* 2-Column Split Hero & Tools Workspace */}
@@ -219,43 +208,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Frequently Asked Questions (Homepage FAQ) */}
-      <section id="faq" className="mt-16 sm:mt-24 py-16 border-t border-slate-200 scroll-mt-20">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-        />
+      {/* 4. Frequently Asked Questions (First 4 normal, final 3 internally scrollable) */}
+      <HomepageFaqSection />
 
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200/80 text-orange-700 text-xs font-bold mb-4">
-            <HelpCircle className="w-3.5 h-3.5 text-orange-600" />
-            <span>Got Questions?</span>
-          </div>
-          <h2 className="font-heading text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Frequently Asked Questions
-          </h2>
-          <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
-            Everything you need to know about PDFKarlo, our free in-browser PDF utilities, document privacy, and 100 MB per-file limits.
-          </p>
-        </div>
-
-        <div className="max-w-5xl 2xl:max-w-6xl mx-auto space-y-4">
-          {HOMEPAGE_FAQS.map((faq, idx) => (
-            <div
-              key={idx}
-              className="p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs hover:border-orange-200 transition-all"
-            >
-              <h3 className="font-bold text-base sm:text-lg text-slate-900 mb-2 flex items-start gap-3">
-                <span className="text-orange-600 font-extrabold">Q.</span>
-                <span>{faq.question}</span>
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pl-6">
-                {faq.answer}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* 5. Feedback & Contact Section */}
+      <FeedbackContactSection />
     </div>
   );
 }
