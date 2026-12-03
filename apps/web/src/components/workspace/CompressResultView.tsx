@@ -58,7 +58,7 @@ export const CompressResultView: React.FC<CompressResultViewProps> = ({
         {/* Heading */}
         <div className="space-y-2">
           <div
-            className={`w-13 h-13 w-12 h-12 mx-auto rounded-full flex items-center justify-center ${
+            className={`w-12 h-12 mx-auto rounded-full flex items-center justify-center ${
               result.isSmaller ? "bg-orange-100 text-orange-600" : "bg-amber-100 text-amber-700"
             }`}
           >
@@ -88,7 +88,7 @@ export const CompressResultView: React.FC<CompressResultViewProps> = ({
           onClick={onDownload}
           className="w-full py-3.5 px-5 rounded-2xl text-sm sm:text-base font-bold text-white bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 shadow-lg shadow-orange-500/25 flex items-center justify-center gap-2 transition-all cursor-pointer"
         >
-          <Download className="w-4.5 h-4.5 w-5 h-5" />
+          <Download className="w-5 h-5" />
           <span>{result.isSmaller ? "Download Compressed PDF" : "Download Optimized Copy"}</span>
         </button>
 
