@@ -66,13 +66,13 @@ export default function HomePage() {
             {/* Core Trust & Architecture Points */}
             <div className="mt-8 space-y-4 pt-6 border-t border-slate-200/80">
               <div className="flex items-center gap-3.5 text-sm sm:text-base font-bold text-slate-800">
-                <ZeroServerUploadsShieldSvg className="w-9 h-9 sm:w-10 sm:h-10 flex-shrink-0 drop-shadow-xs" />
-                <span>Zero Server Uploads &bull; 100% In-Browser</span>
+                <AllFreeChillBadgeSvg className="w-9 h-9 sm:w-10 sm:h-10 flex-shrink-0 drop-shadow-xs" />
+                <span>Aaram se use kar bhai, sab free hai.</span>
               </div>
 
               <div className="flex items-center gap-3.5 text-sm sm:text-base font-bold text-slate-800">
-                <AllFreeChillBadgeSvg className="w-9 h-9 sm:w-10 sm:h-10 flex-shrink-0 drop-shadow-xs" />
-                <span>Aaram se use kar bhai, sab free hai.</span>
+                <ZeroServerUploadsShieldSvg className="w-9 h-9 sm:w-10 sm:h-10 flex-shrink-0 drop-shadow-xs" />
+                <span>Zero Server Uploads &bull; 100% In-Browser</span>
               </div>
 
               <div className="flex items-center gap-3.5 text-sm sm:text-base font-bold text-slate-800">
