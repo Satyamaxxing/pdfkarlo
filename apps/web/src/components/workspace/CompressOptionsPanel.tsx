@@ -115,7 +115,7 @@ export const CompressOptionsPanel: React.FC<CompressOptionsPanelProps> = ({
             >
               {/* Radio indicator */}
               <span
-                className={`mt-0.5 w-4.5 h-4.5 w-[18px] h-[18px] rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-colors ${
+                className={`mt-0.5 w-[18px] h-[18px] rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-colors ${
                   isSelected ? "border-orange-600 bg-orange-600" : "border-slate-300 bg-white"
                 }`}
               >

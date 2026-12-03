@@ -975,15 +975,15 @@ export const COMPRESS_SEO_DATA: ToolSeoData = {
     },
     {
       step: 2,
-      title: "Review Analysis & Pick Level",
+      title: "Select Compression Level or Slider",
       description:
-        "See embedded image volume and select Low Compression (best quality), Recommended (balanced), or High Compression (smallest size).",
+        "Pick Strong, Recommended, or Light Compression—or fine-tune the 0–100 intensity slider while viewing a live stream-based size estimate.",
     },
     {
       step: 3,
       title: "Optimize Locally in Browser",
       description:
-        "Click Compress PDF Now. Embedded raster images are selectively recompressed while keeping vector typography, links, and annotations untouched.",
+        "Click Compress PDF. Embedded raster images are selectively recompressed while keeping vector typography, links, and annotations untouched.",
     },
     {
       step: 4,
@@ -1028,7 +1028,7 @@ export const COMPRESS_SEO_DATA: ToolSeoData = {
     browserSupport: "Chrome, Edge, Safari, Firefox, Opera",
   },
   limitations: [
-    "Image compression in Recommended and High modes is lossy on embedded RGB/Grayscale raster images; pure lossless mode is not guaranteed when image downsampling is applied.",
+    "Image compression across Strong, Recommended, Light, and custom slider levels is lossy on embedded RGB/Grayscale raster images; pure lossless mode is not guaranteed when image downsampling is applied.",
     "Pure vector-text PDFs with no heavy images (or PDFs already tightly compressed) may achieve small or zero byte reduction without destructive rasterization.",
     "CMYK print-plate, indexed-palette, JPEG2000 (/JPXDecode), and stencil-mask images are preserved untouched to avoid color distortion or broken transparency.",
   ],
@@ -1044,9 +1044,9 @@ export const COMPRESS_SEO_DATA: ToolSeoData = {
         "Most text-heavy PDFs already use compressed font subsets and Flate-compressed text streams. Because PDFKarlo refuses to degrade crisp text into blurry images or fabricate fake percentages, already-optimized text files report minimal or 0% reduction honestly.",
     },
     {
-      question: "Which compression preset should I pick?",
+      question: "Which compression preset or slider value should I pick?",
       answer:
-        "Start with Recommended for balanced quality and strong savings on image-heavy PDFs. Pick Low Compression for printing/archiving, or High Compression when hitting tight upload limits.",
+        "Start with Recommended Compression (55/100) for balanced quality and strong savings on image-heavy PDFs. Choose Light Compression (25/100) for finer detail, Strong Compression (85/100) for tight upload limits, or drag the 0–100 slider for a custom level.",
     },
     {
       question: "Is my file uploaded to a server to compress?",

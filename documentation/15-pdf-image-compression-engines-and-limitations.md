@@ -44,6 +44,6 @@ All three tools execute 100% client-side in browser memory with zero server uplo
   4. **Honest Metrics:** Always shows exact original size, compressed size, and actual reduction or slight increase without claiming fake savings.
 
 ### Known Limitations
-1. **Lossy Image Recompression:** Embedded RGB/Grayscale images compressed in Low (`q=0.86`), Recommended (`q=0.72`), and High (`q=0.50`) modes use **lossy** JPEG recompression and downsampling — exact lossless pixel identity is not claimed when images are optimized.
+1. **Lossy Image Recompression:** Embedded RGB/Grayscale images compressed using **Light** (`25/100`, `q=0.86`, `2400px`, metadata preserved), **Recommended** (`55/100`, `q=0.72`, `1650px`, metadata trimmed), **Strong** (`85/100`, `q=0.50`, `1100px`, metadata trimmed), or the continuous **`0–100` custom intensity slider** (`q=0.92..0.38`, `2800px..850px`, metadata trimmed when intensity >= `40`) use **lossy** JPEG recompression and downsampling — exact lossless pixel identity is not claimed when images are optimized.
 2. **Vector-Only & Pre-Optimized PDFs:** PDFs containing mostly compressed vector text and no heavy raster images will see little or `0%` size reduction because PDFKarlo refuses to flatten crisp text into blurry images.
 3. **Excluded Special Images:** CMYK print-plate images, palette-indexed images (`/Indexed`), JPEG2000 (`/JPXDecode`), and explicit stencil/chroma masks (`/ImageMask` / `/Mask`) remain untouched for visual fidelity safety.
