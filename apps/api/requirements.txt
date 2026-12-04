@@ -6,8 +6,8 @@ sqlalchemy>=2.0.36
 asyncpg>=0.30.0
 psycopg2-binary>=2.9.9
 redis>=5.2.0
-boto3>=1.35.0
-aioboto3>=13.2.0
+boto3>=1.40.46,<1.40.62
+aioboto3==15.5.0
 httpx>=0.28.0
 python-multipart>=0.0.19
 structlog>=24.4.0
