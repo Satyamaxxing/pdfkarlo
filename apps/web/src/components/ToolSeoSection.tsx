@@ -187,6 +187,7 @@ export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({ data }) => {
             <div className="pt-3 border-t border-slate-100">
               <Link
                 href="/security"
+                prefetch={false}
                 className="text-xs font-bold text-orange-600 hover:text-orange-700 inline-flex items-center gap-1.5"
               >
                 <span>Read our complete privacy &amp; security architecture</span>
@@ -294,6 +295,7 @@ export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({ data }) => {
           </div>
           <Link
             href="/tools/"
+            prefetch={false}
             className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-orange-600 hover:text-orange-700"
           >
             <span>View All Tools</span>
@@ -306,6 +308,7 @@ export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({ data }) => {
             <Link
               key={rt.id}
               href={rt.href}
+              prefetch={false}
               className="group p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs hover:border-orange-500 hover:shadow-md transition-all flex flex-col justify-between"
             >
               <div>

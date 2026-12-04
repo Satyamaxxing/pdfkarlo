@@ -1,8 +1,8 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { ToolGrid, RoadmapSection } from "@/components/ToolGrid";
+import { MascotWatermark } from "@/components/MascotWatermark";
 import { ShieldCheck, Cpu, Code2, CheckCircle2, ArrowRight } from "lucide-react";
 import {
   ZeroServerUploadsShieldSvg,
@@ -60,17 +60,7 @@ export default function HomePage() {
           aria-hidden="true"
         >
           <div className="absolute inset-0 bg-orange-400/15 rounded-full blur-2xl sm:blur-3xl -z-10" />
-          <Image
-            src="/mascot.png"
-            alt="PDFKarlo Mascot Watermark"
-            width={820}
-            height={683}
-            className="w-full h-full object-contain"
-            style={{
-              WebkitMaskImage: "radial-gradient(ellipse at center, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 85%)",
-              maskImage: "radial-gradient(ellipse at center, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 85%)",
-            }}
-          />
+          <MascotWatermark />
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-12 2xl:grid-cols-[minmax(0,5.5fr)_minmax(0,6.5fr)] gap-8 lg:gap-10 xl:gap-12 2xl:gap-16 items-start">
           {/* Left Column: Heading, Intro & Trust Guarantees */}

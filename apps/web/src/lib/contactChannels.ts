@@ -72,7 +72,7 @@ export const VERIFIED_CONTACT_CHANNELS: ContactChannel[] = [
     handle: "satyamaxxing.in",
     description: "Portfolio — Full-Stack Developer & AI",
     href: "https://www.satyamaxxing.in/",
-    iconSrc: "/icons/social/satyamaxxing.png",
+    iconSrc: "/icons/social/satyamaxxing.webp",
     iconAlt: "Satyamaxxing logo",
     ariaLabel: "Visit Satyam Kumar (Satyamaxxing) portfolio website (opens in new tab)",
     iconStyle: "full",

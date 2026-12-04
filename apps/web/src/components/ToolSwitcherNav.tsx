@@ -34,6 +34,7 @@ export const ToolSwitcherNav: React.FC<ToolSwitcherNavProps> = ({ currentTool })
             <Link
               key={tool.id}
               href={tool.href}
+              prefetch={false}
               className={`inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap ${
                 isActive
                   ? "bg-white text-orange-600 shadow-sm border border-orange-200/80 scale-[1.02]"

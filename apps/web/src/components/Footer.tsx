@@ -19,7 +19,7 @@ export const Footer: React.FC = () => {
       {/* Decorative PDF Workflow Wave Illustration */}
       <div className="w-full flex justify-center pt-8 px-4 pointer-events-none select-none">
         <Image
-          src="/footer-art.png"
+          src="/footer-art.webp"
           alt="PDFKarlo Workflow Illustration"
           width={1024}
           height={294}
@@ -33,12 +33,13 @@ export const Footer: React.FC = () => {
         <nav aria-label="Footer navigation" className="pt-8 pb-10 border-t border-slate-200/90 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 text-xs">
           {/* Brand Info */}
           <div className="lg:col-span-5 space-y-3">
-            <Link href="/" className="inline-block">
+            <Link href="/" prefetch={false} className="inline-block">
               <Image
-                src="/logo.png"
+                src="/logo.webp"
                 alt="PDFKarlo Logo"
                 width={140}
                 height={34}
+                loading="lazy"
                 className="h-8 w-auto object-contain"
               />
             </Link>
@@ -55,7 +56,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2 text-slate-600">
               {liveTools.map((tool) => (
                 <li key={tool.id}>
-                  <Link href={tool.canonicalHref} className="hover:text-orange-600 transition-colors">
+                  <Link href={tool.canonicalHref} prefetch={false} className="hover:text-orange-600 transition-colors">
                     {tool.name} &bull; {tool.footerTag}
                   </Link>
                 </li>
@@ -70,27 +71,27 @@ export const Footer: React.FC = () => {
             </p>
             <ul className="space-y-2 text-slate-600">
               <li>
-                <Link href="/tools/" className="hover:text-orange-600 transition-colors">
+                <Link href="/tools/" prefetch={false} className="hover:text-orange-600 transition-colors">
                   All {liveTools.length} PDF Tools
                 </Link>
               </li>
               <li>
-                <Link href="/security/" className="hover:text-orange-600 transition-colors">
+                <Link href="/security/" prefetch={false} className="hover:text-orange-600 transition-colors">
                   Why In-Browser?
                 </Link>
               </li>
               <li>
-                <Link href="/about/" className="hover:text-orange-600 transition-colors">
+                <Link href="/about/" prefetch={false} className="hover:text-orange-600 transition-colors">
                   About PDFKarlo
                 </Link>
               </li>
               <li>
-                <Link href="/privacy/" className="hover:text-orange-600 transition-colors">
+                <Link href="/privacy/" prefetch={false} className="hover:text-orange-600 transition-colors">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link href="/terms/" className="hover:text-orange-600 transition-colors">
+                <Link href="/terms/" prefetch={false} className="hover:text-orange-600 transition-colors">
                   Terms of Use
                 </Link>
               </li>

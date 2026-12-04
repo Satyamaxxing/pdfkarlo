@@ -15,6 +15,7 @@ export const ToolGrid: React.FC = () => {
           <Link
             key={tool.id}
             href={tool.href}
+            prefetch={false}
             className={`group relative flex ${
               isLastOdd
                 ? "sm:col-span-2 flex-col sm:flex-row sm:items-center sm:gap-4 p-4 sm:p-5"

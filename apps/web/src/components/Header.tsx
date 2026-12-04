@@ -144,7 +144,7 @@ export const Header: React.FC = () => {
       <div className="pdfkarlo-container h-16 sm:h-20 flex items-center justify-between">
         <Link href="/" className="flex items-center group py-1" aria-label="PDFKarlo Home">
           <Image
-            src="/logo.png"
+            src="/logo.webp"
             alt="PDFKarlo"
             width={200}
             height={48}

@@ -46,6 +46,7 @@ export const AllToolsCatalog: React.FC<AllToolsCatalogProps> = ({
               <Link
                 key={tool.id}
                 href={tool.href}
+                prefetch={false}
                 onClick={onSelectTool}
                 className={`group relative flex items-start gap-3.5 ${
                   compact ? "p-3.5" : "p-4 sm:p-5"
