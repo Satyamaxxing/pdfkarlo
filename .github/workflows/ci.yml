@@ -59,7 +59,7 @@ jobs:
       - name: Audit Open Source Licenses (Zero-AGPL Enforcer)
         run: |
           echo "Scanning Python dependencies against approved license allowlist..."
-          pip-licenses --format=json --output-file=licenses.json
+          python -m piplicenses --format=json --output-file=licenses.json
           python -c "
           import json, sys
           with open('licenses.json') as f:
