@@ -13,7 +13,6 @@ import {
   AlertCircle,
   FileCheck,
   ChevronRight,
-  Sparkles,
   Info,
 } from "lucide-react";
 import { LIVE_TOOLS } from "@/lib/toolsRegistry";
@@ -102,10 +101,6 @@ export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({ data }) => {
       {/* 1. How It Works: Step-by-Step Guide */}
       <section className="mb-14 sm:mb-20">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-200/80 text-orange-700 text-xs font-bold mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-orange-600" />
-            <span>Fast &bull; Private &bull; 100% Free</span>
-          </div>
           <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
             How {data.shortLabel ?? data.toolName} Works in 4 Easy Steps
           </h2>
