@@ -21,16 +21,16 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Why In-Browser? — PDFKarlo Architecture & 100% Privacy Guarantee",
+  title: "Why In-Browser? 100% Private Local PDF Tools",
   description:
-    "Explore how PDFKarlo processes PDFs entirely on your device with Web Workers and pdf-lib. Zero server uploads, zero cloud retention, and 100% document privacy.",
+    "See how PDFKarlo runs PDF processing inside local browser Web Workers with zero file uploads, zero server retention, and instant verification via DevTools.",
   alternates: {
     canonical: "https://pdfkarlo.pages.dev/security/",
   },
   openGraph: {
-    title: "Why In-Browser? — PDFKarlo Architecture & 100% Privacy Guarantee | PDFKarlo",
+    title: "Why In-Browser? 100% Private Local PDF Tools | PDFKarlo",
     description:
-      "Your documents never leave your computer. Discover how client-side Web Workers eliminate cloud privacy risks.",
+      "Your documents never leave your computer. Discover how client-side Web Workers eliminate cloud server privacy risks.",
     url: "https://pdfkarlo.pages.dev/security/",
     siteName: "PDFKarlo",
     locale: "en_US",
@@ -46,9 +46,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Why In-Browser? — PDFKarlo Architecture & 100% Privacy Guarantee",
+    title: "Why In-Browser? 100% Private Local PDF Tools | PDFKarlo",
     description:
-      "Zero server uploads, zero cloud retention, and 100% document privacy with client-side Web Workers.",
+      "Zero PDF server uploads, zero cloud retention, and local document processing with client-side Web Workers.",
     images: ["/og-image.png"],
   },
 };
@@ -154,7 +154,7 @@ export default function SecurityPage() {
                     <Server className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-slate-900">1. Remote Server Upload</h4>
+                    <h3 className="text-xs font-bold text-slate-900">1. Remote Server Upload</h3>
                     <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
                       Your document payload is transmitted over public networks to external third-party cloud data centers (AWS, GCP, etc.).
                     </p>
@@ -166,7 +166,7 @@ export default function SecurityPage() {
                     <AlertTriangle className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-slate-900">2. Remote Disk Retention Window</h4>
+                    <h3 className="text-xs font-bold text-slate-900">2. Remote Disk Retention Window</h3>
                     <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
                       Files are written to temporary server disks for 1 to 24 hours to generate download links, vulnerable to subpoenas, leaks, or server breaches.
                     </p>
@@ -178,7 +178,7 @@ export default function SecurityPage() {
                     <Layers className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-slate-900">3. Artificial Paywalls & Daily Limits</h4>
+                    <h3 className="text-xs font-bold text-slate-900">3. Artificial Paywalls & Daily Limits</h3>
                     <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
                       Because servers cost money to run, companies throttle you after 2 files and demand expensive monthly subscriptions.
                     </p>
@@ -209,7 +209,7 @@ export default function SecurityPage() {
                     <Cpu className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-slate-900">1. Isolated Web Worker Sandboxing</h4>
+                    <h3 className="text-xs font-bold text-slate-900">1. Isolated Web Worker Sandboxing</h3>
                     <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
                       Document manipulation runs on isolated background threads directly on your computer&apos;s processor using WebAssembly and pdf-lib.
                     </p>
@@ -221,9 +221,9 @@ export default function SecurityPage() {
                     <Lock className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-slate-900">2. Ephemeral RAM Memory (Zero Disk Writing)</h4>
+                    <h3 className="text-xs font-bold text-slate-900">2. Ephemeral RAM Processing</h3>
                     <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
-                      Documents exist solely in ephemeral ArrayBuffer memory in your browser. The moment you close or refresh the tab, data is wiped instantly.
+                      Documents are parsed as temporary ArrayBuffer memory in your browser rather than stored in IndexedDB, LocalStorage, or remote databases.
                     </p>
                   </div>
                 </div>
@@ -233,9 +233,9 @@ export default function SecurityPage() {
                     <HardDriveDownload className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-slate-900">3. Direct Local Download & 100% Free Forever</h4>
+                    <h3 className="text-xs font-bold text-slate-900">3. Direct Browser Download &amp; Free Access</h3>
                     <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
-                      Output files generate directly in client memory without uploading or downloading over the internet. Zero server overhead means zero paywalls.
+                      Output files are assembled in local memory and saved directly to your device when you download. No document uploads means zero server queue paywalls.
                     </p>
                   </div>
                 </div>
@@ -244,7 +244,7 @@ export default function SecurityPage() {
 
             <div className="mt-8 pt-4 border-t border-orange-200/80 text-xs font-bold text-emerald-700 flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-              <span>Certified 100% private: Files never leave your local device.</span>
+              <span>Browser-local privacy: Document payloads stay on your device.</span>
             </div>
           </div>
         </div>
@@ -279,7 +279,7 @@ export default function SecurityPage() {
               <tr>
                 <td className="py-4 px-6 font-bold text-slate-900">Third-Party Access</td>
                 <td className="py-4 px-6">Server admins, cloud hosts, foreign jurisdictions</td>
-                <td className="py-4 px-6 font-bold text-emerald-700 bg-orange-50/30">Impossible (No external network path)</td>
+                <td className="py-4 px-6 font-bold text-emerald-700 bg-orange-50/30">No document upload endpoint on PDFKarlo</td>
               </tr>
               <tr>
                 <td className="py-4 px-6 font-bold text-slate-900">Offline Operation</td>

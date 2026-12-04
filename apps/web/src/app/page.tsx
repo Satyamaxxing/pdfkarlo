@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ToolGrid, RoadmapSection } from "@/components/ToolGrid";
@@ -11,6 +12,41 @@ import {
 } from "@/components/TrustBadges";
 import { HomepageFaqSection } from "@/components/HomepageFaqSection";
 import { FeedbackContactSection } from "@/components/FeedbackContactSection";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: "PDFKarlo – Free Online PDF Tools | Merge, Compress & Convert",
+  },
+  description:
+    "Free browser-based PDF tools: merge, split, compress, rotate, and convert PDF to Word or JPG with zero uploads and no signup. Fast, private, and up to 100 MB.",
+  alternates: {
+    canonical: "https://pdfkarlo.pages.dev/",
+  },
+  openGraph: {
+    title: "PDFKarlo – Free Online PDF Tools | Merge, Compress & Convert",
+    description:
+      "Merge, split, compress, rotate, and convert PDF, Word & JPG files locally inside your browser. Zero server uploads, no signup, and free.",
+    url: "https://pdfkarlo.pages.dev/",
+    siteName: "PDFKarlo",
+    locale: "en_US",
+    type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "PDFKarlo – Free Online PDF Tools Processed Privately in Browser",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "PDFKarlo – Free Online PDF Tools | Merge, Compress & Convert",
+    description:
+      "Merge, split, compress, rotate, and convert PDF, Word & JPG files directly in your browser with zero server uploads and no signup.",
+    images: ["/og-image.png"],
+  },
+};
 
 export default function HomePage() {
   return (
@@ -34,7 +70,6 @@ export default function HomePage() {
               WebkitMaskImage: "radial-gradient(ellipse at center, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 85%)",
               maskImage: "radial-gradient(ellipse at center, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 85%)",
             }}
-            priority
           />
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-12 2xl:grid-cols-[minmax(0,5.5fr)_minmax(0,6.5fr)] gap-8 lg:gap-10 xl:gap-12 2xl:gap-16 items-start">
@@ -73,6 +108,7 @@ export default function HomePage() {
 
           {/* Right Column: Accessible Tool Cards Grid */}
           <div className="lg:col-span-6 2xl:col-span-1 min-w-0">
+            <h2 className="sr-only">Free In-Browser PDF Tools</h2>
             <ToolGrid />
           </div>
         </div>

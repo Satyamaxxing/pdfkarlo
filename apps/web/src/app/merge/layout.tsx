@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Merge PDF Files Online Free — Combine Multiple PDFs",
+  title: "Merge PDF Online Free — Combine PDF Files Locally",
   description:
-    "Merge multiple PDF files into one single document online for free. Visual page-level sequencing, drag-and-drop document ordering, and 100% private in-browser processing. Zero uploads.",
+    "Combine multiple PDF files into one document online free. Drag-and-drop page sequencing, zero watermarks, no signup, and 100% browser-local privacy.",
   keywords: [
     "merge PDF",
     "merge PDF online free",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     canonical: "https://pdfkarlo.pages.dev/merge/",
   },
   openGraph: {
-    title: "Merge PDF Files Online Free — Combine Multiple PDFs | PDFKarlo",
+    title: "Merge PDF Online Free — Combine PDF Files Locally | PDFKarlo",
     description:
       "Combine multiple PDF documents into a single unified file with page-level sequencing. 100% local client-side processing with zero server uploads.",
     url: "https://pdfkarlo.pages.dev/merge/",
@@ -37,9 +37,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Merge PDF Files Online Free — Combine Multiple PDFs | PDFKarlo",
+    title: "Merge PDF Online Free — Combine PDF Files Locally | PDFKarlo",
     description:
-      "Combine multiple PDF documents into a single unified file. 100% client-side Web Workers processing with zero server uploads.",
+      "Combine multiple PDF documents into one unified file locally in your browser with zero server uploads.",
     images: ["/og-image.png"],
   },
 };

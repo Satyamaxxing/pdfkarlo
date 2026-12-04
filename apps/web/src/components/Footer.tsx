@@ -23,14 +23,14 @@ export const Footer: React.FC = () => {
           alt="PDFKarlo Workflow Illustration"
           width={1024}
           height={294}
+          loading="lazy"
           className="w-full max-w-4xl h-auto object-contain [mask-image:linear-gradient(to_right,transparent_0%,black_8%,black_92%,transparent_100%),linear-gradient(to_bottom,black_70%,transparent_100%)] [mask-composite:intersect] [-webkit-mask-composite:source-in]"
-          priority
         />
       </div>
 
       <div className="pdfkarlo-container pt-4 pb-10">
         {/* Crawlable Footer Navigation Columns */}
-        <div className="pt-8 pb-10 border-t border-slate-200/90 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 text-xs">
+        <nav aria-label="Footer navigation" className="pt-8 pb-10 border-t border-slate-200/90 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 text-xs">
           {/* Brand Info */}
           <div className="lg:col-span-5 space-y-3">
             <Link href="/" className="inline-block">
@@ -49,9 +49,9 @@ export const Footer: React.FC = () => {
 
           {/* Column 1: PDF Tools */}
           <div className="lg:col-span-3 space-y-2.5">
-            <h5 className="font-bold text-slate-900 uppercase tracking-wider text-[11px]">
+            <p className="font-bold text-slate-900 uppercase tracking-wider text-[11px]">
               Free PDF Tools
-            </h5>
+            </p>
             <ul className="space-y-2 text-slate-600">
               {liveTools.map((tool) => (
                 <li key={tool.id}>
@@ -63,30 +63,35 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Column 2: Architecture & Security */}
+          {/* Column 2: Architecture & Trust */}
           <div className="lg:col-span-2 space-y-2.5">
-            <h5 className="font-bold text-slate-900 uppercase tracking-wider text-[11px]">
-              Architecture &amp; USP
-            </h5>
+            <p className="font-bold text-slate-900 uppercase tracking-wider text-[11px]">
+              Trust &amp; Platform
+            </p>
             <ul className="space-y-2 text-slate-600">
+              <li>
+                <Link href="/tools/" className="hover:text-orange-600 transition-colors">
+                  All {liveTools.length} PDF Tools
+                </Link>
+              </li>
               <li>
                 <Link href="/security/" className="hover:text-orange-600 transition-colors">
                   Why In-Browser?
                 </Link>
               </li>
               <li>
-                <Link href="/security/" className="hover:text-orange-600 transition-colors">
-                  Zero Server Uploads
+                <Link href="/about/" className="hover:text-orange-600 transition-colors">
+                  About PDFKarlo
                 </Link>
               </li>
               <li>
-                <Link href="/security/" className="hover:text-orange-600 transition-colors">
-                  Web Worker Engine
+                <Link href="/privacy/" className="hover:text-orange-600 transition-colors">
+                  Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link href="/security/" className="hover:text-orange-600 transition-colors">
-                  Privacy Safeguards
+                <Link href="/terms/" className="hover:text-orange-600 transition-colors">
+                  Terms of Use
                 </Link>
               </li>
             </ul>
@@ -94,9 +99,9 @@ export const Footer: React.FC = () => {
 
           {/* Column 3: Platform Info */}
           <div className="lg:col-span-2 space-y-2.5">
-            <h5 className="font-bold text-slate-900 uppercase tracking-wider text-[11px]">
+            <p className="font-bold text-slate-900 uppercase tracking-wider text-[11px]">
               Platform Info
-            </h5>
+            </p>
             <ul className="space-y-2 text-slate-600">
               <li className="text-slate-500">Free Tier &bull; No Upgrades</li>
               <li className="text-slate-500">Max 100 MB / file</li>
@@ -104,18 +109,18 @@ export const Footer: React.FC = () => {
               <li className="text-slate-500">Open-Source Engine</li>
             </ul>
           </div>
-        </div>
+        </nav>
 
         {/* Bottom Copyright & Creator Attribution */}
         <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} PDFKarlo. Official web platform: <a href="https://pdfkarlo.pages.dev/" className="underline hover:text-orange-600">pdfkarlo.pages.dev</a>. All document processing is strictly client-side.</p>
+          <p>© {new Date().getFullYear()} PDFKarlo. Official web platform: <a href="https://pdfkarlo.pages.dev/" className="underline hover:text-orange-600">pdfkarlo.pages.dev</a>. All document processing is strictly browser-local.</p>
           <p className="text-slate-500 flex-shrink-0">
             Built by{" "}
             <a
-              href="https://www.google.com/search?q=satyamaxxing"
+              href="https://www.satyamaxxing.in/"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Search satyamaxxing on Google"
+              aria-label="Visit Satyam Kumar (Satyamaxxing) portfolio"
               className="font-semibold text-slate-900 underline decoration-slate-300 underline-offset-4 hover:text-orange-600 hover:decoration-orange-500 transition-colors"
             >
               satyamaxxing

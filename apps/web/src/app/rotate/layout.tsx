@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Rotate PDF Pages Online — Fix PDF Page Orientation Permanently",
+  title: "Rotate PDF Pages Online Free — Fix Orientation",
   description:
-    "Rotate PDF pages online for free. Rotate individual pages or all pages by 90, 180, or 270 degrees clockwise or counterclockwise. Persistent orientation with zero server uploads.",
+    "Rotate individual or all PDF pages by 90°, 180°, or 270° permanently online for free. Preview full resolution locally in your browser with zero uploads.",
   keywords: [
     "rotate PDF online",
     "rotate PDF pages",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     canonical: "https://pdfkarlo.pages.dev/rotate/",
   },
   openGraph: {
-    title: "Rotate PDF Pages Online — Permanent Orientation | PDFKarlo",
+    title: "Rotate PDF Pages Online Free — Fix Orientation | PDFKarlo",
     description:
       "Rotate document pages by 90, 180, or 270 degrees with persistent orientation preservation. 100% local client-side processing with zero server uploads.",
     url: "https://pdfkarlo.pages.dev/rotate/",
@@ -36,9 +36,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rotate PDF Pages Online — Permanent Orientation | PDFKarlo",
+    title: "Rotate PDF Pages Online Free — Fix Orientation | PDFKarlo",
     description:
-      "Rotate document pages individually or in bulk. 100% client-side Web Workers processing with zero server uploads.",
+      "Rotate PDF pages individually or in bulk locally in your browser with zero server uploads.",
     images: ["/og-image.png"],
   },
 };

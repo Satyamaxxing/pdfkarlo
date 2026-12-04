@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Word to PDF Online Free — Convert DOCX to PDF in Browser",
+  title: "Word to PDF Converter Free — DOCX to PDF Online",
   description:
-    "Convert Microsoft Word (.docx) files to PDF online for free. Preserves tables, headings, lists, and embedded images locally in your browser with zero server uploads.",
+    "Convert Word (.docx) documents to crisp, share-ready PDFs locally in your browser. Preserves tables, headings, lists, and images with zero signup or uploads.",
   keywords: [
     "Word to PDF",
     "DOCX to PDF",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     canonical: "https://pdfkarlo.pages.dev/word-to-pdf/",
   },
   openGraph: {
-    title: "Word to PDF Online Free — Convert DOCX to PDF | PDFKarlo",
+    title: "Word to PDF Converter Free — DOCX to PDF Online | PDFKarlo",
     description:
       "Convert .docx Word documents into clean multi-page PDFs locally inside your browser. Zero server uploads, zero watermarks, and 100% free.",
     url: "https://pdfkarlo.pages.dev/word-to-pdf/",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Word to PDF Online Free — Convert DOCX to PDF | PDFKarlo",
+    title: "Word to PDF Converter Free — DOCX to PDF Online | PDFKarlo",
     description:
       "Convert .docx files to PDF privately in your browser. Zero server uploads, zero signups, and 100% free.",
     images: ["/og-image.png"],

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Reorder PDF Pages Online — Rearrange PDF Page Order Free",
+  title: "Reorder PDF Pages Online — Rearrange PDF Free",
   description:
-    "Reorder and rearrange PDF pages online for free. Visual drag-and-drop page sequencing, instant preview, reverse order, and 100% private in-browser processing. Zero uploads.",
+    "Drag and drop to reorder or reverse PDF pages online for free. Preview every sheet locally in your browser and export your arranged PDF with zero uploads.",
   keywords: [
     "reorder PDF pages",
     "rearrange PDF pages",
@@ -18,9 +18,9 @@ export const metadata: Metadata = {
     canonical: "https://pdfkarlo.pages.dev/reorder/",
   },
   openGraph: {
-    title: "Reorder PDF Pages Online — Rearrange Page Sequence | PDFKarlo",
+    title: "Reorder PDF Pages Online — Rearrange PDF Free | PDFKarlo",
     description:
-      "Visually resequence document pages via client-side preview and drag-and-drop orchestration. 100% local client-side processing with zero server uploads.",
+      "Visually resequence document pages via client-side preview and drag-and-drop orchestration. 100% local processing with zero server uploads.",
     url: "https://pdfkarlo.pages.dev/reorder/",
     siteName: "PDFKarlo",
     locale: "en_US",
@@ -36,9 +36,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Reorder PDF Pages Online — Rearrange Page Sequence | PDFKarlo",
+    title: "Reorder PDF Pages Online — Rearrange PDF Free | PDFKarlo",
     description:
-      "Rearrange PDF page sequence visually with drag and drop. 100% client-side Web Workers processing with zero server uploads.",
+      "Rearrange PDF page sequence visually with drag and drop locally in your browser with zero uploads.",
     images: ["/og-image.png"],
   },
 };

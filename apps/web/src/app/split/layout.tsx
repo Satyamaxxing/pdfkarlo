@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Split PDF Online Free — Extract Selected Pages or Burst PDF",
+  title: "Split PDF Online Free — Extract PDF Pages Fast",
   description:
-    "Split PDF files online for free. Extract custom page ranges, extract single sheets, or burst every page into standalone PDFs in a ZIP archive. 100% in-browser privacy.",
+    "Split PDF files or extract selected pages online free. Split by custom page ranges or burst all pages into a ZIP locally in your browser with zero uploads.",
   keywords: [
     "split PDF",
     "split PDF online",
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
     canonical: "https://pdfkarlo.pages.dev/split/",
   },
   openGraph: {
-    title: "Split PDF Online Free — Extract Selected Pages | PDFKarlo",
+    title: "Split PDF Online Free — Extract PDF Pages Fast | PDFKarlo",
     description:
-      "Extract specific page ranges, extract single sheets, or burst each page into standalone files. 100% local client-side processing with zero server uploads.",
+      "Extract specific page ranges, pick individual sheets, or burst all pages into standalone PDFs in a ZIP archive locally with zero server uploads.",
     url: "https://pdfkarlo.pages.dev/split/",
     siteName: "PDFKarlo",
     locale: "en_US",
@@ -37,9 +37,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Split PDF Online Free — Extract Selected Pages | PDFKarlo",
+    title: "Split PDF Online Free — Extract PDF Pages Fast | PDFKarlo",
     description:
-      "Split PDF files into ranges or individual files. 100% client-side Web Workers processing with zero server uploads.",
+      "Split PDF files into ranges or individual files locally in your browser with zero server uploads.",
     images: ["/og-image.png"],
   },
 };

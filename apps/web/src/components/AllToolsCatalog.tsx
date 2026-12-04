@@ -9,25 +9,29 @@ import { FUTURE_TOOLS, getToolCategoriesWithItems } from "@/lib/toolsRegistry";
 interface AllToolsCatalogProps {
   onSelectTool?: () => void;
   compact?: boolean;
+  headingLevel?: "directory" | "menu";
 }
 
 export const AllToolsCatalog: React.FC<AllToolsCatalogProps> = ({
   onSelectTool,
   compact = false,
+  headingLevel = "menu",
 }) => {
   const categoryGroups = getToolCategoriesWithItems();
+  const CategoryHeading = headingLevel === "directory" ? "h2" : "h3";
+  const ItemHeading = headingLevel === "directory" ? "h3" : "h4";
 
   return (
     <div className={compact ? "space-y-6" : "space-y-10"}>
       {categoryGroups.map((group) => (
         <section key={group.id} aria-labelledby={`cat-${group.id}`}>
           <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-3.5 pb-2 border-b border-slate-200/80">
-            <h3
+            <CategoryHeading
               id={`cat-${group.id}`}
               className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-900"
             >
               {group.title}
-            </h3>
+            </CategoryHeading>
             <p className="text-xs text-slate-500">{group.description}</p>
           </div>
 
@@ -63,13 +67,13 @@ export const AllToolsCatalog: React.FC<AllToolsCatalogProps> = ({
 
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <h4
+                    <ItemHeading
                       className={`${
                         compact ? "text-sm font-bold" : "text-base sm:text-lg font-bold"
                       } text-slate-900 group-hover:text-orange-600 transition-colors`}
                     >
                       {tool.name}
-                    </h4>
+                    </ItemHeading>
                     <ArrowRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-orange-500 group-hover:translate-x-0.5 transition-all flex-shrink-0" />
                   </div>
                   <p className="mt-1 text-xs text-slate-600 leading-relaxed line-clamp-2">
@@ -87,12 +91,12 @@ export const AllToolsCatalog: React.FC<AllToolsCatalogProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-3.5 pb-2 border-b border-slate-200/80">
           <div className="flex items-center gap-2">
             <Clock className="w-4 h-4 text-orange-500 flex-shrink-0" />
-            <h3
+            <CategoryHeading
               id="cat-future"
               className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-700"
             >
               Future Tools
-            </h3>
+            </CategoryHeading>
           </div>
           <p className="text-xs text-slate-500">
             Upcoming browser-local tools currently on our post-launch roadmap.

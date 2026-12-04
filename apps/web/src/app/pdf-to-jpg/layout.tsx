@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "PDF to JPG Online Free — Convert PDF Pages to High-Res JPG",
+  title: "PDF to JPG Converter Free — Convert PDF to Images",
   description:
-    "Convert PDF pages into crisp JPG images online for free. Choose individual pages or all pages, pick resolution presets, download single JPGs or a ZIP archive with zero server uploads.",
+    "Convert PDF pages into crisp JPG images locally in your browser. Pick all or selected pages at up to 216 DPI and download single JPGs or a ZIP with zero uploads.",
   keywords: [
     "PDF to JPG",
     "PDF to JPG online free",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     canonical: "https://pdfkarlo.pages.dev/pdf-to-jpg/",
   },
   openGraph: {
-    title: "PDF to JPG Online Free — Convert PDF Pages to High-Res JPG | PDFKarlo",
+    title: "PDF to JPG Converter Free — Convert PDF to Images | PDFKarlo",
     description:
       "Render PDF pages to high-resolution JPG images directly in your browser. Supports single-page JPG and bulk ZIP download with zero uploads.",
     url: "https://pdfkarlo.pages.dev/pdf-to-jpg/",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "PDF to JPG Online Free — Convert PDF Pages to High-Res JPG | PDFKarlo",
+    title: "PDF to JPG Converter Free — Convert PDF to Images | PDFKarlo",
     description:
       "Convert PDF pages to high-resolution JPG images locally inside your browser. 100% free, zero uploads.",
     images: ["/og-image.png"],

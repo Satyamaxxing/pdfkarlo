@@ -45,6 +45,7 @@ export interface RelatedToolItem {
 export interface ToolSeoData {
   toolId: string;
   toolName: string;
+  shortLabel?: string;
   tagline: string;
   summary: string;
   howToSteps: HowToStep[];
@@ -113,7 +114,7 @@ export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({ data }) => {
             <span>Fast &bull; Private &bull; 100% Free</span>
           </div>
           <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            How to {data.toolName} in 4 Easy Steps
+            How {data.shortLabel ?? data.toolName} Works in 4 Easy Steps
           </h2>
           <p className="mt-2 text-sm text-slate-600">
             {data.tagline} &mdash; everything happens directly in your browser without uploading to external servers.
@@ -227,7 +228,7 @@ export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({ data }) => {
       <section className="mb-14 sm:mb-20">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Common Use Cases for {data.toolName}
+            Common Use Cases for {data.shortLabel ?? data.toolName}
           </h2>
           <p className="mt-2 text-sm text-slate-600">
             Real-world scenarios where local, confidential PDF processing saves time and protects privacy.

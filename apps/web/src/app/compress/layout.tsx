@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Compress PDF Online Free — Shrink PDF Size Locally",
+  title: "Compress PDF Online Free — Reduce PDF File Size",
   description:
-    "Reduce PDF file size online for free in your browser without server uploads. Recompresses embedded images, compacts PDF object streams, and keeps searchable text and links intact.",
+    "Reduce PDF file size locally in your browser with Light, Recommended & Strong presets. Optimize embedded images cleanly while keeping text and links searchable.",
   keywords: [
     "Compress PDF",
     "Compress PDF online free",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     canonical: "https://pdfkarlo.pages.dev/compress/",
   },
   openGraph: {
-    title: "Compress PDF Online Free — Shrink PDF Size Locally | PDFKarlo",
+    title: "Compress PDF Online Free — Reduce PDF File Size | PDFKarlo",
     description:
       "Shrink PDF files directly in browser memory using image optimization and PDF stream compaction while preserving searchable text and hyperlinks.",
     url: "https://pdfkarlo.pages.dev/compress/",
@@ -35,9 +35,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Compress PDF Online Free — Shrink PDF Size Locally | PDFKarlo",
+    title: "Compress PDF Online Free — Reduce PDF File Size | PDFKarlo",
     description:
-      "Compress PDF files locally in your browser with Low, Recommended, and High presets. Zero server uploads.",
+      "Compress PDF files locally in your browser with Light, Recommended, Strong presets and 0–100 slider. Zero server uploads.",
     images: ["/og-image.png"],
   },
 };
@@ -61,7 +61,7 @@ const jsonLd = {
       },
       featureList: [
         "Pre-compression document structure and image analysis",
-        "Low Compression, Recommended, and High Compression presets",
+        "Light Compression, Recommended Compression, Strong Compression presets, and 0-100 intensity slider",
         "Preserves searchable text, vectors, hyperlinks, and annotations",
         "Honest original vs compressed size reporting",
         "Zero server uploads - 100% browser-local execution",

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Remove PDF Pages Online Free — Delete Pages from PDF",
+  title: "Remove PDF Pages Online Free — Delete PDF Pages",
   description:
-    "Remove and delete unwanted, blank, or confidential pages from PDF online for free. Select specific pages or custom ranges with instant visual preview. Zero uploads.",
+    "Delete unwanted, blank, or confidential pages from any PDF online free. Select sheets visually or by page range locally in your browser with zero uploads.",
   keywords: [
     "remove PDF pages",
     "delete pages from PDF",
@@ -17,9 +17,9 @@ export const metadata: Metadata = {
     canonical: "https://pdfkarlo.pages.dev/remove/",
   },
   openGraph: {
-    title: "Remove PDF Pages Online Free — Delete Pages | PDFKarlo",
+    title: "Remove PDF Pages Online Free — Delete PDF Pages | PDFKarlo",
     description:
-      "Delete unwanted pages or confidential sheets from your document before sharing. 100% local client-side processing with zero server uploads.",
+      "Delete unwanted pages or confidential sheets from your document before sharing. 100% local processing with zero server uploads.",
     url: "https://pdfkarlo.pages.dev/remove/",
     siteName: "PDFKarlo",
     locale: "en_US",
@@ -35,9 +35,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Remove PDF Pages Online Free — Delete Pages | PDFKarlo",
+    title: "Remove PDF Pages Online Free — Delete PDF Pages | PDFKarlo",
     description:
-      "Delete unwanted or confidential pages from any PDF document. 100% client-side Web Workers processing with zero server uploads.",
+      "Delete unwanted or confidential pages from any PDF locally in your browser with zero server uploads.",
     images: ["/og-image.png"],
   },
 };

@@ -7,11 +7,11 @@ import { WorkspaceUIProvider } from "@/components/WorkspaceUIContext";
 export const metadata: Metadata = {
   metadataBase: new URL("https://pdfkarlo.pages.dev"),
   title: {
-    default: "PDFKarlo – Free Online PDF Tools | Merge, Split & Edit PDFs",
+    default: "PDFKarlo – Free Online PDF Tools | Merge, Compress & Convert",
     template: "%s | PDFKarlo",
   },
   description:
-    "Use free online PDF tools to merge, split, rotate, reorder and remove PDF pages. No subscriptions, no signup. Process PDFs privately in your browser with zero server uploads.",
+    "Free browser-based PDF tools: merge, split, compress, rotate, reorder, delete pages, and convert PDF, Word & JPG with zero uploads and no signup.",
   keywords: [
     "PDFKarlo",
     "PDF Karlo",
@@ -35,13 +35,10 @@ export const metadata: Metadata = {
     "private in-browser PDF editor",
     "PDF ka kaam online karo free mein",
   ],
-  authors: [{ name: "PDFKarlo" }],
-  creator: "PDFKarlo",
+  authors: [{ name: "Satyam Kumar (Satyamaxxing)", url: "https://www.satyamaxxing.in/" }],
+  creator: "Satyam Kumar (Satyamaxxing)",
   publisher: "PDFKarlo",
   applicationName: "PDFKarlo",
-  alternates: {
-    canonical: "https://pdfkarlo.pages.dev/",
-  },
   robots: {
     index: true,
     follow: true,
@@ -67,9 +64,9 @@ export const metadata: Metadata = {
   },
   manifest: "/manifest.json",
   openGraph: {
-    title: "PDFKarlo – Free Online PDF Tools | Merge, Split & Edit PDFs",
+    title: "PDFKarlo – Free Online PDF Tools | Merge, Compress & Convert",
     description:
-      "Use free online PDF tools to merge, split, rotate, reorder and remove PDF pages. No subscriptions, no signup. 100% private in-browser processing.",
+      "Merge, split, compress, rotate, and convert PDF, Word & JPG files locally inside your browser. Zero server uploads, no signup, and free.",
     url: "https://pdfkarlo.pages.dev/",
     siteName: "PDFKarlo",
     locale: "en_US",
@@ -85,9 +82,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "PDFKarlo – Free Online PDF Tools | Merge, Split & Edit PDFs",
+    title: "PDFKarlo – Free Online PDF Tools | Merge, Compress & Convert",
     description:
-      "Use free online PDF tools to merge, split, rotate, reorder and remove PDF pages. No subscriptions, no signup. Process PDFs privately in your browser.",
+      "Merge, split, compress, rotate, and convert PDF, Word & JPG files directly in your browser with zero server uploads and no signup.",
     images: ["/og-image.png"],
   },
   verification: {
@@ -102,13 +99,20 @@ const websiteJsonLd = {
   alternateName: ["PDF Karlo", "PDFkaro", "PDF karo", "PDFKarlo Tools"],
   url: "https://pdfkarlo.pages.dev/",
   description:
-    "Free, privacy-first online PDF tools. Merge, split, rotate, reorder, and remove PDF pages locally inside your browser with zero server uploads.",
+    "Free browser-based PDF tools to merge, split, compress, rotate, reorder, delete pages, and convert between PDF, Word (.docx), and JPG locally with zero server uploads.",
   inLanguage: "en",
   publisher: {
     "@type": "Organization",
     name: "PDFKarlo",
     url: "https://pdfkarlo.pages.dev/",
     logo: "https://pdfkarlo.pages.dev/logo.png",
+    sameAs: [
+      "https://github.com/Satyamaxxing",
+      "https://x.com/Satyamaxxing",
+      "https://www.instagram.com/satyamaxxing/",
+      "https://www.linkedin.com/in/satyamaxxing/",
+      "https://www.satyamaxxing.in/",
+    ],
   },
 };
 

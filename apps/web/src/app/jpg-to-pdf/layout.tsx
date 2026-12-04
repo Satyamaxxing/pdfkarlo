@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "JPG to PDF Online Free — Convert JPEG Images to PDF",
+  title: "JPG to PDF Online Free — Convert Images to PDF",
   description:
-    "Convert multiple JPG/JPEG images into a single clean PDF online for free. Drag to reorder images, pick page sizes (Fit to Image, A4, US Letter), and convert locally with zero uploads.",
+    "Convert JPG/JPEG photos and images into one clean PDF online free. Drag to reorder pages, pick A4, Letter, or Fit-to-Image locally with zero server uploads.",
   keywords: [
     "JPG to PDF",
+    "Image to PDF",
     "JPEG to PDF online free",
     "convert images to PDF",
     "combine JPG to PDF in browser",
-    "private JPG to PDF converter",
+    "photo ko pdf kaise banaye",
     "JPG ko PDF me kaise badle",
     "PDFKarlo JPG to PDF",
   ],
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
     canonical: "https://pdfkarlo.pages.dev/jpg-to-pdf/",
   },
   openGraph: {
-    title: "JPG to PDF Online Free — Convert JPEG Images to PDF | PDFKarlo",
+    title: "JPG to PDF Online Free — Convert Images to PDF | PDFKarlo",
     description:
       "Turn JPG and JPEG images into a multi-page PDF locally inside your browser. Reorder photos, preserve aspect ratios, and download instantly.",
     url: "https://pdfkarlo.pages.dev/jpg-to-pdf/",
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "JPG to PDF Online Free — Convert JPEG Images to PDF | PDFKarlo",
+    title: "JPG to PDF Online Free — Convert Images to PDF | PDFKarlo",
     description:
       "Convert JPG images into PDF privately in your browser. Zero uploads, zero signups, and up to 100 MB per image.",
     images: ["/og-image.png"],

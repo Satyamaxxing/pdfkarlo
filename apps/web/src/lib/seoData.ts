@@ -28,6 +28,7 @@ const ALL_TOOLS_CATALOG: Record<string, RelatedToolItem> = {
 export const MERGE_SEO_DATA: ToolSeoData = {
   toolId: "merge",
   toolName: "Merge PDF Files Online",
+  shortLabel: "PDF Merger",
   tagline: "Combine multiple PDF documents into a single unified file with custom sequencing",
   summary:
     "Combine multiple PDF documents into one organized file. Arrange files in custom order, preview page sequences, and merge locally in your browser with zero server uploads.",
@@ -96,7 +97,7 @@ export const MERGE_SEO_DATA: ToolSeoData = {
     {
       question: "Is PDFKarlo's PDF merger really 100% free?",
       answer:
-        "Yes, PDFKarlo is completely free. We do not charge subscriptions, require credit cards, or enforce daily usage paywalls. All 5 core tools are free to use.",
+        "Yes, PDFKarlo is completely free. We do not charge subscriptions, require credit cards, or enforce daily usage paywalls. All 10 PDFKarlo tools are free to use.",
     },
     {
       question: "Are my confidential PDF files uploaded to your servers?",
@@ -135,6 +136,7 @@ export const MERGE_SEO_DATA: ToolSeoData = {
 export const SPLIT_SEO_DATA: ToolSeoData = {
   toolId: "split",
   toolName: "Split PDF Files Online",
+  shortLabel: "PDF Splitter",
   tagline: "Extract specific page ranges, pull individual pages, or burst documents into separate files",
   summary:
     "Split large PDF documents into smaller parts. Extract custom page ranges (e.g. 1-4, 5-10), pick individual pages, or burst every single sheet into standalone files inside a ZIP archive.",
@@ -237,6 +239,7 @@ export const SPLIT_SEO_DATA: ToolSeoData = {
 export const ROTATE_SEO_DATA: ToolSeoData = {
   toolId: "rotate",
   toolName: "Rotate PDF Pages Online",
+  shortLabel: "PDF Rotation",
   tagline: "Permanently fix PDF page orientation by 90, 180, or 270 degrees with live visual preview",
   summary:
     "Rotate upside-down or sideways PDF pages online for free. Adjust individual pages or rotate all pages simultaneously clockwise or counterclockwise with permanent orientation preservation.",
@@ -339,6 +342,7 @@ export const ROTATE_SEO_DATA: ToolSeoData = {
 export const REORDER_SEO_DATA: ToolSeoData = {
   toolId: "reorder",
   toolName: "Reorder PDF Pages Online",
+  shortLabel: "PDF Page Reordering",
   tagline: "Rearrange, sort, or reverse PDF page sequences visually with intuitive drag and drop",
   summary:
     "Visually change the order of pages in any PDF document. Drag and drop thumbnails, move pages to start or end, reverse the whole document, and export your reorganised PDF with zero server uploads.",
@@ -441,6 +445,7 @@ export const REORDER_SEO_DATA: ToolSeoData = {
 export const REMOVE_SEO_DATA: ToolSeoData = {
   toolId: "remove",
   toolName: "Remove PDF Pages Online Free",
+  shortLabel: "Removing PDF Pages",
   tagline: "Delete unwanted, blank, or confidential pages from PDF documents with instant preview",
   summary:
     "Delete unwanted or confidential pages from any PDF document. Click pages to mark for deletion, specify custom page ranges, and download a clean, pruned PDF with zero server uploads.",
@@ -543,6 +548,7 @@ export const REMOVE_SEO_DATA: ToolSeoData = {
 export const PDF_TO_WORD_SEO_DATA: ToolSeoData = {
   toolId: "pdf-to-word",
   toolName: "Convert PDF to Word Online Free",
+  shortLabel: "PDF to Word Conversion",
   tagline: "Turn PDF documents into editable Word (.docx) files locally in your browser with zero uploads",
   summary:
     "Extract text, headings, tables, and embedded images from any unencrypted PDF into a standard .docx document directly inside your browser without uploading files to external servers.",
@@ -651,6 +657,7 @@ export const PDF_TO_WORD_SEO_DATA: ToolSeoData = {
 export const WORD_TO_PDF_SEO_DATA: ToolSeoData = {
   toolId: "word-to-pdf",
   toolName: "Convert Word to PDF Online Free",
+  shortLabel: "Word to PDF Conversion",
   tagline: "Turn Microsoft Word (.docx) documents into crisp, share-ready PDFs locally in your browser",
   summary:
     "Convert .docx Word files into multi-page PDF documents directly in your browser. Preserves headings, styled text, bordered tables, lists, and embedded images with zero server uploads.",
@@ -759,6 +766,7 @@ export const WORD_TO_PDF_SEO_DATA: ToolSeoData = {
 export const PDF_TO_JPG_SEO_DATA: ToolSeoData = {
   toolId: "pdf-to-jpg",
   toolName: "Convert PDF to JPG Online Free",
+  shortLabel: "PDF to JPG Conversion",
   tagline: "Render PDF pages into high-resolution JPG images locally inside your browser",
   summary:
     "Convert all pages or selected pages from any unencrypted PDF document into sharp JPEG images. Download individual JPG files or bundle all converted pages in a single ZIP archive with zero server uploads.",
@@ -849,6 +857,11 @@ export const PDF_TO_JPG_SEO_DATA: ToolSeoData = {
       answer:
         "No. Every page is decoded and encoded inside your own browser tab using local memory with zero server uploads.",
     },
+    {
+      question: "PDF ko JPG image me free mein kaise convert kare (Hindi)?",
+      answer:
+        "PDFKarlo par apna PDF select karein, saare pages ya specific page cards chunein, quality preset (Standard 108 DPI, High 144 DPI ya Ultra Crisp 216 DPI) set karein, aur Convert to JPG dabayein. Bina kisi upload ke aap single JPG ya ZIP download kar sakte hain.",
+    },
   ],
   relatedTools: [
     ALL_TOOLS_CATALOG.split,
@@ -861,6 +874,7 @@ export const PDF_TO_JPG_SEO_DATA: ToolSeoData = {
 export const JPG_TO_PDF_SEO_DATA: ToolSeoData = {
   toolId: "jpg-to-pdf",
   toolName: "Convert JPG to PDF Online Free",
+  shortLabel: "JPG to PDF Conversion",
   tagline: "Combine JPG/JPEG photos into a share-ready PDF document locally inside your browser",
   summary:
     "Convert single or multiple JPG/JPEG images into one clean PDF document. Drag and drop images into any order, adjust page size (Fit to Image, A4, US Letter) and margins, and build your PDF in a local Web Worker.",
@@ -951,6 +965,11 @@ export const JPG_TO_PDF_SEO_DATA: ToolSeoData = {
       answer:
         "Each individual JPG can be up to 100 MB, with a combined total limit of 200 MB and up to 500 images per PDF.",
     },
+    {
+      question: "Photo ya JPG ko PDF kaise banaye (Hindi)?",
+      answer:
+        "PDFKarlo ke JPG to PDF tool mein ek ya multiple JPG/JPEG photos select karein, unhe drag karke sahi order mein lagayein, aur A4, US Letter ya Fit to Image size chunein. Sidha browser mein bina upload ke clean PDF ready ho jayega.",
+    },
   ],
   relatedTools: [
     ALL_TOOLS_CATALOG.pdfToJpg,
@@ -963,6 +982,7 @@ export const JPG_TO_PDF_SEO_DATA: ToolSeoData = {
 export const COMPRESS_SEO_DATA: ToolSeoData = {
   toolId: "compress",
   toolName: "Compress PDF Online Free",
+  shortLabel: "PDF Compression",
   tagline: "Shrink PDF file sizes in browser memory while preserving searchable text and hyperlinks",
   summary:
     "Analyze and compress PDF files up to 100 MB directly in your browser. Optimize oversized embedded images, prune redundant metadata bloat, and compact PDF object streams with honest size reduction metrics and zero uploads.",
@@ -1052,6 +1072,11 @@ export const COMPRESS_SEO_DATA: ToolSeoData = {
       question: "Is my file uploaded to a server to compress?",
       answer:
         "Never. Document analysis, image re-encoding, and PDF reassembly happen 100% locally inside your web browser.",
+    },
+    {
+      question: "PDF ka size kam kaise kare (200KB / 500KB forms ke liye)?",
+      answer:
+        "Apna PDF upload karke Strong, Recommended ya Light preset chunein, ya 0–100 slider ko adjust karke Live Output Estimate dekhein. Image-heavy PDFs mein size kaafi kam hota hai, jabki fixed KB exact target depend karta hai ki file mein kitni images hain — par text aur links hamesha sharp rehte hain.",
     },
   ],
   relatedTools: [
