@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildToolPageJsonLd } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
   title: "Word to PDF Converter Free — DOCX to PDF Online",
@@ -43,51 +44,22 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebApplication",
-      name: "PDFKarlo Word to PDF",
-      url: "https://pdfkarlo.pages.dev/word-to-pdf/",
-      description:
-        "Free browser-based utility to convert Microsoft Word (.docx) documents into portable PDF files locally with zero server uploads.",
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Any (Web Browser)",
-      browserRequirements: "Requires HTML5 and WebAssembly capable browser",
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-      },
-      featureList: [
-        "Convert .docx documents to multi-page PDFs locally",
-        "Preserves headings, text styles, tables, lists, and images",
-        "Live local page previews before exporting",
-        "Optional invisible searchable text layer",
-        "Zero server uploads - 100% in-browser processing",
-        "Supports files up to 100 MB",
-      ],
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: "https://pdfkarlo.pages.dev/",
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Word to PDF",
-          item: "https://pdfkarlo.pages.dev/word-to-pdf/",
-        },
-      ],
-    },
+const jsonLd = buildToolPageJsonLd({
+  slug: "word-to-pdf",
+  name: "PDFKarlo Word to PDF",
+  breadcrumbName: "Word to PDF",
+  description:
+    "Free browser-based utility to convert Microsoft Word (.docx) documents into portable PDF files locally with zero server uploads.",
+  applicationCategory: "BusinessApplication",
+  featureList: [
+    "Convert .docx documents to multi-page PDFs locally",
+    "Preserves headings, text styles, tables, lists, and images",
+    "Live local page previews before exporting",
+    "Optional invisible searchable text layer",
+    "Zero server uploads - 100% in-browser processing",
+    "Supports files up to 100 MB",
   ],
-};
+});
 
 export default function WordToPdfLayout({
   children,

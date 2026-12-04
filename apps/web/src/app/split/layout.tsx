@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildToolPageJsonLd } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
   title: "Split PDF Online Free — Extract PDF Pages Fast",
@@ -44,51 +45,22 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebApplication",
-      name: "PDFKarlo Split PDF",
-      url: "https://pdfkarlo.pages.dev/split/",
-      description:
-        "Free browser-based utility to split PDF files into specific page ranges, extract single pages, or burst documents into separate files.",
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Any (Web Browser)",
-      browserRequirements: "Requires HTML5 and WebAssembly capable browser",
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-      },
-      featureList: [
-        "Split PDF by custom page ranges (e.g. 1-3, 4-8)",
-        "Extract selected pages into a new PDF",
-        "Burst all pages into standalone PDF files in a ZIP",
-        "Visual page selection and high-resolution preview",
-        "Zero server uploads - 100% in-browser processing",
-        "Supports files up to 100 MB",
-      ],
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: "https://pdfkarlo.pages.dev/",
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Split PDF",
-          item: "https://pdfkarlo.pages.dev/split/",
-        },
-      ],
-    },
+const jsonLd = buildToolPageJsonLd({
+  slug: "split",
+  name: "PDFKarlo Split PDF",
+  breadcrumbName: "Split PDF",
+  description:
+    "Free browser-based utility to split PDF files into specific page ranges, extract single pages, or burst documents into separate files.",
+  applicationCategory: "BusinessApplication",
+  featureList: [
+    "Split PDF by custom page ranges (e.g. 1-3, 4-8)",
+    "Extract selected pages into a new PDF",
+    "Burst all pages into standalone PDF files in a ZIP",
+    "Visual page selection and high-resolution preview",
+    "Zero server uploads - 100% in-browser processing",
+    "Supports files up to 100 MB",
   ],
-};
+});
 
 export default function SplitLayout({
   children,

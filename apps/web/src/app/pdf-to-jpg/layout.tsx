@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildToolPageJsonLd } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
   title: "PDF to JPG Converter Free — Convert PDF to Images",
@@ -43,51 +44,22 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebApplication",
-      name: "PDFKarlo PDF to JPG",
-      url: "https://pdfkarlo.pages.dev/pdf-to-jpg/",
-      description:
-        "Free browser-based tool to convert PDF pages into high-resolution JPG images locally with zero server uploads.",
-      applicationCategory: "UtilitiesApplication",
-      operatingSystem: "Any (Web Browser)",
-      browserRequirements: "Requires HTML5 Canvas and WebAssembly capable browser",
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-      },
-      featureList: [
-        "Convert all pages or selected pages to JPG images",
-        "Standard (108 DPI), High (144 DPI), and Ultra Crisp (216 DPI) presets",
-        "Download individual JPG files or a single ZIP archive",
-        "Preserves page rotation and exact aspect ratio",
-        "Zero server uploads - 100% in-browser processing",
-        "Supports files up to 100 MB",
-      ],
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: "https://pdfkarlo.pages.dev/",
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "PDF to JPG",
-          item: "https://pdfkarlo.pages.dev/pdf-to-jpg/",
-        },
-      ],
-    },
+const jsonLd = buildToolPageJsonLd({
+  slug: "pdf-to-jpg",
+  name: "PDFKarlo PDF to JPG",
+  breadcrumbName: "PDF to JPG",
+  description:
+    "Free browser-based tool to convert PDF pages into high-resolution JPG images locally with zero server uploads.",
+  applicationCategory: "UtilitiesApplication",
+  featureList: [
+    "Convert all pages or selected pages to JPG images",
+    "Standard (108 DPI), High (144 DPI), and Ultra Crisp (216 DPI) presets",
+    "Download individual JPG files or a single ZIP archive",
+    "Preserves page rotation and exact aspect ratio",
+    "Zero server uploads - 100% in-browser processing",
+    "Supports files up to 100 MB",
   ],
-};
+});
 
 export default function PdfToJpgLayout({
   children,

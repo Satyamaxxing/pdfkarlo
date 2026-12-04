@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildToolPageJsonLd } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
   title: "JPG to PDF Online Free — Convert Images to PDF",
@@ -43,51 +44,22 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebApplication",
-      name: "PDFKarlo JPG to PDF",
-      url: "https://pdfkarlo.pages.dev/jpg-to-pdf/",
-      description:
-        "Free browser-based tool to convert multiple JPG/JPEG images into one PDF document locally with zero server uploads.",
-      applicationCategory: "UtilitiesApplication",
-      operatingSystem: "Any (Web Browser)",
-      browserRequirements: "Requires HTML5 and Web Worker capable browser",
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-      },
-      featureList: [
-        "Combine multiple JPG/JPEG images into one PDF",
-        "Visual image previews, drag-and-drop reordering, and removal",
-        "Preserves aspect ratio with Fit to Image, A4, or US Letter sizing",
-        "Auto-handles rotated smartphone EXIF photos",
-        "Zero server uploads - 100% Web Worker execution",
-        "Supports up to 100 MB per image (200 MB combined)",
-      ],
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: "https://pdfkarlo.pages.dev/",
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "JPG to PDF",
-          item: "https://pdfkarlo.pages.dev/jpg-to-pdf/",
-        },
-      ],
-    },
+const jsonLd = buildToolPageJsonLd({
+  slug: "jpg-to-pdf",
+  name: "PDFKarlo JPG to PDF",
+  breadcrumbName: "JPG to PDF",
+  description:
+    "Free browser-based tool to convert multiple JPG/JPEG images into one PDF document locally with zero server uploads.",
+  applicationCategory: "UtilitiesApplication",
+  featureList: [
+    "Combine multiple JPG/JPEG images into one PDF",
+    "Visual image previews, drag-and-drop reordering, and removal",
+    "Preserves aspect ratio with Fit to Image, A4, or US Letter sizing",
+    "Auto-handles rotated smartphone EXIF photos",
+    "Zero server uploads - 100% Web Worker execution",
+    "Supports up to 100 MB per image (200 MB combined)",
   ],
-};
+});
 
 export default function JpgToPdfLayout({
   children,

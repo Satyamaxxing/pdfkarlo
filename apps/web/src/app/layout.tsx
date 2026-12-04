@@ -3,6 +3,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WorkspaceUIProvider } from "@/components/WorkspaceUIContext";
+import { getGlobalSiteJsonLd } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://pdfkarlo.pages.dev"),
@@ -92,29 +93,7 @@ export const metadata: Metadata = {
   },
 };
 
-const websiteJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "PDFKarlo",
-  alternateName: ["PDF Karlo", "PDFkaro", "PDF karo", "PDFKarlo Tools"],
-  url: "https://pdfkarlo.pages.dev/",
-  description:
-    "Free browser-based PDF tools to merge, split, compress, rotate, reorder, delete pages, and convert between PDF, Word (.docx), and JPG locally with zero server uploads.",
-  inLanguage: "en",
-  publisher: {
-    "@type": "Organization",
-    name: "PDFKarlo",
-    url: "https://pdfkarlo.pages.dev/",
-    logo: "https://pdfkarlo.pages.dev/logo.png",
-    sameAs: [
-      "https://github.com/Satyamaxxing",
-      "https://x.com/Satyamaxxing",
-      "https://www.instagram.com/satyamaxxing/",
-      "https://www.linkedin.com/in/satyamaxxing/",
-      "https://www.satyamaxxing.in/",
-    ],
-  },
-};
+const websiteJsonLd = getGlobalSiteJsonLd();
 
 export default function RootLayout({
   children,

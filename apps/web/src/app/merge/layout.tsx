@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildToolPageJsonLd } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
   title: "Merge PDF Online Free — Combine PDF Files Locally",
@@ -44,50 +45,21 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebApplication",
-      name: "PDFKarlo Merge PDF",
-      url: "https://pdfkarlo.pages.dev/merge/",
-      description:
-        "Free browser-based utility to merge multiple PDF files into one document with visual page reordering. Runs 100% in-browser with Web Workers.",
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Any (Web Browser)",
-      browserRequirements: "Requires HTML5 and WebAssembly capable browser",
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-      },
-      featureList: [
-        "Combine multiple PDF files into one",
-        "Visual page-level drag-and-drop reordering",
-        "Document sequencing by upload or custom order",
-        "Zero server uploads - 100% client-side memory execution",
-        "Supports files up to 100 MB each (200 MB combined)",
-      ],
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: "https://pdfkarlo.pages.dev/",
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Merge PDF",
-          item: "https://pdfkarlo.pages.dev/merge/",
-        },
-      ],
-    },
+const jsonLd = buildToolPageJsonLd({
+  slug: "merge",
+  name: "PDFKarlo Merge PDF",
+  breadcrumbName: "Merge PDF",
+  description:
+    "Free browser-based utility to merge multiple PDF files into one document with visual page reordering. Runs 100% in-browser with Web Workers.",
+  applicationCategory: "BusinessApplication",
+  featureList: [
+    "Combine multiple PDF files into one",
+    "Visual page-level drag-and-drop reordering",
+    "Document sequencing by upload or custom order",
+    "Zero server uploads - 100% client-side memory execution",
+    "Supports files up to 100 MB each (200 MB combined)",
   ],
-};
+});
 
 export default function MergeLayout({
   children,

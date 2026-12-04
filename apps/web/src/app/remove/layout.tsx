@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildToolPageJsonLd } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
   title: "Remove PDF Pages Online Free — Delete PDF Pages",
@@ -42,51 +43,22 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebApplication",
-      name: "PDFKarlo Remove PDF Pages",
-      url: "https://pdfkarlo.pages.dev/remove/",
-      description:
-        "Free browser-based utility to remove and delete unwanted pages, blank sheets, or confidential sections from PDF documents.",
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Any (Web Browser)",
-      browserRequirements: "Requires HTML5 and WebAssembly capable browser",
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-      },
-      featureList: [
-        "Click-to-delete visual page selection with red overlay",
-        "Range deletion input (e.g. 2-5, 8)",
-        "Zero-page deletion protection safeguard",
-        "Instant live page previews with zoom modal",
-        "Zero server uploads - 100% private in-browser processing",
-        "Supports files up to 100 MB",
-      ],
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: "https://pdfkarlo.pages.dev/",
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Remove Pages",
-          item: "https://pdfkarlo.pages.dev/remove/",
-        },
-      ],
-    },
+const jsonLd = buildToolPageJsonLd({
+  slug: "remove",
+  name: "PDFKarlo Remove PDF Pages",
+  breadcrumbName: "Remove PDF Pages",
+  description:
+    "Free browser-based utility to remove and delete unwanted pages, blank sheets, or confidential sections from PDF documents.",
+  applicationCategory: "BusinessApplication",
+  featureList: [
+    "Click-to-delete visual page selection with red overlay",
+    "Range deletion input (e.g. 2-5, 8)",
+    "Zero-page deletion protection safeguard",
+    "Instant live page previews with zoom modal",
+    "Zero server uploads - 100% private in-browser processing",
+    "Supports files up to 100 MB",
   ],
-};
+});
 
 export default function RemoveLayout({
   children,

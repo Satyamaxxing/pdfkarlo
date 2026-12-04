@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildToolPageJsonLd } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
   title: "PDF to Word Converter Free — PDF to Editable DOCX",
@@ -43,51 +44,22 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebApplication",
-      name: "PDFKarlo PDF to Word",
-      url: "https://pdfkarlo.pages.dev/pdf-to-word/",
-      description:
-        "Free browser-based utility to convert PDF files into editable Microsoft Word (.docx) documents locally with zero server uploads.",
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Any (Web Browser)",
-      browserRequirements: "Requires HTML5 and WebAssembly capable browser",
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-      },
-      featureList: [
-        "Convert PDF to editable .docx format locally",
-        "Extracts text runs, bold/italic styles, headings, and lists",
-        "Detects bordered and columnar tables",
-        "Preserves embedded raster images (PNG/JPEG)",
-        "Zero server uploads - 100% in-browser processing",
-        "Supports files up to 100 MB",
-      ],
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: "https://pdfkarlo.pages.dev/",
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "PDF to Word",
-          item: "https://pdfkarlo.pages.dev/pdf-to-word/",
-        },
-      ],
-    },
+const jsonLd = buildToolPageJsonLd({
+  slug: "pdf-to-word",
+  name: "PDFKarlo PDF to Word",
+  breadcrumbName: "PDF to Word",
+  description:
+    "Free browser-based utility to convert PDF files into editable Microsoft Word (.docx) documents locally with zero server uploads.",
+  applicationCategory: "BusinessApplication",
+  featureList: [
+    "Convert PDF to editable .docx format locally",
+    "Extracts text runs, bold/italic styles, headings, and lists",
+    "Detects bordered and columnar tables",
+    "Preserves embedded raster images (PNG/JPEG)",
+    "Zero server uploads - 100% in-browser processing",
+    "Supports files up to 100 MB",
   ],
-};
+});
 
 export default function PdfToWordLayout({
   children,

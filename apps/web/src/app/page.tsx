@@ -136,7 +136,7 @@ export default function HomePage() {
           {/* Core Philosophy Statement */}
           <div className="py-6 sm:py-8 max-w-5xl mx-auto text-center">
             <p className="text-base sm:text-xl lg:text-2xl text-slate-800 font-medium leading-relaxed">
-              Traditional PDF editors upload your sensitive files to remote servers. PDFKarlo runs WebAssembly &amp; Web Workers locally in your browser so <span className="text-orange-600 font-extrabold underline decoration-orange-300 underline-offset-4">documents never leave your machine</span>.
+              Traditional PDF editors upload your sensitive files to remote servers. PDFKarlo runs JavaScript &amp; Web Workers locally in your browser so <span className="text-orange-600 font-extrabold underline decoration-orange-300 underline-offset-4">documents never leave your machine</span>.
             </p>
           </div>
 

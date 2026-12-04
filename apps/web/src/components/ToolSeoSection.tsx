@@ -16,6 +16,8 @@ import {
   Sparkles,
   Info,
 } from "lucide-react";
+import { LIVE_TOOLS } from "@/lib/toolsRegistry";
+import { buildToolFaqJsonLd } from "@/lib/structuredData";
 
 export interface HowToStep {
   step: number;
@@ -71,18 +73,9 @@ interface ToolSeoSectionProps {
 }
 
 export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({ data }) => {
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: data.faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    })),
-  };
+  const faqJsonLd = buildToolFaqJsonLd(data.toolId, data.faqs);
+  const breadcrumbTitle =
+    LIVE_TOOLS.find((tool) => tool.id === data.toolId)?.name ?? data.toolName;
 
   return (
     <div className="mt-32 sm:mt-64 lg:mt-[28rem] pt-14 sm:pt-16 border-t border-slate-200/90 text-slate-800">
@@ -97,12 +90,12 @@ export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({ data }) => {
           Home
         </Link>
         <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-        <Link href="/#tools" className="hover:text-orange-600 transition-colors">
+        <Link href="/tools/" className="hover:text-orange-600 transition-colors">
           PDF Tools
         </Link>
         <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
         <span className="text-slate-900 font-bold" aria-current="page">
-          {data.toolName}
+          {breadcrumbTitle}
         </span>
       </nav>
 

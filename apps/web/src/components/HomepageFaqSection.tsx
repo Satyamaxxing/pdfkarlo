@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { HelpCircle } from "lucide-react";
 import { HOMEPAGE_FAQS } from "@/lib/seoData";
+import { getHomepageFaqJsonLd } from "@/lib/structuredData";
 
 /**
  * Renders the Homepage FAQ section inside a clean bordered card container.
@@ -147,18 +148,7 @@ export const HomepageFaqSection: React.FC = () => {
     };
   }, []);
 
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: HOMEPAGE_FAQS.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    })),
-  };
+  const faqJsonLd = getHomepageFaqJsonLd(HOMEPAGE_FAQS);
 
   return (
     <section id="faq" className="mt-14 sm:mt-20 pt-14 pb-8 sm:pb-10 border-t border-slate-200 scroll-mt-20">

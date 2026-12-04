@@ -61,7 +61,7 @@ export const MERGE_SEO_DATA: ToolSeoData = {
   technicalDetails: {
     heading: "How PDFKarlo Merges PDFs Locally in Your Browser",
     paragraphs: [
-      "Traditional online PDF mergers upload your sensitive documents to remote cloud servers, exposing contracts, tax forms, and bank statements to potential data breaches and third-party logging. PDFKarlo runs on an entirely client-side architecture powered by modern WebAssembly and Web Worker threads.",
+      "Traditional online PDF mergers upload your sensitive documents to remote cloud servers, exposing contracts, tax forms, and bank statements to potential data breaches and third-party logging. PDFKarlo runs on an entirely client-side architecture powered by modern JavaScript and Web Worker threads.",
       "When you add PDF files to PDFKarlo, they are read directly into browser memory as ArrayBuffers using the standard HTML5 FileReader API. The pdf-lib engine extracts the native page dictionaries, content streams, and embedded vector resources from each document, combining them into a pristine new PDF document without converting pages into lossy images.",
       "Because zero bytes are uploaded across the internet, there is no bandwidth delay, no waiting in remote server queues, and no risk of your files lingering in a remote database or cloud storage bucket. Your confidential documents remain strictly inside your browser sandbox.",
     ],
@@ -1101,7 +1101,7 @@ export const HOMEPAGE_FAQS: FaqItem[] = [
   {
     question: "How is PDFKarlo different from traditional online PDF editors?",
     answer:
-      "Traditional online PDF tools upload your confidential documents (contracts, financial records, medical forms) to external cloud servers. PDFKarlo operates on an entirely client-side architecture using WebAssembly and Web Worker threads. Your PDF files are processed directly in your device's memory and never leave your machine.",
+      "Traditional online PDF tools upload your confidential documents (contracts, financial records, medical forms) to external cloud servers. PDFKarlo operates on an entirely client-side architecture using browser-local JavaScript and Web Worker threads. Your PDF files are processed directly in your device's memory and never leave your machine.",
   },
   {
     question: "What is the maximum PDF file size supported?",

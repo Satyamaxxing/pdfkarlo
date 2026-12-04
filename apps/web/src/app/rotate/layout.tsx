@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildToolPageJsonLd } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
   title: "Rotate PDF Pages Online Free — Fix Orientation",
@@ -43,50 +44,21 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebApplication",
-      name: "PDFKarlo Rotate PDF",
-      url: "https://pdfkarlo.pages.dev/rotate/",
-      description:
-        "Free browser-based utility to rotate individual or all PDF pages by 90, 180, or 270 degrees with permanent orientation preservation.",
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Any (Web Browser)",
-      browserRequirements: "Requires HTML5 and WebAssembly capable browser",
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-      },
-      featureList: [
-        "Rotate individual pages or all pages at once",
-        "Bidirectional rotation (CW +90°, CCW -90°, 180° flip)",
-        "Instant visual preview with high-resolution page modal",
-        "Zero server uploads - 100% client-side execution",
-        "Supports files up to 100 MB",
-      ],
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: "https://pdfkarlo.pages.dev/",
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Rotate PDF",
-          item: "https://pdfkarlo.pages.dev/rotate/",
-        },
-      ],
-    },
+const jsonLd = buildToolPageJsonLd({
+  slug: "rotate",
+  name: "PDFKarlo Rotate PDF",
+  breadcrumbName: "Rotate PDF",
+  description:
+    "Free browser-based utility to rotate individual or all PDF pages by 90, 180, or 270 degrees with permanent orientation preservation.",
+  applicationCategory: "BusinessApplication",
+  featureList: [
+    "Rotate individual pages or all pages at once",
+    "Bidirectional rotation (CW +90°, CCW -90°, 180° flip)",
+    "Instant visual preview with high-resolution page modal",
+    "Zero server uploads - 100% client-side execution",
+    "Supports files up to 100 MB",
   ],
-};
+});
 
 export default function RotateLayout({
   children,

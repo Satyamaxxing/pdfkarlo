@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getLiveTools } from "@/lib/toolsRegistry";
+import { getToolsDirectoryJsonLd } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
   title: "All Free Online PDF Tools Directory (10 Tools)",
@@ -34,45 +35,7 @@ export const metadata: Metadata = {
   },
 };
 
-const toolsDirectoryJsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "CollectionPage",
-      name: "All PDFKarlo Tools Directory",
-      url: "https://pdfkarlo.pages.dev/tools/",
-      description:
-        "Complete directory of 10 free browser-based PDF, Word, and JPG utilities that process files locally without server uploads.",
-      mainEntity: {
-        "@type": "ItemList",
-        numberOfItems: getLiveTools().length,
-        itemListElement: getLiveTools().map((tool, index) => ({
-          "@type": "ListItem",
-          position: index + 1,
-          name: tool.name,
-          url: `https://pdfkarlo.pages.dev${tool.canonicalHref}`,
-        })),
-      },
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: "https://pdfkarlo.pages.dev/",
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "All PDF Tools",
-          item: "https://pdfkarlo.pages.dev/tools/",
-        },
-      ],
-    },
-  ],
-};
+const toolsDirectoryJsonLd = getToolsDirectoryJsonLd(getLiveTools());
 
 export default function ToolsDirectoryLayout({
   children,

@@ -1,20 +1,21 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowLeft, Cpu, Layers, UserCheck, ExternalLink } from "lucide-react";
+import { ArrowLeft, Cpu, Layers, UserCheck, ExternalLink, Ban } from "lucide-react";
 import { VERIFIED_CONTACT_CHANNELS } from "@/lib/contactChannels";
+import { getAboutPageJsonLd } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
   title: "About PDFKarlo — Architecture, Creator & Open Stack",
   description:
-    "Meet PDFKarlo, the free browser-local PDF utility suite built by Satyam Kumar (Satyamaxxing) using pdf-lib, pdfjs-dist, docx, and JSZip with zero file server uploads.",
+    "Meet PDFKarlo, the free browser-local PDF suite built by Satyam Kumar (Satyamaxxing) using pdf-lib, pdfjs-dist, docx, and JSZip with zero file server uploads.",
   alternates: {
     canonical: "https://pdfkarlo.pages.dev/about/",
   },
   openGraph: {
     title: "About PDFKarlo — Architecture, Creator & Open Stack | PDFKarlo",
     description:
-      "Learn why PDFKarlo processes PDF, Word, and JPG documents inside local browser memory and connect directly with creator Satyam Kumar (Satyamaxxing).",
+      "Learn how PDFKarlo processes PDF, Word (.docx), and JPG documents inside local browser memory and connect directly with creator Satyam Kumar (Satyamaxxing).",
     url: "https://pdfkarlo.pages.dev/about/",
     siteName: "PDFKarlo",
     locale: "en_US",
@@ -37,55 +38,7 @@ export const metadata: Metadata = {
   },
 };
 
-const aboutJsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "AboutPage",
-      name: "About PDFKarlo",
-      url: "https://pdfkarlo.pages.dev/about/",
-      description:
-        "Background on PDFKarlo's client-side architecture, supported 10-tool suite, open-source stack, and creator contact details.",
-      mainEntity: {
-        "@type": "Organization",
-        name: "PDFKarlo",
-        alternateName: ["PDF Karlo", "PDFkaro"],
-        url: "https://pdfkarlo.pages.dev/",
-        logo: "https://pdfkarlo.pages.dev/logo.png",
-        founder: {
-          "@type": "Person",
-          name: "Satyam Kumar",
-          alternateName: "Satyamaxxing",
-          url: "https://www.satyamaxxing.in/",
-          sameAs: [
-            "https://github.com/Satyamaxxing",
-            "https://x.com/Satyamaxxing",
-            "https://www.instagram.com/satyamaxxing/",
-            "https://www.linkedin.com/in/satyamaxxing/",
-            "https://www.satyamaxxing.in/",
-          ],
-        },
-      },
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: "https://pdfkarlo.pages.dev/",
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "About PDFKarlo",
-          item: "https://pdfkarlo.pages.dev/about/",
-        },
-      ],
-    },
-  ],
-};
+const aboutJsonLd = getAboutPageJsonLd();
 
 export default function AboutPage() {
   return (
@@ -108,7 +61,7 @@ export default function AboutPage() {
             About PDFKarlo
           </h1>
           <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
-            PDFKarlo (also searched as &ldquo;PDF Karlo&rdquo;) is a fast, free, browser-local PDF utility suite built so everyday document tasks happen directly on your device without mandatory signups or file uploads.
+            PDFKarlo (also searched as &ldquo;PDF Karlo&rdquo;) is a fast, free, browser-local PDF utility suite created by an independent developer so everyday document workflows run directly inside your browser without accounts, upload queues, or watermarks.
           </p>
         </div>
 
@@ -120,7 +73,10 @@ export default function AboutPage() {
             </h2>
           </div>
           <p className="text-sm text-slate-600 leading-relaxed">
-            Ten focused document tools run live directly inside your browser: Merge PDF, Split PDF, Rotate PDF, Reorder Pages, Remove PDF Pages, PDF to Word (.docx), Word (.docx) to PDF, PDF to JPG, JPG to PDF, and Compress PDF. Every tool handles up to 100 MB per file (200 MB combined for Merge and JPG to PDF) and up to 500 pages without watermarks.
+            Ten focused document tools run live directly inside your browser: Merge PDF, Split PDF, Rotate PDF, Reorder Pages, Remove PDF Pages, PDF to Word (.docx), Word (.docx) to PDF, PDF to JPG, JPG to PDF, and Compress PDF. Supported workflows accept up to 100 MB per file (200 MB combined for Merge and JPG to PDF) and up to 500 pages or images, depending on your device&apos;s available browser memory.
+          </p>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            Many online PDF editors upload your contracts, exam forms, invoices, or bank statements to remote cloud servers and restrict free exports after one or two tasks. PDFKarlo flips that model: static site assets load from Cloudflare Pages, and all supported document inspection and editing runs on your own CPU inside browser memory.
           </p>
           <div className="pt-1 flex flex-wrap gap-3 text-xs font-bold">
             <Link href="/tools/" className="text-orange-600 hover:underline">
@@ -134,32 +90,64 @@ export default function AboutPage() {
 
         <section className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 shadow-xs space-y-4">
           <div className="flex items-center gap-2.5 text-slate-900">
+            <Ban className="w-5 h-5 text-orange-600 flex-shrink-0" />
+            <h2 className="font-heading text-xl font-extrabold">
+              What PDFKarlo Deliberately Does Not Do
+            </h2>
+          </div>
+          <ul className="list-disc pl-5 space-y-2 text-sm text-slate-600 leading-relaxed">
+            <li>
+              <strong className="text-slate-900">No document upload backend:</strong> Supported tools do not send your PDFs, Word documents, or images to a remote server for processing or storage.
+            </li>
+            <li>
+              <strong className="text-slate-900">No accounts or telemetry cookies:</strong> There is no login wall, user tracking database, or paid subscription tier gating exports.
+            </li>
+            <li>
+              <strong className="text-slate-900">No cloud OCR or password bypassing:</strong> Password-protected PDFs and encrypted/legacy Word files are rejected cleanly rather than cracked, and scanned PDFs exported to Word retain page images rather than running server-side OCR.
+            </li>
+          </ul>
+        </section>
+
+        <section className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 shadow-xs space-y-4">
+          <div className="flex items-center gap-2.5 text-slate-900">
             <Cpu className="w-5 h-5 text-orange-600 flex-shrink-0" />
             <h2 className="font-heading text-xl font-extrabold">
               Client-Side Open-Source Foundation
             </h2>
           </div>
           <p className="text-sm text-slate-600 leading-relaxed">
-            Instead of sending user documents to remote conversion clusters, PDFKarlo runs permissive MIT and Apache-2.0 client libraries directly inside your browser sandbox:
+            PDFKarlo is built with Next.js static export, TypeScript, and permissive open-source document libraries running locally in your browser:
           </p>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-600">
             <li className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
-              <strong className="text-slate-900 block">pdf-lib &amp; Web Workers</strong>
-              <span>Native vector page assembly, range extraction, permanent rotation metadata, and stream compaction off the main UI thread.</span>
+              <strong className="text-slate-900 block">pdf-lib (MIT) &amp; Web Workers</strong>
+              <span>Client-side vector page merging, range splitting, permanent rotation metadata, page removal, reordering, and stream compaction.</span>
             </li>
             <li className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
-              <strong className="text-slate-900 block">Mozilla pdfjs-dist</strong>
-              <span>Client-side page thumbnail rendering, text-coordinate layout inspection, and high-DPI JPG export.</span>
+              <strong className="text-slate-900 block">Mozilla pdfjs-dist (Apache-2.0)</strong>
+              <span>Local page thumbnail rendering via <code className="px-1 py-0.5 bg-white rounded">pdf.worker.min.mjs</code>, text-coordinate extraction for PDF to Word, and high-DPI JPG export.</span>
             </li>
             <li className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
-              <strong className="text-slate-900 block">docx &amp; docx-preview</strong>
-              <span>Local OOXML Word (<code className="px-1 py-0.5 bg-white rounded">.docx</code>) assembly and browser-local Word-to-PDF rendering.</span>
+              <strong className="text-slate-900 block">docx, docx-preview &amp; modern-screenshot</strong>
+              <span>Local OOXML Word (<code className="px-1 py-0.5 bg-white rounded">.docx</code>) assembly (MIT) and browser-local Word layout rendering and raster page capture (Apache-2.0 / MIT).</span>
             </li>
             <li className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
-              <strong className="text-slate-900 block">JSZip &amp; Static Edge Hosting</strong>
-              <span>Local ZIP packaging for multi-file splits/exports, delivered statically via Cloudflare Pages.</span>
+              <strong className="text-slate-900 block">JSZip (MIT Option) &amp; Cloudflare Pages</strong>
+              <span>Local multi-file ZIP archive creation for Split PDF and PDF to JPG outputs, with static assets served via Cloudflare Pages.</span>
             </li>
           </ul>
+          <p className="text-xs text-slate-500 leading-relaxed">
+            Source repository:{" "}
+            <a
+              href="https://github.com/Satyamaxxing/pdfkarlo"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-orange-600 font-semibold hover:underline"
+            >
+              github.com/Satyamaxxing/pdfkarlo
+            </a>
+            .
+          </p>
         </section>
 
         <section className="rounded-3xl bg-slate-50 border border-slate-200 p-6 sm:p-8 space-y-5">
@@ -170,7 +158,7 @@ export default function AboutPage() {
             </h2>
           </div>
           <p className="text-sm text-slate-600 leading-relaxed">
-            PDFKarlo is created and maintained by <strong className="text-slate-900">Satyam Kumar (Satyamaxxing)</strong>. Reach out directly through any verified channel below for bug reports, feature requests, or technical feedback:
+            PDFKarlo is created and maintained by <strong className="text-slate-900">Satyam Kumar (Satyamaxxing)</strong>, a full-stack developer. Reach out directly through any verified channel below for bug reports, feature requests, or technical feedback:
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">

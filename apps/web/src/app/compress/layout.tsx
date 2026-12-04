@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildToolPageJsonLd } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
   title: "Compress PDF Online Free — Reduce PDF File Size",
@@ -42,51 +43,22 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebApplication",
-      name: "PDFKarlo Compress PDF",
-      url: "https://pdfkarlo.pages.dev/compress/",
-      description:
-        "Free browser-local tool to compress PDF documents via embedded image recompression, downsampling, metadata pruning, and PDF object stream compaction.",
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Any (Web Browser)",
-      browserRequirements: "Requires HTML5 Canvas and WebAssembly capable browser",
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-      },
-      featureList: [
-        "Pre-compression document structure and image analysis",
-        "Light Compression, Recommended Compression, Strong Compression presets, and 0-100 intensity slider",
-        "Preserves searchable text, vectors, hyperlinks, and annotations",
-        "Honest original vs compressed size reporting",
-        "Zero server uploads - 100% browser-local execution",
-        "Supports files up to 100 MB",
-      ],
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: "https://pdfkarlo.pages.dev/",
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Compress PDF",
-          item: "https://pdfkarlo.pages.dev/compress/",
-        },
-      ],
-    },
+const jsonLd = buildToolPageJsonLd({
+  slug: "compress",
+  name: "PDFKarlo Compress PDF",
+  breadcrumbName: "Compress PDF",
+  description:
+    "Free browser-local tool to compress PDF documents via embedded image recompression, downsampling, metadata pruning, and PDF object stream compaction.",
+  applicationCategory: "BusinessApplication",
+  featureList: [
+    "Pre-compression document structure and image analysis",
+    "Light Compression, Recommended Compression, Strong Compression presets, and 0-100 intensity slider",
+    "Preserves searchable text, vectors, hyperlinks, and annotations",
+    "Honest original vs compressed size reporting",
+    "Zero server uploads - 100% browser-local execution",
+    "Supports files up to 100 MB",
   ],
-};
+});
 
 export default function CompressPdfLayout({
   children,

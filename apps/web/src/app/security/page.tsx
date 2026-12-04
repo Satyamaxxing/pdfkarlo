@@ -19,6 +19,7 @@ import {
   HardDriveDownload,
   AlertTriangle,
 } from "lucide-react";
+import { buildWebPageJsonLd } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
   title: "Why In-Browser? 100% Private Local PDF Tools",
@@ -53,35 +54,13 @@ export const metadata: Metadata = {
   },
 };
 
-const securityJsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebPage",
-      name: "Why In-Browser? — PDFKarlo Privacy & Architecture",
-      url: "https://pdfkarlo.pages.dev/security/",
-      description:
-        "Detailed technical overview of PDFKarlo client-side PDF processing architecture, memory boundaries, and zero server upload guarantee.",
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: "https://pdfkarlo.pages.dev/",
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Privacy & Security Architecture",
-          item: "https://pdfkarlo.pages.dev/security/",
-        },
-      ],
-    },
-  ],
-};
+const securityJsonLd = buildWebPageJsonLd({
+  path: "/security/",
+  name: "Why In-Browser? — PDFKarlo Privacy & Architecture",
+  description:
+    "Detailed technical overview of PDFKarlo client-side PDF processing architecture, memory boundaries, and zero server upload guarantee.",
+  breadcrumbName: "Privacy & Security Architecture",
+});
 
 export default function SecurityPage() {
   return (
@@ -117,7 +96,7 @@ export default function SecurityPage() {
           </div>
           <div className="flex items-center gap-2 px-3 py-1.5 bg-emerald-50 text-emerald-800 rounded-lg border border-emerald-200/70">
             <WifiOff className="w-4 h-4 text-emerald-600" />
-            <span>Works 100% Offline in Airplane Mode</span>
+            <span>Works Locally Once Loaded</span>
           </div>
           <div className="flex items-center gap-2 px-3 py-1.5 bg-emerald-50 text-emerald-800 rounded-lg border border-emerald-200/70">
             <Zap className="w-4 h-4 text-emerald-600" />
@@ -211,7 +190,7 @@ export default function SecurityPage() {
                   <div>
                     <h3 className="text-xs font-bold text-slate-900">1. Isolated Web Worker Sandboxing</h3>
                     <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
-                      Document manipulation runs on isolated background threads directly on your computer&apos;s processor using WebAssembly and pdf-lib.
+                      Document manipulation runs on isolated background threads directly on your computer&apos;s processor using JavaScript, Web Workers, and pdf-lib.
                     </p>
                   </div>
                 </div>
@@ -284,7 +263,7 @@ export default function SecurityPage() {
               <tr>
                 <td className="py-4 px-6 font-bold text-slate-900">Offline Operation</td>
                 <td className="py-4 px-6 text-rose-600">❌ Inoperable (Uploads fail without internet)</td>
-                <td className="py-4 px-6 font-bold text-emerald-700 bg-orange-50/30">✅ 100% Functional in Airplane Mode</td>
+                <td className="py-4 px-6 font-bold text-emerald-700 bg-orange-50/30">✅ Works locally once page assets are loaded</td>
               </tr>
               <tr>
                 <td className="py-4 px-6 font-bold text-slate-900">Processing Speed</td>
@@ -460,10 +439,10 @@ export default function SecurityPage() {
           <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
             <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
               <HelpCircle className="w-4 h-4 text-orange-600 flex-shrink-0" />
-              Does PDFKarlo really work without an internet connection?
+              Can I still run a tool if my connection drops after opening it?
             </h3>
             <p className="mt-2 text-xs text-slate-600 leading-relaxed pl-6">
-              Yes! Once the application code is cached in your browser, you can disconnect your Wi-Fi, turn on Airplane Mode, and perform any PDF merge, split, rotation, or page deletion locally without an internet connection.
+              Yes. PDFKarlo does not install an offline Service Worker for fresh navigation, but once a tool route and its scripts are loaded in your active browser tab, you can disconnect Wi-Fi and complete merges, splits, rotations, or page deletions locally without needing server access.
             </p>
           </div>
 
