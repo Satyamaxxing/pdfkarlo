@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WorkspaceUIProvider } from "@/components/WorkspaceUIContext";
+import { PwaInstallPrompt } from "@/components/PwaInstallPrompt";
 import { getGlobalSiteJsonLd } from "@/lib/structuredData";
 
 const outfit = Outfit({
@@ -78,6 +79,11 @@ export const metadata: Metadata = {
     shortcut: "/favicon.ico",
   },
   manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    title: "PDFKarlo",
+    statusBarStyle: "default",
+  },
   openGraph: {
     title: "PDFKarlo – Free Online PDF Tools | Merge, Compress & Convert",
     description:
@@ -109,6 +115,15 @@ export const metadata: Metadata = {
 
 const websiteJsonLd = getGlobalSiteJsonLd();
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#ea580c",
+};
+
+const PWA_EARLY_CAPTURE_SCRIPT = `(function(){try{var s=window.__pdfkarloPwa=window.__pdfkarloPwa||{deferredPrompt:null,installed:false};var m=function(){var u=navigator.userAgent||"";var t=navigator.maxTouchPoints||0;var ios=/iphone|ipad|ipod/i.test(u)||(/macintosh/i.test(u)&&t>1);var mob=ios||/android|mobile|tablet|silk|kindle/i.test(u);var w=window.innerWidth||0;return mob?w<1024:w<768;};var st=function(){return navigator.standalone===true||(window.matchMedia&&(window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: minimal-ui)").matches||window.matchMedia("(display-mode: fullscreen)").matches));};window.addEventListener("beforeinstallprompt",function(e){if(!st()&&m()){e.preventDefault();s.deferredPrompt=e;}});window.addEventListener("appinstalled",function(){s.deferredPrompt=null;s.installed=true;});}catch(_){}})();`;
+
 export default function RootLayout({
   children,
 }: {
@@ -121,12 +136,14 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
+        <script dangerouslySetInnerHTML={{ __html: PWA_EARLY_CAPTURE_SCRIPT }} />
       </head>
       <body className="antialiased min-h-screen flex flex-col bg-white text-slate-900 font-sans">
         <WorkspaceUIProvider>
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
+          <PwaInstallPrompt />
         </WorkspaceUIProvider>
       </body>
     </html>
