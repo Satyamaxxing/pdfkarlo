@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { HelpCircle } from "lucide-react";
 import { HOMEPAGE_FAQS } from "@/lib/seoData";
 import { getHomepageFaqJsonLd } from "@/lib/structuredData";
 
@@ -165,10 +164,6 @@ export const HomepageFaqSection: React.FC = () => {
       >
         {/* Fixed FAQ Header inside Box */}
         <div className="text-center max-w-3xl mx-auto pb-5 sm:pb-6 border-b border-slate-100">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-200/80 text-orange-700 text-xs font-bold mb-3">
-            <HelpCircle className="w-3.5 h-3.5 text-orange-600" />
-            <span>Got Questions?</span>
-          </div>
           <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
             Frequently Asked Questions
           </h2>

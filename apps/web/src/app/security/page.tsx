@@ -13,7 +13,6 @@ import {
   Zap,
   Server,
   Layers,
-  Sparkles,
   HelpCircle,
   FileCheck,
   HardDriveDownload,
@@ -71,10 +70,9 @@ export default function SecurityPage() {
       />
       {/* 1. Hero USP Banner */}
       <div className="max-w-4xl mx-auto text-center">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200/80 text-orange-700 text-xs font-bold mb-6">
-          <Sparkles className="w-3.5 h-3.5 text-orange-600" />
-          <span>The Core USP of PDFKarlo</span>
-        </div>
+        <p className="text-orange-700 text-xs font-bold mb-4">
+          The Core USP of PDFKarlo
+        </p>
 
         <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.12]">
           Why In-Browser Processing is the{" "}

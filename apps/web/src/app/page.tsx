@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { Urbanist } from "next/font/google";
 import Link from "next/link";
 import { ToolGrid, RoadmapSection } from "@/components/ToolGrid";
 import { MascotWatermark } from "@/components/MascotWatermark";
@@ -12,6 +13,12 @@ import {
 } from "@/components/TrustBadges";
 import { HomepageFaqSection } from "@/components/HomepageFaqSection";
 import { FeedbackContactSection } from "@/components/FeedbackContactSection";
+
+const urbanistHero = Urbanist({
+  subsets: ["latin"],
+  weight: "800",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -65,10 +72,12 @@ export default function HomePage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 2xl:grid-cols-[minmax(0,5.5fr)_minmax(0,6.5fr)] gap-8 lg:gap-10 xl:gap-12 2xl:gap-16 items-start">
           {/* Left Column: Heading, Intro & Trust Guarantees */}
           <div className="lg:col-span-6 2xl:col-span-1 flex flex-col justify-start pt-1 sm:pt-2 min-w-0">
-            <h1 className="font-heading text-4xl sm:text-5xl lg:text-[3.25rem] xl:text-[3.75rem] 2xl:text-[4.15rem] font-extrabold tracking-tight text-slate-900 leading-[1.08] sm:leading-[1.05]">
+            <h1
+              className={`${urbanistHero.className} text-4xl sm:text-5xl lg:text-[3.25rem] xl:text-[3.75rem] 2xl:text-[4.15rem] font-extrabold tracking-tight text-slate-900 leading-[1.08] sm:leading-[1.05]`}
+            >
               Every tool you need<br />
               <span className="sm:whitespace-nowrap">to work with PDFs,</span><br />
-              <span className="bg-gradient-to-r from-orange-600 via-orange-500 to-amber-600 bg-clip-text text-transparent">
+              <span className="font-heading font-extrabold bg-gradient-to-r from-orange-600 via-orange-500 to-amber-600 bg-clip-text text-transparent">
                 in one place.
               </span>
             </h1>
