@@ -1,5 +1,5 @@
 /* PDFKarlo Lightweight PWA Service Worker */
-const CACHE_VERSION = "pdfkarlo-pwa-v1";
+const CACHE_VERSION = "pdfkarlo-pwa-v2";
 const PRECACHE_ASSETS = [
   "/manifest.json",
   "/icon-192.png",
@@ -50,8 +50,12 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Immutable hashed Next.js static bundles: Cache-First with network fill.
-  if (url.pathname.startsWith("/_next/static/")) {
+  // Immutable hashed Next.js static bundles (production only — dev chunks are unhashed):
+  if (
+    self.location.hostname !== "localhost" &&
+    self.location.hostname !== "127.0.0.1" &&
+    url.pathname.startsWith("/_next/static/")
+  ) {
     event.respondWith(
       caches.match(request).then((cached) => {
         if (cached) return cached;
