@@ -4,12 +4,15 @@ import { Urbanist } from "next/font/google";
 import Link from "next/link";
 import { ToolGrid, RoadmapSection } from "@/components/ToolGrid";
 import { MascotWatermark } from "@/components/MascotWatermark";
-import { ShieldCheck, Cpu, Code2, CheckCircle2, ArrowRight } from "lucide-react";
+import { CheckCircle2, ArrowRight } from "lucide-react";
 import {
   ZeroServerUploadsShieldSvg,
   AllFreeChillBadgeSvg,
   ZeroTrackingVaultLockSvg,
   WhyInBrowserEmblemSvg,
+  MagicByteValidationSvg,
+  InBrowserWorkersSvg,
+  OpenSourceFoundationSvg,
 } from "@/components/TrustBadges";
 import { HomepageFaqSection } from "@/components/HomepageFaqSection";
 import { FeedbackContactSection } from "@/components/FeedbackContactSection";
@@ -212,8 +215,8 @@ export default function HomePage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-orange-300 hover:shadow-md transition-all">
-            <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center text-orange-600 mb-4 border border-orange-100">
-              <ShieldCheck className="w-5 h-5" />
+            <div className="mb-4">
+              <MagicByteValidationSvg className="w-11 h-11 drop-shadow-xs" />
             </div>
             <h3 className="font-bold text-slate-900 mb-2">Magic-Byte Validation</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -222,8 +225,8 @@ export default function HomePage() {
           </div>
 
           <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-orange-300 hover:shadow-md transition-all">
-            <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center text-orange-600 mb-4 border border-orange-100">
-              <Cpu className="w-5 h-5" />
+            <div className="mb-4">
+              <InBrowserWorkersSvg className="w-11 h-11 drop-shadow-xs" />
             </div>
             <h3 className="font-bold text-slate-900 mb-2">In-Browser Web Workers</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -232,8 +235,8 @@ export default function HomePage() {
           </div>
 
           <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-orange-300 hover:shadow-md transition-all">
-            <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center text-orange-600 mb-4 border border-orange-100">
-              <Code2 className="w-5 h-5" />
+            <div className="mb-4">
+              <OpenSourceFoundationSvg className="w-11 h-11 drop-shadow-xs" />
             </div>
             <h3 className="font-bold text-slate-900 mb-2">Permissive Open-Source Foundation</h3>
             <p className="text-xs text-slate-600 leading-relaxed">

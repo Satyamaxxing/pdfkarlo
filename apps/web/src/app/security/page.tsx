@@ -88,15 +88,15 @@ export default function SecurityPage() {
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-xs font-bold text-slate-700">
-          <div className="flex items-center gap-2 px-3 py-1.5 bg-emerald-50 text-emerald-800 rounded-lg">
+          <div className="flex items-center gap-2 text-emerald-800">
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             <span>0 Bytes Uploaded to Any Server</span>
           </div>
-          <div className="flex items-center gap-2 px-3 py-1.5 bg-emerald-50 text-emerald-800 rounded-lg">
+          <div className="flex items-center gap-2 text-emerald-800">
             <WifiOff className="w-4 h-4 text-emerald-600" />
             <span>Works Locally Once Loaded</span>
           </div>
-          <div className="flex items-center gap-2 px-3 py-1.5 bg-emerald-50 text-emerald-800 rounded-lg">
+          <div className="flex items-center gap-2 text-emerald-800">
             <Zap className="w-4 h-4 text-emerald-600" />
             <span>Zero Network Latency</span>
           </div>
