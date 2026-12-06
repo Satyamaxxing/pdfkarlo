@@ -4,6 +4,19 @@ import Image from "next/image";
 import { Clock } from "lucide-react";
 import { FUTURE_TOOLS, getLiveTools } from "@/lib/toolsRegistry";
 
+const MOBILE_SHORT_DESCRIPTIONS: Record<string, string> = {
+  merge: "Combine multiple files",
+  split: "Extract page ranges",
+  rotate: "Fix page orientation",
+  reorder: "Rearrange page order",
+  remove: "Delete unwanted sheets",
+  "pdf-to-word": "Editable .docx files",
+  "word-to-pdf": "Share-ready PDFs",
+  "jpg-to-pdf": "Photos to clean PDF",
+  "pdf-to-jpg": "Export crisp images",
+  compress: "Optimize file size",
+};
+
 export const ToolGrid: React.FC = () => {
   const liveTools = getLiveTools();
 
@@ -36,8 +49,11 @@ export const ToolGrid: React.FC = () => {
               <h3 className="text-sm sm:text-lg font-bold text-slate-900 group-hover:text-orange-600 transition-colors leading-snug">
                 {tool.name}
               </h3>
-              <p className="mt-1 text-[11px] sm:text-sm text-slate-600 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">
-                {tool.description}
+              <p className="mt-1 text-[11px] sm:text-sm text-slate-600 leading-snug sm:leading-relaxed">
+                <span className="sm:hidden">
+                  {MOBILE_SHORT_DESCRIPTIONS[tool.id] ?? tool.footerTag}
+                </span>
+                <span className="hidden sm:inline">{tool.description}</span>
               </p>
             </div>
           </Link>
