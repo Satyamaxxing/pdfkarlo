@@ -8,7 +8,7 @@ export const ToolGrid: React.FC = () => {
   const liveTools = getLiveTools();
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 xl:gap-5">
+    <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:gap-5">
       {liveTools.map((tool, index) => {
         const isLastOdd = index === liveTools.length - 1 && liveTools.length % 2 === 1;
         return (
@@ -18,11 +18,11 @@ export const ToolGrid: React.FC = () => {
             prefetch={false}
             className={`group relative flex ${
               isLastOdd
-                ? "sm:col-span-2 flex-col sm:flex-row sm:items-center sm:gap-4 p-4 sm:p-5"
-                : "flex-col p-4 sm:p-5"
+                ? "col-span-2 flex-row items-center gap-3.5 sm:gap-4 p-3.5 sm:p-5"
+                : "flex-col p-3.5 sm:p-5"
             } bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-lg hover:shadow-orange-500/10 hover:border-orange-500 transition-all duration-200`}
           >
-            <div className="w-12 h-12 sm:w-14 sm:h-14 mb-3 sm:mb-3 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 sm:w-14 sm:h-14 mb-2.5 sm:mb-3 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
               <Image
                 src={tool.iconSrc}
                 alt={tool.name}
@@ -32,11 +32,11 @@ export const ToolGrid: React.FC = () => {
               />
             </div>
 
-            <div>
-              <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-orange-600 transition-colors">
+            <div className="min-w-0">
+              <h3 className="text-sm sm:text-lg font-bold text-slate-900 group-hover:text-orange-600 transition-colors leading-snug">
                 {tool.name}
               </h3>
-              <p className="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <p className="mt-1 text-[11px] sm:text-sm text-slate-600 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">
                 {tool.description}
               </p>
             </div>
