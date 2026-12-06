@@ -62,7 +62,7 @@ export default function HomePage() {
       <section id="tools" className="pb-12 scroll-mt-20 relative max-sm:overflow-x-clip">
         {/* Ambient Brand Mascot Background Watermark (Simple, Clean, Breathable) */}
         <div
-          className="block absolute -top-4 sm:-top-12 lg:-top-10 left-1/2 sm:left-[48%] lg:left-[44%] 2xl:left-[43%] -translate-x-1/2 w-[300px] min-[400px]:w-[360px] sm:w-[640px] lg:w-[740px] xl:w-[820px] 2xl:w-[900px] aspect-square pointer-events-none select-none -z-10"
+          className="block absolute top-48 sm:-top-12 lg:-top-10 left-1/2 sm:left-[48%] lg:left-[44%] 2xl:left-[43%] -translate-x-1/2 w-[300px] min-[400px]:w-[360px] sm:w-[640px] lg:w-[740px] xl:w-[820px] 2xl:w-[900px] aspect-square pointer-events-none select-none -z-10"
           style={{ opacity: 0.12 }}
           aria-hidden="true"
         >
