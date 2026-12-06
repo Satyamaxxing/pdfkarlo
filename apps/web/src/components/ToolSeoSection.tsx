@@ -6,7 +6,6 @@ import {
   Cpu,
   Lock,
   CheckCircle2,
-  HelpCircle,
   FileText,
   ArrowRight,
   Zap,
@@ -246,34 +245,32 @@ export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({ data }) => {
 
       {/* 4. Frequently Asked Questions (FAQ) */}
       <section className="mb-14 sm:mb-20">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-200/80 text-orange-700 text-xs font-bold mb-3">
-            <HelpCircle className="w-3.5 h-3.5 text-orange-600" />
-            <span>Got Questions?</span>
+        <div className="max-w-5xl 2xl:max-w-6xl mx-auto rounded-2xl sm:rounded-3xl border-2 border-orange-200/90 bg-white/95 shadow-sm p-5 sm:p-8 lg:p-10">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              Frequently Asked Questions
+            </h2>
+            <p className="mt-2 text-sm text-slate-600">
+              Clear, honest answers about {data.toolName}, privacy guarantees, and performance limits.
+            </p>
           </div>
-          <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Frequently Asked Questions
-          </h2>
-          <p className="mt-2 text-sm text-slate-600">
-            Clear, honest answers about {data.toolName}, privacy guarantees, and performance limits.
-          </p>
-        </div>
 
-        <div className="max-w-5xl 2xl:max-w-6xl mx-auto space-y-4">
-          {data.faqs.map((faq, idx) => (
-            <div
-              key={idx}
-              className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-2xs"
-            >
-              <h3 className="font-bold text-sm sm:text-base text-slate-900 mb-2 flex items-start gap-2.5">
-                <span className="text-orange-600 font-extrabold">Q.</span>
-                <span>{faq.question}</span>
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pl-5">
-                {faq.answer}
-              </p>
-            </div>
-          ))}
+          <div className="space-y-4">
+            {data.faqs.map((faq, idx) => (
+              <div
+                key={idx}
+                className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:border-orange-200 transition-colors"
+              >
+                <h3 className="font-bold text-sm sm:text-base text-slate-900 mb-2 flex items-start gap-2.5">
+                  <span className="text-orange-600 font-extrabold">Q.</span>
+                  <span>{faq.question}</span>
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pl-5">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
