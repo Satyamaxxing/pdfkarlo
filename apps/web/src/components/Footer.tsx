@@ -28,7 +28,7 @@ export const Footer: React.FC = () => {
         />
       </div>
 
-      <div className="pdfkarlo-container pt-4 pb-10">
+      <div className="pdfkarlo-container pt-4 pb-24 sm:pb-10">
         {/* Crawlable Footer Navigation Columns */}
         <nav aria-label="Footer navigation" className="pt-8 pb-10 border-t border-slate-200/90 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 text-xs">
           {/* Brand Info */}
@@ -113,15 +113,15 @@ export const Footer: React.FC = () => {
         </nav>
 
         {/* Bottom Copyright & Creator Attribution */}
-        <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs text-slate-500 text-center sm:text-left">
           <p>© {new Date().getFullYear()} PDFKarlo. Official web platform: <a href="https://pdfkarlo.pages.dev/" className="underline hover:text-orange-600">pdfkarlo.pages.dev</a>. All document processing is strictly browser-local.</p>
           <p className="text-slate-500 flex-shrink-0">
             Built by{" "}
             <a
-              href="https://www.satyamaxxing.in/"
+              href="https://www.google.com/search?q=satyamaxxing"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Visit Satyam Kumar (Satyamaxxing) portfolio"
+              aria-label="Search satyamaxxing on Google"
               className="font-semibold text-slate-900 underline decoration-slate-300 underline-offset-4 hover:text-orange-600 hover:decoration-orange-500 transition-colors"
             >
               satyamaxxing
