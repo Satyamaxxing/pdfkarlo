@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Metadata } from "next";
+import { Inter } from "next/font/google";
 import {
   ShieldCheck,
   Cpu,
@@ -53,6 +54,12 @@ export const metadata: Metadata = {
   },
 };
 
+const securityAccentFont = Inter({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+});
+
 const securityJsonLd = buildWebPageJsonLd({
   path: "/security/",
   name: "Why In-Browser? — PDFKarlo Privacy & Architecture",
@@ -70,7 +77,7 @@ export default function SecurityPage() {
       />
       {/* 1. Hero USP Banner */}
       <div className="max-w-4xl mx-auto text-center">
-        <p className="text-orange-700 text-xs font-bold mb-4">
+        <p className={`${securityAccentFont.className} text-orange-700 text-xs sm:text-sm font-semibold tracking-tight mb-4`}>
           The Core USP of PDFKarlo
         </p>
 
@@ -87,7 +94,7 @@ export default function SecurityPage() {
           <strong className="text-slate-900 font-semibold">100% of the processing happens directly on your device.</strong>
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-xs font-bold text-slate-700">
+        <div className={`${securityAccentFont.className} mt-8 flex flex-wrap items-center justify-center gap-4 text-xs sm:text-[13px] font-semibold text-slate-700`}>
           <div className="flex items-center gap-2 text-emerald-800">
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             <span>0 Bytes Uploaded to Any Server</span>
@@ -118,11 +125,14 @@ export default function SecurityPage() {
           {/* Traditional Cloud Service (The Flawed Way) */}
           <div className="p-6 sm:p-8 rounded-3xl bg-slate-50/80 border border-slate-200/90 flex flex-col justify-between relative overflow-hidden">
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-slate-200 mb-6">
-                <span className="text-xs font-bold uppercase tracking-wider text-rose-600 bg-rose-50 px-3 py-1 rounded-full border border-rose-200">
-                  Traditional Online PDF Tools (Smallpdf, iLovePDF, etc.)
-                </span>
-                <XCircle className="w-5 h-5 text-rose-500" />
+              <div className="flex items-center justify-between gap-3 pb-4 border-b border-slate-200 mb-6">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className="w-2 h-2 rounded-full bg-rose-500 flex-shrink-0" aria-hidden="true" />
+                  <h3 className={`${securityAccentFont.className} text-xs sm:text-sm font-bold tracking-tight text-slate-800`}>
+                    Traditional Online PDF Tools (Smallpdf, iLovePDF, etc.)
+                  </h3>
+                </div>
+                <XCircle className="w-5 h-5 text-rose-500 flex-shrink-0" />
               </div>
 
               <div className="space-y-4">
@@ -173,11 +183,14 @@ export default function SecurityPage() {
           {/* PDFKarlo Architecture (The Privacy-First Way) */}
           <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-orange-50/50 via-white to-amber-50/30 border-2 border-orange-500/80 shadow-md shadow-orange-500/5 flex flex-col justify-between relative overflow-hidden">
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-orange-200/80 mb-6">
-                <span className="text-xs font-bold uppercase tracking-wider text-orange-700 bg-orange-100/80 px-3 py-1 rounded-full border border-orange-300">
-                  PDFKarlo Client-Side Engine
-                </span>
-                <ShieldCheck className="w-6 h-6 text-emerald-600" />
+              <div className="flex items-center justify-between gap-3 pb-4 border-b border-orange-200/80 mb-6">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className="w-2 h-2 rounded-full bg-orange-600 flex-shrink-0" aria-hidden="true" />
+                  <h3 className={`${securityAccentFont.className} text-xs sm:text-sm font-bold tracking-tight text-orange-700`}>
+                    PDFKarlo Client-Side Engine
+                  </h3>
+                </div>
+                <ShieldCheck className="w-5 h-5 text-emerald-600 flex-shrink-0" />
               </div>
 
               <div className="space-y-4">
