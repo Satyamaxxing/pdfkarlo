@@ -236,7 +236,7 @@ export const PwaInstallPrompt: React.FC = () => {
       aria-labelledby="pwa-install-heading"
       aria-describedby="pwa-install-desc"
       data-install-mode={activeMode}
-      className="fixed inset-x-0 bottom-0 z-40 px-3 sm:px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pointer-events-none"
+      className="fixed inset-x-0 bottom-[4.25rem] md:bottom-0 z-40 px-3 sm:px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pointer-events-none"
     >
       <div
         className={`max-w-md mx-auto pointer-events-auto rounded-3xl bg-white/95 backdrop-blur-md border border-orange-200/90 shadow-2xl shadow-slate-900/15 p-4 ${
