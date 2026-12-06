@@ -77,7 +77,7 @@ export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({ data }) => {
     LIVE_TOOLS.find((tool) => tool.id === data.toolId)?.name ?? data.toolName;
 
   return (
-    <div className="mt-32 sm:mt-64 lg:mt-[28rem] pt-14 sm:pt-16 border-t border-slate-200/90 text-slate-800">
+    <div className="mt-52 sm:mt-64 lg:mt-[28rem] pt-14 sm:pt-16 border-t border-slate-200/90 text-slate-800">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
@@ -135,7 +135,7 @@ export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({ data }) => {
       <section className="mb-14 sm:mb-20 rounded-3xl bg-slate-50/70 border border-slate-200/90 p-6 sm:p-10 lg:p-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+            <div className="inline-flex items-center gap-1.5 text-emerald-700 text-xs font-bold">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
               <span>Zero Server Upload Guarantee</span>
             </div>
