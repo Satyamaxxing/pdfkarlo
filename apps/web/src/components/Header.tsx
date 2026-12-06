@@ -185,12 +185,12 @@ export const Header: React.FC = () => {
         <div className="flex items-center gap-3 sm:gap-4">
           <Link
             href="/security"
-            className="flex items-center gap-2.5 sm:gap-3 pl-3 sm:pl-5 sm:border-l sm:border-slate-200 group transition-all"
+            className="flex items-center gap-1.5 sm:gap-3 pl-2 sm:pl-5 sm:border-l sm:border-slate-200 group transition-all"
             title="All PDF processing happens locally in your browser with zero server uploads"
           >
-            <SecurityShieldIcon className="w-8 h-8 sm:w-10 sm:h-10 flex-shrink-0 drop-shadow-sm group-hover:scale-105 transition-transform" />
+            <SecurityShieldIcon className="w-5 h-5 sm:w-10 sm:h-10 flex-shrink-0 drop-shadow-sm group-hover:scale-105 transition-transform" />
             <div className="flex flex-col text-left">
-              <span className="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 group-hover:text-orange-600 transition-colors leading-tight">
+              <span className="text-[11px] sm:text-base font-extrabold tracking-tight text-slate-900 group-hover:text-orange-600 transition-colors leading-tight">
                 100% In-Browser Privacy
               </span>
               <span className="text-[11px] sm:text-xs text-slate-500 font-semibold tracking-tight hidden sm:inline mt-0.5">
