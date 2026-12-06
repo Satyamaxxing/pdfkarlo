@@ -421,3 +421,108 @@ export const AllFreeChillBadgeSvg: React.FC<{ className?: string }> = ({
     />
   </svg>
 );
+
+/**
+ * Custom SVG 5: Magic-Byte Validation (Layered binary shield with verified check)
+ */
+export const MagicByteValidationSvg: React.FC<{ className?: string }> = ({
+  className = "w-11 h-11",
+}) => (
+  <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
+    <defs>
+      <linearGradient id="mbvBg" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#FFF7ED" />
+        <stop offset="100%" stopColor="#FFEDD5" />
+      </linearGradient>
+      <linearGradient id="mbvShield" x1="12" y1="9" x2="36" y2="39" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#FB923C" />
+        <stop offset="55%" stopColor="#EA580C" />
+        <stop offset="100%" stopColor="#C2410C" />
+      </linearGradient>
+    </defs>
+    <rect x="3" y="3" width="42" height="42" rx="12" fill="url(#mbvBg)" stroke="#FED7AA" strokeWidth="1.5" />
+    <path
+      d="M24 9.5L13 14.2V23.2C13 30.4 17.7 36.8 24 38.8C30.3 36.8 35 30.4 35 23.2V14.2L24 9.5Z"
+      fill="url(#mbvShield)"
+    />
+    <path
+      d="M24 12.2L15.6 15.8V23C15.6 28.7 19.2 33.9 24 35.7C28.8 33.9 32.4 28.7 32.4 23V15.8L24 12.2Z"
+      stroke="#FFFFFF"
+      strokeOpacity="0.35"
+      strokeWidth="1.2"
+    />
+    <path
+      d="M19.4 24.1L22.5 27.2L28.8 20.8"
+      stroke="#FFFFFF"
+      strokeWidth="2.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+/**
+ * Custom SVG 6: In-Browser Web Workers (Multi-pin processor with glowing orange core)
+ */
+export const InBrowserWorkersSvg: React.FC<{ className?: string }> = ({
+  className = "w-11 h-11",
+}) => (
+  <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
+    <defs>
+      <linearGradient id="ibwBg" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#FFF7ED" />
+        <stop offset="100%" stopColor="#FFEDD5" />
+      </linearGradient>
+      <linearGradient id="ibwCore" x1="15" y1="15" x2="33" y2="33" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#FB923C" />
+        <stop offset="100%" stopColor="#EA580C" />
+      </linearGradient>
+    </defs>
+    <rect x="3" y="3" width="42" height="42" rx="12" fill="url(#ibwBg)" stroke="#FED7AA" strokeWidth="1.5" />
+    <g stroke="#EA580C" strokeWidth="2" strokeLinecap="round">
+      <line x1="18" y1="9" x2="18" y2="12.5" />
+      <line x1="24" y1="9" x2="24" y2="12.5" />
+      <line x1="30" y1="9" x2="30" y2="12.5" />
+      <line x1="18" y1="35.5" x2="18" y2="39" />
+      <line x1="24" y1="35.5" x2="24" y2="39" />
+      <line x1="30" y1="35.5" x2="30" y2="39" />
+      <line x1="9" y1="18" x2="12.5" y2="18" />
+      <line x1="9" y1="24" x2="12.5" y2="24" />
+      <line x1="9" y1="30" x2="12.5" y2="30" />
+      <line x1="35.5" y1="18" x2="39" y2="18" />
+      <line x1="35.5" y1="24" x2="39" y2="24" />
+      <line x1="35.5" y1="30" x2="39" y2="30" />
+    </g>
+    <rect x="13" y="13" width="22" height="22" rx="5" fill="#0F172A" />
+    <rect x="17" y="17" width="14" height="14" rx="3" fill="url(#ibwCore)" />
+    <circle cx="24" cy="24" r="2.6" fill="#FFFFFF" />
+  </svg>
+);
+
+/**
+ * Custom SVG 7: Permissive Open-Source Foundation (Layered code window with crisp brackets)
+ */
+export const OpenSourceFoundationSvg: React.FC<{ className?: string }> = ({
+  className = "w-11 h-11",
+}) => (
+  <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
+    <defs>
+      <linearGradient id="osfBg" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#FFF7ED" />
+        <stop offset="100%" stopColor="#FFEDD5" />
+      </linearGradient>
+      <linearGradient id="osfBar" x1="11" y1="12" x2="37" y2="18" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#FB923C" />
+        <stop offset="100%" stopColor="#EA580C" />
+      </linearGradient>
+    </defs>
+    <rect x="3" y="3" width="42" height="42" rx="12" fill="url(#osfBg)" stroke="#FED7AA" strokeWidth="1.5" />
+    <rect x="10.5" y="12" width="27" height="24" rx="4.5" fill="#FFFFFF" stroke="#0F172A" strokeWidth="1.8" />
+    <path d="M10.5 16.5C10.5 14.0147 12.5147 12 15 12H33C35.4853 12 37.5 14.0147 37.5 16.5V18.5H10.5V16.5Z" fill="url(#osfBar)" />
+    <circle cx="15" cy="15.3" r="1.1" fill="#FFFFFF" />
+    <circle cx="18.5" cy="15.3" r="1.1" fill="#FFFFFF" />
+    <path d="M19.5 23.5L15.8 27L19.5 30.5" stroke="#0F172A" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M28.5 23.5L32.2 27L28.5 30.5" stroke="#0F172A" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M25.4 22.5L22.6 31.5" stroke="#EA580C" strokeWidth="2.2" strokeLinecap="round" />
+  </svg>
+);
