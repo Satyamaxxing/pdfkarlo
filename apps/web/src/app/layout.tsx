@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WorkspaceUIProvider } from "@/components/WorkspaceUIContext";
 import { PwaInstallPrompt } from "@/components/PwaInstallPrompt";
+import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { getGlobalSiteJsonLd } from "@/lib/structuredData";
 
 const outfit = Outfit({
@@ -141,9 +142,10 @@ export default function RootLayout({
       <body className="antialiased min-h-screen flex flex-col bg-white text-slate-900 font-sans">
         <WorkspaceUIProvider>
           <Header />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 pb-16 md:pb-0">{children}</main>
           <Footer />
           <PwaInstallPrompt />
+          <MobileBottomNav />
         </WorkspaceUIProvider>
       </body>
     </html>

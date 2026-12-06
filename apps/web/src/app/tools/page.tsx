@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowLeft, ShieldCheck } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { AllToolsCatalog } from "@/components/AllToolsCatalog";
 
 export default function AllToolsPage() {
@@ -21,11 +21,6 @@ export default function AllToolsPage() {
           <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl">
             Every PDF and document utility runs 100% locally inside your browser with zero server uploads, no accounts, and up to 100 MB per file.
           </p>
-        </div>
-
-        <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-orange-50 border border-orange-200/80 text-xs font-bold text-orange-700 self-start sm:self-auto">
-          <ShieldCheck className="w-4 h-4 text-orange-600 flex-shrink-0" />
-          <span>100% In-Browser Processing</span>
         </div>
       </div>
 
