@@ -192,7 +192,7 @@ export default function HomePage() {
               href="/security"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-orange-600 text-white font-bold text-xs sm:text-sm hover:bg-orange-700 transition-colors shadow-xs group"
             >
-              <span>Explore our 100% in-browser USP &amp; architecture</span>
+              <span>Explore our USP</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
