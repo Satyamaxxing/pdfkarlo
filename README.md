@@ -11,6 +11,7 @@
 - **Live Production URL:** [https://pdfkarlo.pages.dev](https://pdfkarlo.pages.dev)
 - **Deployment Platform:** Cloudflare Pages Free Tier
 - **Processing Architecture:** 100% Client-Side Web Workers (`pdf-lib` + `pdfjs-dist`)
+- **Offline & PWA Support:** Installable Progressive Web App with local asset caching
 
 ---
 
