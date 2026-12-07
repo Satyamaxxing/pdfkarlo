@@ -110,7 +110,10 @@ export const metadata: Metadata = {
     images: ["/og-image.png"],
   },
   verification: {
-    google: "4hQ2uYZnWEouMs7JNYwRKdUxcIMJrXQDgVW9dvwhY0w",
+    google: [
+      "4hQ2uYZnWEouMs7JNYwRKdUxcIMJrXQDgVW9dvwhY0w",
+      "h550btjzqrUZ7aCgFw5RkfICkdl_V9QV__y-u-u8nX8",
+    ],
   },
 };
 
