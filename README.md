@@ -48,6 +48,7 @@ Unlike traditional cloud PDF services that upload your confidential documents to
 5. **Browser Compatibility:** Works across modern Chromium (Chrome, Edge, Brave), Firefox, and Safari browsers on desktop and mobile.
 6. **Zero Telemetry:** No analytics trackers, document fingerprinting, or background file telemetry.
 7. **Mobile-First Controls:** Responsive 2-column tool grid, bottom navigation bar, and touch-friendly page cards.
+8. **Ephemeral Memory Lifecycle:** Object URLs and canvas buffers are explicitly revoked/cleared after download or preview close.
 
 ```
 +-------------------------------------------------------------------------+
