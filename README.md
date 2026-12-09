@@ -102,7 +102,7 @@ Unlike traditional cloud PDF services that upload your confidential documents to
 │   ├── web/                       # Next.js 15 Browser-Based PDF Application
 │   │   ├── public/                # Static assets & pdf.worker.min.mjs
 │   │   ├── src/
-│   │   │   ├── app/               # Routes: /, /merge, /split, /rotate, /reorder, /remove
+│   │   │   ├── app/               # Routes: /, /merge, /split, /rotate, /reorder, /remove, /security
 │   │   │   ├── components/        # FileUploadZone, JobProgressBar, workspace components
 │   │   │   │   └── workspace/     # WorkspaceHeader, PdfPageGrid, PdfThumbnailCard, PagePreviewModal
 │   │   │   └── lib/pdf/           # clientPdfService, thumbnailService, types
