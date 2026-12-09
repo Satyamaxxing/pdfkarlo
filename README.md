@@ -1,4 +1,4 @@
-# PDFKarlo — Privacy-First Browser-Based PDF Toolkit
+﻿# PDFKarlo — Privacy-First Browser-Based PDF Toolkit
 
 [![Production](https://img.shields.io/badge/Production-Live%20on%20Cloudflare%20Pages-22c55e?style=flat-square)](https://pdfkarlo.pages.dev)
 [![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
@@ -45,6 +45,7 @@ Unlike traditional cloud PDF services that upload your confidential documents to
 2. **Local Worker Rasterization:** Real page previews are rendered locally using `pdfjs-dist` (v4.10.38) via a dedicated Web Worker (`/pdf.worker.min.mjs`) rendering to HTML5 `<canvas>`.
 3. **Memory Safeguards:** A bounded LRU cache (150 entries max), concurrency limiter (2 concurrent renders), and explicit canvas cleanup (`canvas.width = 0; canvas.height = 0`) prevent browser tab crashes.
 4. **Encryption Safety:** Password-protected PDFs are detected during client inspection and cleanly rejected with clear messaging—never bypassing encryption or compromising security.
+5. **Browser Compatibility:** Works across modern Chromium (Chrome, Edge, Brave), Firefox, and Safari browsers on desktop and mobile.
 
 ```
 +-------------------------------------------------------------------------+
