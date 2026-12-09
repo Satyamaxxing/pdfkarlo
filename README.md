@@ -53,6 +53,7 @@ Unlike traditional cloud PDF services that upload your confidential documents to
 10. **Open Source:** Full source code is publicly auditable on GitHub.
 11. **Static Edge Delivery:** Served globally as static HTML/JS/CSS via Cloudflare Pages.
 12. **Deterministic Output:** Client-side PDF assembly preserves original page dimensions and vector text where applicable.
+13. **Zero Cold Starts:** No backend spin-up delays—tools are ready as soon as the page loads.
 
 ```
 +-------------------------------------------------------------------------+
