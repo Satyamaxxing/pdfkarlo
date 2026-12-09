@@ -56,6 +56,7 @@ Unlike traditional cloud PDF services that upload your confidential documents to
 13. **Zero Cold Starts:** No backend spin-up delays—tools are ready as soon as the page loads.
 14. **Instant Reset:** Clear loaded files and start a fresh batch in one click.
 15. **Accessible UI:** Keyboard-navigable controls and high-contrast status indicators.
+16. **Lightweight Bundle:** Minimal runtime dependencies for fast initial page load.
 
 ```
 +-------------------------------------------------------------------------+
