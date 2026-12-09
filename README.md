@@ -46,6 +46,7 @@ Unlike traditional cloud PDF services that upload your confidential documents to
 3. **Memory Safeguards:** A bounded LRU cache (150 entries max), concurrency limiter (2 concurrent renders), and explicit canvas cleanup (`canvas.width = 0; canvas.height = 0`) prevent browser tab crashes.
 4. **Encryption Safety:** Password-protected PDFs are detected during client inspection and cleanly rejected with clear messaging—never bypassing encryption or compromising security.
 5. **Browser Compatibility:** Works across modern Chromium (Chrome, Edge, Brave), Firefox, and Safari browsers on desktop and mobile.
+6. **Zero Telemetry:** No analytics trackers, document fingerprinting, or background file telemetry.
 
 ```
 +-------------------------------------------------------------------------+
