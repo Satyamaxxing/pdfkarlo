@@ -49,6 +49,7 @@ Unlike traditional cloud PDF services that upload your confidential documents to
 6. **Zero Telemetry:** No analytics trackers, document fingerprinting, or background file telemetry.
 7. **Mobile-First Controls:** Responsive 2-column tool grid, bottom navigation bar, and touch-friendly page cards.
 8. **Ephemeral Memory Lifecycle:** Object URLs and canvas buffers are explicitly revoked/cleared after download or preview close.
+9. **No Account Required:** Every tool is immediately usable without sign-ups, emails, or paywalls.
 
 ```
 +-------------------------------------------------------------------------+
