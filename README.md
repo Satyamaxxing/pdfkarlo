@@ -9,6 +9,7 @@
 > **PDFKarlo** is a fast, free, and privacy-first PDF utility suite engineered to process documents entirely in the user's browser. PDF documents and thumbnails never leave your device.
 
 - **Live Production URL:** [https://pdfkarlo.pages.dev](https://pdfkarlo.pages.dev)
+- **Security Architecture:** [https://pdfkarlo.pages.dev/security](https://pdfkarlo.pages.dev/security)
 - **Deployment Platform:** Cloudflare Pages Free Tier
 - **Processing Architecture:** 100% Client-Side Web Workers (`pdf-lib` + `pdfjs-dist`)
 - **Offline & PWA Support:** Installable Progressive Web App with local asset caching
