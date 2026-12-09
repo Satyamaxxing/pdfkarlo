@@ -184,6 +184,12 @@ pytest tests/ -v
 
 All 75 unit and integration tests will execute against the backend engine.
 
+### TypeScript Type Checking
+
+```bash
+.\apps\web\node_modules\.bin\tsc.cmd -p apps/web/tsconfig.json --noEmit
+```
+
 ---
 
 ## 6. License
