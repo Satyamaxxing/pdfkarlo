@@ -51,6 +51,7 @@ Unlike traditional cloud PDF services that upload your confidential documents to
 8. **Ephemeral Memory Lifecycle:** Object URLs and canvas buffers are explicitly revoked/cleared after download or preview close.
 9. **No Account Required:** Every tool is immediately usable without sign-ups, emails, or paywalls.
 10. **Open Source:** Full source code is publicly auditable on GitHub.
+11. **Static Edge Delivery:** Served globally as static HTML/JS/CSS via Cloudflare Pages.
 
 ```
 +-------------------------------------------------------------------------+
