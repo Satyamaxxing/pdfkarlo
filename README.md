@@ -146,7 +146,7 @@ npm install
 npm run dev
 ```
 
-Visit `http://localhost:3000` to test the tools locally.
+Visit `http://localhost:3000` to test the tools locally (or run `npm --prefix apps/web run dev` from the repository root).
 
 ### Building for Static Export
 
