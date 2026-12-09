@@ -100,7 +100,7 @@ Unlike traditional cloud PDF services that upload your confidential documents to
 ├── .github/workflows/             # CI workflow configurations
 ├── apps/
 │   ├── web/                       # Next.js 15 Browser-Based PDF Application
-│   │   ├── public/                # Static assets & pdf.worker.min.mjs
+│   │   ├── public/                # Static assets, PWA manifest/sw.js & pdf.worker.min.mjs
 │   │   ├── src/
 │   │   │   ├── app/               # Routes: /, /merge, /split, /rotate, /reorder, /remove, /security
 │   │   │   ├── components/        # FileUploadZone, JobProgressBar, workspace components
