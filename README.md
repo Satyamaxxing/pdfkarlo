@@ -157,6 +157,12 @@ npm run build
 
 The static HTML/JS/CSS output will be generated in `apps/web/out/`.
 
+### Deploying to Cloudflare Pages
+
+```bash
+.\apps\web\node_modules\.bin\wrangler.cmd pages deploy apps/web/out --project-name=pdfkarlo --branch=main
+```
+
 ### Running Python Backend Tests
 
 ```bash
