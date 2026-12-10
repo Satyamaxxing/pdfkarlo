@@ -57,6 +57,7 @@ Unlike traditional cloud PDF services that upload your confidential documents to
 14. **Instant Reset:** Clear loaded files and start a fresh batch in one click.
 15. **Accessible UI:** Keyboard-navigable controls and high-contrast status indicators.
 16. **Lightweight Bundle:** Minimal runtime dependencies for fast initial page load.
+17. **No Watermarks:** Downloaded PDFs, Word docs, and images remain 100% watermark-free.
 
 ```
 +-------------------------------------------------------------------------+
