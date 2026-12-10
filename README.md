@@ -58,6 +58,7 @@ Unlike traditional cloud PDF services that upload your confidential documents to
 15. **Accessible UI:** Keyboard-navigable controls and high-contrast status indicators.
 16. **Lightweight Bundle:** Minimal runtime dependencies for fast initial page load.
 17. **No Watermarks:** Downloaded PDFs, Word docs, and images remain 100% watermark-free.
+18. **Batch Processing:** Multi-file workflows support drag-and-drop reordering before export.
 
 ```
 +-------------------------------------------------------------------------+
