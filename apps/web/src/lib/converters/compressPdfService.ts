@@ -1,3 +1,4 @@
+﻿// Client-side PDF compression service using in-place image recompression.
 /**
  * Browser-Local PDF Compression & Optimization Engine
  *
