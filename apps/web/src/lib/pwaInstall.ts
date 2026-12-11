@@ -1,3 +1,4 @@
+﻿// Client-side PWA installation prompt and service worker registration helpers.
 export interface BeforeInstallPromptEvent extends Event {
   readonly platforms: string[];
   readonly userChoice: Promise<{
