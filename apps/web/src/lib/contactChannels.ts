@@ -1,3 +1,4 @@
+﻿// Contact and support channel definitions for PDFKarlo.
 export interface ContactChannel {
   id: string;
   platform: string;
