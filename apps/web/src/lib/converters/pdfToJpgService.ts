@@ -1,3 +1,4 @@
+﻿// Client-side PDF-to-JPG rasterization service using pdfjs-dist.
 /**
  * Browser-Local PDF to JPG Conversion Engine
  * Powered by Mozilla pdfjs-dist (via PdfThumbnailService worker) + pdf-lib validation + JSZip.
