@@ -1,3 +1,4 @@
+﻿// Registry of all 10 client-side PDF, Word, and image tools.
 /**
  * Central Tool Registry for PDFKarlo
  * Single source of truth for functional tools, upcoming roadmap items,
