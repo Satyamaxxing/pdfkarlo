@@ -1,3 +1,4 @@
+﻿// Client-side JPG-to-PDF assembly service with EXIF auto-orientation.
 /**
  * Browser-Local JPG to PDF Conversion Service
  * - Enforces strict JPG/JPEG format checking (magic bytes FF D8 FF + decode validation).
