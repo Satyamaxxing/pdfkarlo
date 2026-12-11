@@ -1,3 +1,4 @@
+﻿// JSON-LD structured data builders for search engine rich results.
 import type { FaqItem } from "@/components/ToolSeoSection";
 import type { LiveToolDefinition } from "@/lib/toolsRegistry";
 
