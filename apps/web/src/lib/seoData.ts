@@ -1,3 +1,4 @@
+﻿// Centralized SEO metadata, FAQ entries, and route descriptions.
 import { ToolSeoData, RelatedToolItem, FaqItem } from "@/components/ToolSeoSection";
 import { getLiveToolById, LiveToolId } from "@/lib/toolsRegistry";
 
