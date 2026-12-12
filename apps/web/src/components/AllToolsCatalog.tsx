@@ -1,3 +1,4 @@
+﻿// Full catalog of all 10 client-side PDF tools.
 "use client";
 
 import React from "react";
