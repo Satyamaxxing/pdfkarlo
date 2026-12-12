@@ -1,3 +1,4 @@
+﻿// SEO content block detailing tool capabilities and privacy.
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
