@@ -1,3 +1,4 @@
+﻿// Custom SVG trust badges highlighting local-only execution.
 import React from "react";
 
 export const ZeroServerUploadsShieldSvg: React.FC<{ className?: string }> = ({
