@@ -1,3 +1,4 @@
+﻿// Top navigation header with privacy badge and tool menu.
 "use client";
 
 import React, { useState, useEffect } from "react";
