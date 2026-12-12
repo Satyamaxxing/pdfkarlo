@@ -1,3 +1,4 @@
+﻿// Drag-and-drop file input zone with client-side size validation.
 "use client";
 
 import React, { useRef, useState } from "react";
