@@ -62,6 +62,7 @@ Unlike traditional cloud PDF services that upload your confidential documents to
 19. **Instant Previews:** Page thumbnails render progressively in the browser without waiting for server round-trips.
 20. **Clean URLs:** Dedicated static routes for every tool and architecture overview.
 21. **Consistent Typography:** Self-hosted Google Fonts (Outfit, Plus Jakarta Sans, Inter) for fast, offline-ready rendering.
+22. **Zero Tracking:** No third-party cookies, fingerprinting, or behavioral analytics.
 
 ```
 +-------------------------------------------------------------------------+
