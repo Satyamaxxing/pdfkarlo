@@ -1,3 +1,4 @@
+﻿// Fixed mobile bottom navigation bar for quick route switching.
 "use client";
 
 import React from "react";
