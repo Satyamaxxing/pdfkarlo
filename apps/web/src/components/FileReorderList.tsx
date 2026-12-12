@@ -1,3 +1,4 @@
+﻿// Drag-and-drop file reordering list for multi-file PDF workflows.
 "use client";
 
 import React from "react";
