@@ -1,3 +1,4 @@
+﻿// Collapsible FAQ section answering common privacy and tool questions.
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
