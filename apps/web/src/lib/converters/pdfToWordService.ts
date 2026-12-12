@@ -1,3 +1,4 @@
+﻿// Client-side PDF-to-Word (.docx) conversion service.
 /**
  * Client-Side PDF to Word (.pdf -> .docx) Conversion Engine
  *
