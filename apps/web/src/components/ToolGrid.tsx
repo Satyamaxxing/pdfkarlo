@@ -1,3 +1,4 @@
+﻿// Responsive tool grid for desktop and mobile homepages.
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
