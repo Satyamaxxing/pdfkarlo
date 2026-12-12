@@ -1,3 +1,4 @@
+﻿// Progress indicator for local browser-side document processing.
 "use client";
 
 import React from "react";
