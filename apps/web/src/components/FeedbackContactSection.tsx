@@ -1,3 +1,4 @@
+﻿// Feedback and contact section for user bug reports and ideas.
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
