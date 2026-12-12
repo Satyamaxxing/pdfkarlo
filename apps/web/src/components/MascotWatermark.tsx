@@ -1,3 +1,4 @@
+﻿// Subtle background mascot watermark for the hero section.
 "use client";
 
 import React, { useEffect, useRef } from "react";
