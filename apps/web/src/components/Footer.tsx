@@ -1,3 +1,4 @@
+﻿// Site footer with tool links, platform info, and attribution.
 "use client";
 
 import React from "react";
