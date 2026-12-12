@@ -1,3 +1,4 @@
+﻿// Custom install prompt banner for PWA-capable browsers.
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
