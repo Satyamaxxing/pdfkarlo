@@ -1,3 +1,4 @@
+﻿// JPG to PDF route: bundle images into a clean PDF.
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
