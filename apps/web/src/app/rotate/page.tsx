@@ -1,3 +1,4 @@
+﻿// Rotate PDF route: adjust page orientation client-side.
 "use client";
 
 import React, { useState, useEffect } from "react";
