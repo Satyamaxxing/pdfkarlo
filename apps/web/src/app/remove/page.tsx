@@ -1,3 +1,4 @@
+﻿// Remove PDF pages route: delete unwanted sheets locally.
 "use client";
 
 import React, { useState, useMemo, useEffect } from "react";
