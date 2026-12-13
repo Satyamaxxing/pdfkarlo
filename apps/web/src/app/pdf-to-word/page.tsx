@@ -1,3 +1,4 @@
+﻿// PDF to Word route: local .docx extraction in browser.
 "use client";
 
 import React, { useState, useEffect } from "react";
