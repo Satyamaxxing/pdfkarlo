@@ -1,3 +1,4 @@
+﻿// PDF to JPG route: render pages to crisp images locally.
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
