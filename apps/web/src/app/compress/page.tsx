@@ -1,3 +1,4 @@
+﻿// Compress PDF route: optimize file size in browser RAM.
 "use client";
 
 import React, { useState, useEffect, useRef, useMemo } from "react";
