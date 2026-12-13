@@ -1,3 +1,4 @@
+﻿// Word to PDF route: convert .docx files locally in browser.
 "use client";
 
 import React, { useState, useEffect } from "react";
