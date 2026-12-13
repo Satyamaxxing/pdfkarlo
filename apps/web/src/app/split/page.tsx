@@ -1,3 +1,4 @@
+﻿// Split PDF route: extract ranges or burst pages locally.
 "use client";
 
 import React, { useState, useMemo, useEffect } from "react";
