@@ -1,3 +1,4 @@
+﻿// Merge PDF route: combine multiple PDFs locally in browser.
 "use client";
 
 import React, { useState, useRef, useMemo, useEffect } from "react";
