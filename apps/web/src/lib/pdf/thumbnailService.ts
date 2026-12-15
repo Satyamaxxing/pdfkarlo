@@ -1,3 +1,4 @@
+﻿// Local PDF page thumbnail rasterization with LRU caching.
 /**
  * In-Browser PDF Thumbnail & Preview Rendering Service
  * Powered by Mozilla pdfjs-dist via local Web Worker.
