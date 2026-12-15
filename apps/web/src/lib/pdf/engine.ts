@@ -1,3 +1,4 @@
+﻿// Core browser PDF processing engine wrapper.
 /**
  * Client-Side PDF Processing Engine
  * Implements Merge, Split, Rotate, Reorder, and Remove PDF operations
