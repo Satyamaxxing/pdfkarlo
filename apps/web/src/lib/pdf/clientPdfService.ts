@@ -1,3 +1,4 @@
+﻿// Client-side PDF manipulation helpers using pdf-lib.
 /**
  * Unified Client-Side PDF Service
  * Provides high-level methods for React UI components, managing
