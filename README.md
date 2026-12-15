@@ -65,6 +65,7 @@ Unlike traditional cloud PDF services that upload your confidential documents to
 22. **Zero Tracking:** No third-party cookies, fingerprinting, or behavioral analytics.
 23. **Exam-Season Tested:** Maintained with surgical precision during exam prep.
 24. **Zero Excuses:** Works offline-first after initial load—even on hostel Wi-Fi.
+25. **Zero Bloat:** No login walls, no ads, no nonsense.
 
 ```
 +-------------------------------------------------------------------------+
