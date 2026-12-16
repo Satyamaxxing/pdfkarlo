@@ -1,3 +1,4 @@
+﻿# Application settings and environment configuration.
 """Global configuration management for the PDF Processing Platform API."""
 
 import os
