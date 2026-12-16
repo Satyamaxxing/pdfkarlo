@@ -1,3 +1,4 @@
+﻿// Individual PDF page thumbnail card with quick actions.
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
