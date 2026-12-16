@@ -1,3 +1,4 @@
+﻿// Shared workspace header with reset and download actions.
 "use client";
 
 import React from "react";
