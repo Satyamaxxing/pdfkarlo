@@ -1,3 +1,4 @@
+﻿# Pydantic request and response schemas for jobs.
 """Pydantic schemas for API request and response validation."""
 
 from datetime import datetime
