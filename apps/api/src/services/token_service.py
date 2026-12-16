@@ -1,3 +1,4 @@
+﻿# Ephemeral download token generation and verification.
 """Leased download token manager using Redis with atomic state transitions."""
 
 import time
