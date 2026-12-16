@@ -1,3 +1,4 @@
+﻿// Compression quality and preset selector panel.
 "use client";
 
 import React from "react";
