@@ -1,3 +1,4 @@
+﻿// Responsive grid of PDF page thumbnail cards.
 "use client";
 
 import React, { useState } from "react";
