@@ -1,3 +1,4 @@
+﻿# Download endpoints for processed PDF artifacts.
 """Download token redemption and secure byte streaming endpoint."""
 
 from typing import Optional
