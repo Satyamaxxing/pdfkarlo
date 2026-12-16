@@ -1,3 +1,4 @@
+﻿# Request rate-limiting middleware helpers.
 """High-performance IP-based sliding window rate limiter for API endpoints.
 
 Supports Redis-backed distributed counters with atomic expiration,
