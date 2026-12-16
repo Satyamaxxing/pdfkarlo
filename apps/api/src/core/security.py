@@ -1,3 +1,4 @@
+﻿# Security headers and token validation utilities.
 """Security primitives, file validation, and token utilities."""
 
 import hashlib
