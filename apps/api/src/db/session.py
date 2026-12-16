@@ -1,3 +1,4 @@
+﻿# Async database session factory and engine setup.
 """Database engine and async session dependency."""
 
 from typing import AsyncGenerator
