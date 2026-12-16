@@ -1,3 +1,4 @@
+﻿# Health check endpoint for API readiness.
 """Health check endpoints for container orchestrators and monitoring systems."""
 
 import time
