@@ -1,3 +1,4 @@
+﻿# Object storage abstraction for temporary artifacts.
 """Storage service interface for MinIO and AWS S3 object storage."""
 
 import io
