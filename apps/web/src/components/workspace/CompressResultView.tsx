@@ -1,3 +1,4 @@
+﻿// Summary view showing compressed PDF size savings.
 "use client";
 
 import React from "react";
