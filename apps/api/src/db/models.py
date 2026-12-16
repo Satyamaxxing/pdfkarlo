@@ -1,3 +1,4 @@
+﻿# SQLAlchemy database models for jobs and files.
 """SQLAlchemy ORM models for jobs, files, artifacts, and download tokens."""
 
 import uuid
