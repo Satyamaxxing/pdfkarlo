@@ -1,3 +1,4 @@
+﻿// Full-page high-resolution PDF preview modal.
 "use client";
 
 import React, { useEffect, useState } from "react";
