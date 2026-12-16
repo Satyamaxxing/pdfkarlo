@@ -1,3 +1,4 @@
+﻿# Job submission and status polling endpoints.
 """Job management endpoints: creation, file ingestion, status inspection."""
 
 import json
