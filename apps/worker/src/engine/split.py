@@ -1,3 +1,4 @@
+﻿# Worker PDF split and extraction engine.
 """Core PDF Split Engine using pikepdf / QPDF."""
 
 import io
