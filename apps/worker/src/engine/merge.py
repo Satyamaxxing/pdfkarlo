@@ -1,3 +1,4 @@
+﻿# Worker PDF merge engine using pikepdf.
 """Core PDF Merge Engine using pikepdf / QPDF."""
 
 import io
