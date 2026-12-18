@@ -1,3 +1,4 @@
+﻿# Worker PDF page removal engine.
 """Remove PDF pages engine using pikepdf / QPDF.
 
 Provides high-speed, zero-copy, structural page removal:
