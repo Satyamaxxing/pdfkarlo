@@ -1,3 +1,4 @@
+﻿# Worker PDF page reordering engine.
 """Reorder PDF pages engine using pikepdf / QPDF.
 
 Provides high-speed, zero-copy, structural page reordering:
