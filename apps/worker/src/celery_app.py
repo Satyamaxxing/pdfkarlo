@@ -1,3 +1,4 @@
+﻿# Celery application configuration and broker setup.
 """Celery worker configuration and task routing for PDF Processing Platform."""
 
 import os
