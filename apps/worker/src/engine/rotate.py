@@ -1,3 +1,4 @@
+﻿# Worker PDF page rotation engine.
 """Rotate PDF processing engine using pikepdf / QPDF.
 
 Provides high-speed, zero-copy, structural rotation of PDF documents:
