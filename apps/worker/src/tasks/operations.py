@@ -1,3 +1,4 @@
+﻿# Celery task definitions for PDF operations.
 """Worker tasks for PDF processing operations."""
 
 import io
