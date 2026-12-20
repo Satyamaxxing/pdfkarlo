@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   keywords: [
     "PDFKarlo",
     "PDF Karlo",
-    "PDF karo",
+    "PDF Karlo",
     "free PDF tools",
     "free online PDF editor",
     "PDF tools online",

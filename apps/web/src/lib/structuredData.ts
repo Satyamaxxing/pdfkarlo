@@ -16,7 +16,7 @@ export function getGlobalSiteJsonLd() {
         "@type": "Organization",
         "@id": ORGANIZATION_ID,
         name: "PDFKarlo",
-        alternateName: ["PDF Karlo", "PDFkaro", "PDF karo"],
+        alternateName: ["PDF Karlo"],
         url: SITE_URL,
         logo: {
           "@type": "ImageObject",
@@ -33,7 +33,7 @@ export function getGlobalSiteJsonLd() {
         "@type": "WebSite",
         "@id": WEBSITE_ID,
         name: "PDFKarlo",
-        alternateName: ["PDF Karlo", "PDFkaro", "PDF karo", "PDFKarlo Tools"],
+        alternateName: ["PDF Karlo", "PDFKarlo Tools"],
         url: SITE_URL,
         description:
           "Free browser-based PDF tools to merge, split, compress, rotate, reorder, delete pages, and convert between PDF, Word (.docx), and JPG locally with zero server uploads.",
