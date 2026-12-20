@@ -113,7 +113,7 @@ export const MERGE_SEO_DATA: ToolSeoData = {
     {
       question: "What is the maximum supported PDF file size?",
       answer:
-        "PDFKarlo supports individual PDF files up to 100 MB each (up to 200 MB combined when merging). These limits are designed to ensure smooth, responsive memory allocation within your browser without causing tab crashes.",
+        "PDFKarlo supports individual PDF files up to 100 MB each (up to 200 MB combined when merging). Processing large documents depends on your device and available browser memory.",
     },
     {
       question: "Can I merge password-protected PDFs?",
@@ -607,7 +607,7 @@ export const PDF_TO_WORD_SEO_DATA: ToolSeoData = {
     paragraphs: [
       "Unlike Word files, PDF documents store fixed-position drawing instructions rather than semantic paragraphs or tables. Converting a PDF back into an editable Word (.docx) document requires inspecting text coordinates, baseline groupings, font weights, vector borders, and embedded image streams.",
       "PDFKarlo uses Mozilla PDF.js inside a local Web Worker to analyze each page's text runs, font styles, fill colors, vector line segments, and image XObjects. Our client-side layout reconstructor groups lines into paragraphs and headings, detects bordered and columnar tables, and packs a standards-compliant .docx file using the MIT-licensed docx library.",
-      "Because all parsing and packaging stay inside your browser tab with zero server uploads, sensitive contracts, resumes, and financial statements remain completely private. For complex layouts, we document known formatting trade-offs transparently rather than overpromising pixel-identical reconstruction.",
+      "Because all parsing and packaging stay inside your browser tab, conversion runs locally and the selected document is not uploaded for processing. For complex layouts, we document known formatting trade-offs transparently rather than overpromising pixel-identical reconstruction.",
     ],
   },
   useCases: [
@@ -944,7 +944,7 @@ export const JPG_TO_PDF_SEO_DATA: ToolSeoData = {
     heading: "Zero-Upload JPEG Encapsulation & EXIF-Aware Page Layout",
     paragraphs: [
       "PDFKarlo inspects uploaded files client-side for valid .jpg/.jpeg extensions and FF D8 FF JPEG magic bytes before creating lightweight object-URL previews without duplicating image ArrayBuffers in UI state.",
-      "For standard JPEGs, raw compressed image streams are transferred into an isolated Web Worker and embedded directly via pdf-lib without degrading image quality through unnecessary re-encoding. Smartphone photos carrying non-default EXIF orientation flags are normalized upright cleanly so pages never appear sideways.",
+      "For standard JPEGs, raw compressed image streams are transferred into an isolated Web Worker and embedded directly via pdf-lib without degrading image quality through unnecessary re-encoding. Smartphone photos carrying non-default EXIF orientation flags are normalized upright, though you should still check photo orientation in the preview before exporting.",
       "Every page scales images proportionally using preserved aspect ratios within Fit-to-Image dimensions or centered A4/US Letter sheets.",
     ],
   },
@@ -1071,7 +1071,7 @@ export const COMPRESS_SEO_DATA: ToolSeoData = {
       tag: "Reports & Decks",
       title: "Keeping Vector Text & Hyperlinks Intact",
       description:
-        "Reduce oversized marketing decks or academic reports while keeping every table, font glyph, bookmark, and URL clickable.",
+        "Reduce oversized marketing decks or academic reports locally. Compression results vary by document, so review the downloaded PDF before sharing it.",
     },
     {
       tag: "Confidential Filings",
@@ -1150,7 +1150,7 @@ export const HOMEPAGE_FAQS: FaqItem[] = [
   {
     question: "What is the maximum PDF file size supported?",
     answer:
-      "PDFKarlo supports individual files up to 100 MB per file (and up to 200 MB combined when merging PDFs), up to 500 pages. This limit is intentionally configured to guarantee fast, responsive memory allocation directly inside your browser without causing browser tabs to crash.",
+      "PDFKarlo supports individual files up to 100 MB per file (and up to 200 MB combined when merging PDFs), up to 500 pages. Processing large documents depends on your device and available memory.",
   },
   {
     question: "Do I need to create an account or install any software?",
