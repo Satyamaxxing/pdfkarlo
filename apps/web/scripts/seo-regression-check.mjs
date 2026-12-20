@@ -118,6 +118,17 @@ for (const route of canonicalRoutes) {
     failures++;
   }
 
+  // Validate all internal <a href="/..."> destinations exist in outDir
+  const allInternalHrefs = [...html.matchAll(/<a[^>]*href="(\/[^"#?]*)"/g)].map((m) => m[1]);
+  for (const href of allInternalHrefs) {
+    if (/\.(png|jpg|jpeg|svg|ico|json|xml|txt|css|js|mjs)$/i.test(href)) continue;
+    const targetRel = href === "/" ? "index.html" : `${href.replace(/^\/|\/$/g, "")}/index.html`;
+    if (!fs.existsSync(path.join(outDir, targetRel))) {
+      console.error(`FAIL [${route}]: Broken internal link to ${href}`);
+      failures++;
+    }
+  }
+
   // Validate contextual workflow <a href="..."> elements
   if (expectedWorkflows[route]) {
     const nextStepsBlock = html.match(/Common Next Steps[\s\S]*?<\/ul>/);
