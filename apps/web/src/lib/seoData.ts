@@ -221,7 +221,7 @@ export const SPLIT_SEO_DATA: ToolSeoData = {
     {
       question: "Does splitting a PDF reduce its visual quality?",
       answer:
-        "No. PDFKarlo copies vector objects and font tables losslessly. All text remains sharp and selectable, and image quality is 100% preserved.",
+        "No. PDFKarlo copies vector objects and font tables directly, so selectable text stays sharp and embedded image streams are preserved without re-encoding.",
     },
     {
       question: "Are my documents kept private during splitting?",

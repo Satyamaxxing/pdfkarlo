@@ -1,9 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const outDir = path.resolve(process.cwd(), "out");
+const outDirArg = process.argv[2];
+const outDir = outDirArg ? path.resolve(outDirArg) : path.resolve(process.cwd(), "out");
 if (!fs.existsSync(outDir)) {
-  console.error("ERROR: apps/web/out does not exist. Run `npm --prefix apps/web run build` first.");
+  console.error(`ERROR: Output directory does not exist: ${outDir}`);
   process.exit(1);
 }
 
@@ -26,21 +27,40 @@ const canonicalRoutes = [
   "/terms/",
 ];
 
-const toolRoutes = new Set([
-  "/merge/",
-  "/split/",
-  "/rotate/",
-  "/reorder/",
-  "/remove/",
-  "/pdf-to-word/",
-  "/word-to-pdf/",
-  "/pdf-to-jpg/",
-  "/jpg-to-pdf/",
-  "/compress/",
-]);
+const expectedWorkflows = {
+  "/merge/": ["/reorder/", "/compress/", "/remove/"],
+  "/split/": ["/rotate/", "/merge/", "/remove/"],
+  "/rotate/": ["/reorder/", "/merge/"],
+  "/reorder/": ["/rotate/", "/merge/", "/compress/"],
+  "/remove/": ["/reorder/", "/compress/"],
+  "/compress/": ["/merge/", "/remove/"],
+  "/pdf-to-word/": ["/word-to-pdf/", "/split/"],
+  "/word-to-pdf/": ["/compress/", "/merge/"],
+  "/pdf-to-jpg/": ["/jpg-to-pdf/", "/rotate/"],
+  "/jpg-to-pdf/": ["/compress/", "/reorder/"],
+};
 
 const titles = new Map();
+const descriptions = new Map();
 let failures = 0;
+
+// 1. Validate sitemap.xml inventory matches canonicalRoutes
+const sitemapPath = path.join(outDir, "sitemap.xml");
+if (!fs.existsSync(sitemapPath)) {
+  console.error("FAIL [sitemap.xml]: Missing sitemap.xml in output directory");
+  failures++;
+} else {
+  const sm = fs.readFileSync(sitemapPath, "utf8");
+  const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) =>
+    m[1].replace("https://pdfkarlo.pages.dev", "")
+  );
+  for (const r of canonicalRoutes) {
+    if (!locs.includes(r)) {
+      console.error(`FAIL [sitemap.xml]: Missing canonical route ${r}`);
+      failures++;
+    }
+  }
+}
 
 for (const route of canonicalRoutes) {
   const rel = route === "/" ? "index.html" : `${route.slice(1)}index.html`;
@@ -73,6 +93,13 @@ for (const route of canonicalRoutes) {
   if (!descMatch) {
     console.error(`FAIL [${route}]: Missing meta description`);
     failures++;
+  } else {
+    const d = descMatch[1].trim();
+    if (descriptions.has(d)) {
+      console.error(`FAIL [${route}]: Duplicate meta description with ${descriptions.get(d)}`);
+      failures++;
+    }
+    descriptions.set(d, route);
   }
 
   const expectedCanon = `https://pdfkarlo.pages.dev${route}`;
@@ -91,28 +118,56 @@ for (const route of canonicalRoutes) {
     failures++;
   }
 
-  if (toolRoutes.has(route) && !html.includes("Common Next Steps")) {
-    console.error(`FAIL [${route}]: Missing contextual workflow links ("Common Next Steps")`);
-    failures++;
+  // Validate contextual workflow <a href="..."> elements
+  if (expectedWorkflows[route]) {
+    const nextStepsBlock = html.match(/Common Next Steps[\s\S]*?<\/ul>/);
+    if (!nextStepsBlock) {
+      console.error(`FAIL [${route}]: Missing Common Next Steps contextual block`);
+      failures++;
+    } else {
+      const hrefs = [...nextStepsBlock[0].matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+      if (hrefs.includes(route)) {
+        console.error(`FAIL [${route}]: Self-referencing contextual link`);
+        failures++;
+      }
+      if (new Set(hrefs).size !== hrefs.length) {
+        console.error(`FAIL [${route}]: Duplicate contextual workflow links`);
+        failures++;
+      }
+      for (const expectedDest of expectedWorkflows[route]) {
+        if (!hrefs.includes(expectedDest)) {
+          console.error(`FAIL [${route}]: Missing contextual link to ${expectedDest}`);
+          failures++;
+        }
+      }
+    }
   }
 
   // Validate JSON-LD blocks
   const jsonLdMatches = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
+  if (jsonLdMatches.length === 0) {
+    console.error(`FAIL [${route}]: Missing JSON-LD block`);
+    failures++;
+  }
   for (const m of jsonLdMatches) {
     try {
-      JSON.parse(m[1]);
+      const parsed = JSON.parse(m[1]);
+      if (!parsed["@context"]) {
+        console.error(`FAIL [${route}]: JSON-LD missing @context`);
+        failures++;
+      }
     } catch {
-      console.error(`FAIL [${route}]: Invalid JSON-LD block`);
+      console.error(`FAIL [${route}]: Invalid JSON-LD syntax`);
       failures++;
     }
   }
 }
 
-// Verify both Google verification tags on homepage without printing full tokens
+// Verify 2 distinct Google verification tags on homepage without printing tokens
 const homeHtml = fs.readFileSync(path.join(outDir, "index.html"), "utf8");
-const gscTags = [...homeHtml.matchAll(/<meta[^>]*name="google-site-verification"[^>]*content="([^"]+)"/g)];
-if (gscTags.length < 2) {
-  console.error(`FAIL [/]: Expected at least 2 google-site-verification tags, found ${gscTags.length}`);
+const gscTokens = [...homeHtml.matchAll(/<meta[^>]*name="google-site-verification"[^>]*content="([^"]+)"/g)].map((m) => m[1]);
+if (new Set(gscTokens).size < 2) {
+  console.error(`FAIL [/]: Expected at least 2 distinct google-site-verification tags, found ${new Set(gscTokens).size}`);
   failures++;
 }
 
@@ -121,4 +176,4 @@ if (failures > 0) {
   process.exit(1);
 }
 
-console.log(`PASS: All ${canonicalRoutes.length} canonical routes, JSON-LD blocks, contextual links, and ${gscTags.length} verification tags verified.`);
+console.log(`PASS: All ${canonicalRoutes.length} canonical routes, 23 contextual links, JSON-LD blocks, sitemap inventory, and ${new Set(gscTokens).size} distinct verification tags verified.`);
