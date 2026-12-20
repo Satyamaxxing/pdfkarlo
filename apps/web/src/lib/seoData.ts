@@ -1,5 +1,5 @@
 ﻿// Centralized SEO metadata, FAQ entries, and route descriptions.
-import { ToolSeoData, RelatedToolItem, FaqItem } from "@/components/ToolSeoSection";
+import { ToolSeoData, RelatedToolItem, FaqItem, ContextualWorkflowLink } from "@/components/ToolSeoSection";
 import { getLiveToolById, LiveToolId } from "@/lib/toolsRegistry";
 
 function toRelatedTool(id: LiveToolId): RelatedToolItem {
@@ -126,6 +126,11 @@ export const MERGE_SEO_DATA: ToolSeoData = {
         "PDFKarlo par PDF merge karna bahut aasan hai: 'Select PDF files' par click karke apne 2 ya usse zyada PDF documents choose karein, unka order arrange karein, aur 'Merge' button dabayein. Kuch hi seconds mein aapka combined PDF download ke liye ready ho jayega — wo bhi bina kisi server upload ke aur 100% free.",
     },
   ],
+  contextualWorkflows: [
+    { toolId: "reorder", leadText: "Combined your files in the wrong sequence?", anchorText: "Reorder PDF pages", trailText: " before sharing the final document." },
+    { toolId: "compress", leadText: "Need a smaller attachment after combining?", anchorText: "Compress PDF", trailText: " to reduce file size locally." },
+    { toolId: "remove", leadText: "Spotted extra cover sheets or blank pages?", anchorText: "Remove PDF pages", trailText: " cleanly in your browser." },
+  ],
   relatedTools: [
     ALL_TOOLS_CATALOG.split,
     ALL_TOOLS_CATALOG.pdfToWord,
@@ -228,6 +233,11 @@ export const SPLIT_SEO_DATA: ToolSeoData = {
       answer:
         "PDFKarlo par PDF split karne ke liye: apna PDF upload karein, 'Split by Ranges' ya 'Extract Pages' chunein, page numbers select karein, aur Split button par click karein. Files turant aapke browser me bina kisi upload ke alag ho jayengi.",
     },
+  ],
+  contextualWorkflows: [
+    { toolId: "rotate", leadText: "Extracted pages appearing sideways?", anchorText: "Rotate PDF pages", trailText: " to fix orientation permanently." },
+    { toolId: "merge", leadText: "Want to recombine selected chapters?", anchorText: "Merge PDF files", trailText: " into a single document." },
+    { toolId: "remove", leadText: "Need to trim a few unwanted sheets instead?", anchorText: "Remove PDF pages", trailText: " without splitting everything." },
   ],
   relatedTools: [
     ALL_TOOLS_CATALOG.merge,
@@ -332,6 +342,10 @@ export const ROTATE_SEO_DATA: ToolSeoData = {
         "PDFKarlo par PDF rotate karna behad aasan hai: file upload karein, jis page ko rotate karna ho uspar bane rotate icon (+90° ya -90°) par click karein, aur 'Apply & Download' par click karke save kar lein.",
     },
   ],
+  contextualWorkflows: [
+    { toolId: "reorder", leadText: "Pages upright but out of order?", anchorText: "Reorder PDF pages", trailText: " with drag-and-drop." },
+    { toolId: "merge", leadText: "Combining multiple scanned handouts?", anchorText: "Merge PDF files", trailText: " after fixing orientation." },
+  ],
   relatedTools: [
     ALL_TOOLS_CATALOG.reorder,
     ALL_TOOLS_CATALOG.remove,
@@ -435,6 +449,11 @@ export const REORDER_SEO_DATA: ToolSeoData = {
         "PDFKarlo par PDF upload karein, pages ko drag karke apni marzi ke sequence me lagayein, aur 'Apply & Download' par click karke naya PDF download kar lein.",
     },
   ],
+  contextualWorkflows: [
+    { toolId: "rotate", leadText: "Notice a sideways scan while sorting?", anchorText: "Rotate PDF pages", trailText: " to fix its orientation." },
+    { toolId: "merge", leadText: "Need to add more documents to this sequence?", anchorText: "Merge PDF files", trailText: " before exporting." },
+    { toolId: "compress", leadText: "Ready to send the reordered file?", anchorText: "Compress PDF", trailText: " for faster email sharing." },
+  ],
   relatedTools: [
     ALL_TOOLS_CATALOG.remove,
     ALL_TOOLS_CATALOG.rotate,
@@ -537,6 +556,10 @@ export const REMOVE_SEO_DATA: ToolSeoData = {
       answer:
         "PDFKarlo par PDF upload karein, jin pages ko hatana ho un par click karke select karein (red mark lag jayega), aur 'Remove Pages' par click karein. Aapka clean PDF turant download ho jayega.",
     },
+  ],
+  contextualWorkflows: [
+    { toolId: "reorder", leadText: "Need to rearrange the remaining sheets?", anchorText: "Reorder PDF pages", trailText: " into the right sequence." },
+    { toolId: "compress", leadText: "Want an even smaller final file?", anchorText: "Compress PDF", trailText: " after deleting extra pages." },
   ],
   relatedTools: [
     ALL_TOOLS_CATALOG.split,
@@ -647,6 +670,10 @@ export const PDF_TO_WORD_SEO_DATA: ToolSeoData = {
         "PDFKarlo par apna PDF select karein, preview check karein, aur 'Convert to Word (.docx)' button par click karein. Kuch hi seconds mein aapka editable Word file bina kisi server upload ke download ke liye ready ho jayega.",
     },
   ],
+  contextualWorkflows: [
+    { toolId: "word-to-pdf", leadText: "Finished editing your exported .docx?", anchorText: "Convert Word to PDF", trailText: " for a share-ready copy." },
+    { toolId: "split", leadText: "Only need a few chapters converted?", anchorText: "Split PDF", trailText: " first to isolate those pages." },
+  ],
   relatedTools: [
     ALL_TOOLS_CATALOG.wordToPdf,
     ALL_TOOLS_CATALOG.merge,
@@ -756,6 +783,10 @@ export const WORD_TO_PDF_SEO_DATA: ToolSeoData = {
         "PDFKarlo par apni .docx Word file chunein, page previews dekhein, aur 'Convert to PDF' par click karein. Bina kisi server upload ya signup ke aapka PDF turant download ho jayega.",
     },
   ],
+  contextualWorkflows: [
+    { toolId: "compress", leadText: "Converted PDF too large for upload portals?", anchorText: "Compress PDF", trailText: " locally in your browser." },
+    { toolId: "merge", leadText: "Combining your report with other PDFs?", anchorText: "Merge PDF files", trailText: " into one packet." },
+  ],
   relatedTools: [
     ALL_TOOLS_CATALOG.pdfToWord,
     ALL_TOOLS_CATALOG.merge,
@@ -863,6 +894,10 @@ export const PDF_TO_JPG_SEO_DATA: ToolSeoData = {
       answer:
         "PDFKarlo par apna PDF select karein, saare pages ya specific page cards chunein, quality preset (Standard 108 DPI, High 144 DPI ya Ultra Crisp 216 DPI) set karein, aur Convert to JPG dabayein. Bina kisi upload ke aap single JPG ya ZIP download kar sakte hain.",
     },
+  ],
+  contextualWorkflows: [
+    { toolId: "jpg-to-pdf", leadText: "Need to bundle exported images back together?", anchorText: "Convert JPG to PDF", trailText: " in your preferred order." },
+    { toolId: "rotate", leadText: "Source pages oriented sideways?", anchorText: "Rotate PDF pages", trailText: " before exporting images." },
   ],
   relatedTools: [
     ALL_TOOLS_CATALOG.split,
@@ -972,6 +1007,10 @@ export const JPG_TO_PDF_SEO_DATA: ToolSeoData = {
         "PDFKarlo ke JPG to PDF tool mein ek ya multiple JPG/JPEG photos select karein, unhe drag karke sahi order mein lagayein, aur A4, US Letter ya Fit to Image size chunein. Sidha browser mein bina upload ke clean PDF ready ho jayega.",
     },
   ],
+  contextualWorkflows: [
+    { toolId: "compress", leadText: "High-resolution photos making the PDF heavy?", anchorText: "Compress PDF", trailText: " to shrink file size." },
+    { toolId: "reorder", leadText: "Want to adjust page sequence after export?", anchorText: "Reorder PDF pages", trailText: " visually." },
+  ],
   relatedTools: [
     ALL_TOOLS_CATALOG.pdfToJpg,
     ALL_TOOLS_CATALOG.compress,
@@ -1079,6 +1118,10 @@ export const COMPRESS_SEO_DATA: ToolSeoData = {
       answer:
         "Apna PDF upload karke Strong, Recommended ya Light preset chunein, ya 0–100 slider ko adjust karke Live Output Estimate dekhein. Image-heavy PDFs mein size kaafi kam hota hai, jabki fixed KB exact target depend karta hai ki file mein kitni images hain — par text aur links hamesha sharp rehte hain.",
     },
+  ],
+  contextualWorkflows: [
+    { toolId: "merge", leadText: "Need to combine multiple compressed files?", anchorText: "Merge PDF files", trailText: " into one document." },
+    { toolId: "remove", leadText: "Want to cut file size further by trimming pages?", anchorText: "Remove PDF pages", trailText: " you no longer need." },
   ],
   relatedTools: [
     ALL_TOOLS_CATALOG.merge,

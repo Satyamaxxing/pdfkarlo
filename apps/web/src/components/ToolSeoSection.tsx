@@ -15,7 +15,7 @@ import {
   ChevronRight,
   Info,
 } from "lucide-react";
-import { LIVE_TOOLS } from "@/lib/toolsRegistry";
+import { LIVE_TOOLS, getLiveToolById, type LiveToolId } from "@/lib/toolsRegistry";
 import { buildToolFaqJsonLd } from "@/lib/structuredData";
 
 export interface HowToStep {
@@ -28,6 +28,13 @@ export interface UseCaseItem {
   title: string;
   description: string;
   tag: string;
+}
+
+export interface ContextualWorkflowLink {
+  toolId: LiveToolId;
+  leadText: string;
+  anchorText: string;
+  trailText?: string;
 }
 
 export interface FaqItem {
@@ -63,6 +70,7 @@ export interface ToolSeoData {
     browserSupport: string;
   };
   limitations?: string[];
+  contextualWorkflows?: ContextualWorkflowLink[];
   faqs: FaqItem[];
   relatedTools: RelatedToolItem[];
 }
@@ -129,6 +137,27 @@ export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({ data }) => {
             </div>
           ))}
         </div>
+        {data.contextualWorkflows && data.contextualWorkflows.length > 0 && (
+          <div className="mt-8 rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6">
+            <h3 className="text-sm font-bold text-slate-900 mb-2.5">
+              Common Next Steps
+            </h3>
+            <ul className="space-y-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              {data.contextualWorkflows.map((wf) => (
+                <li key={wf.toolId}>
+                  {wf.leadText}{" "}
+                  <Link
+                    href={getLiveToolById(wf.toolId).canonicalHref}
+                    className="font-semibold text-orange-600 hover:text-orange-700 underline underline-offset-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 rounded-xs"
+                  >
+                    {wf.anchorText}
+                  </Link>
+                  {wf.trailText ?? ""}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
 
       {/* 2. Deep Dive: Technical Capabilities & Browser Privacy */}
